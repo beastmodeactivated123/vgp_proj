@@ -534,3 +534,12 @@ against all three hotels (see above), not just pytest.
 **How to run it:** from the project root,
 `.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --reload`,
 then open `http://127.0.0.1:8000` in a browser.
+
+---
+
+## 2026-12-01 — Push project to GitHub
+
+- **Asked:** Push this project to https://github.com/beastmodeactivated123/vgp_proj
+- **Produced/changed:** Set up git on branch `main`, made the first commit of all project files, added the remote, and pushed. `.env` (API key), `.venv/`, `__pycache__/` and `.pytest_cache/` left out by `.gitignore`.
+- **Rule IDs:** none (no rule changes)
+- **Tests:** not run (no code changes)
