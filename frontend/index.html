@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VGP — Weekly Perk Plan</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">VG</div>
+      <div>
+        <h1>Weekly Perk Plan</h1>
+        <div class="muted" id="hotel-subtitle"></div>
+      </div>
+    </div>
+    <div class="hotel-picker">
+      <select id="hotel-select"></select>
+      <button id="run-btn">Run weekly plan</button>
+      <span id="run-status" class="muted"></span>
+    </div>
+  </header>
+
+  <section id="summary" class="summary"></section>
+
+  <section class="toolbar">
+    <div id="active-filter" class="muted"></div>
+    <div class="toolbar-right">
+      <span class="muted" id="row-count"></span>
+    </div>
+  </section>
+
+  <table id="bookings-table">
+    <thead>
+      <tr>
+        <th>Booking</th>
+        <th>Guest</th>
+        <th>Perk offered</th>
+        <th>Price</th>
+        <th>Expected profit</th>
+        <th>Status</th>
+        <th>Flags</th>
+      </tr>
+    </thead>
+    <tbody id="bookings-body"></tbody>
+  </table>
+
+  <div id="detail-panel" class="overlay hidden">
+    <div class="detail-card">
+      <button id="detail-close" class="close-btn">&times;</button>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

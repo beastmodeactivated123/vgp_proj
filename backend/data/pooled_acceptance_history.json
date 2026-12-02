@@ -1,0 +1,380 @@
+[
+  {
+    "segment": "couple_weekend",
+    "perk": "spa_60",
+    "offered": 118,
+    "accepted": 28
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "spa_60",
+    "offered": 92,
+    "accepted": 12
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "spa_60",
+    "offered": 217,
+    "accepted": 9
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "spa_60",
+    "offered": 94,
+    "accepted": 2
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "spa_60",
+    "offered": 134,
+    "accepted": 15
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "spa_60",
+    "offered": 191,
+    "accepted": 10
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "spa_60",
+    "offered": 141,
+    "accepted": 11
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "spa_60",
+    "offered": 188,
+    "accepted": 8
+  },
+  {
+    "segment": "business",
+    "perk": "spa_60",
+    "offered": 111,
+    "accepted": 2
+  },
+  {
+    "segment": "couple_weekend",
+    "perk": "upgrade",
+    "offered": 95,
+    "accepted": 14
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "upgrade",
+    "offered": 181,
+    "accepted": 20
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "upgrade",
+    "offered": 136,
+    "accepted": 16
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "upgrade",
+    "offered": 114,
+    "accepted": 12
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "upgrade",
+    "offered": 116,
+    "accepted": 11
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "upgrade",
+    "offered": 158,
+    "accepted": 14
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "upgrade",
+    "offered": 126,
+    "accepted": 17
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "upgrade",
+    "offered": 128,
+    "accepted": 12
+  },
+  {
+    "segment": "business",
+    "perk": "upgrade",
+    "offered": 220,
+    "accepted": 25
+  },
+  {
+    "segment": "couple_weekend",
+    "perk": "dinner_for_two",
+    "offered": 95,
+    "accepted": 19
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "dinner_for_two",
+    "offered": 207,
+    "accepted": 34
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "dinner_for_two",
+    "offered": 189,
+    "accepted": 12
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "dinner_for_two",
+    "offered": 199,
+    "accepted": 9
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "dinner_for_two",
+    "offered": 196,
+    "accepted": 14
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "dinner_for_two",
+    "offered": 143,
+    "accepted": 7
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "dinner_for_two",
+    "offered": 142,
+    "accepted": 15
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "dinner_for_two",
+    "offered": 156,
+    "accepted": 11
+  },
+  {
+    "segment": "business",
+    "perk": "dinner_for_two",
+    "offered": 167,
+    "accepted": 8
+  },
+  {
+    "segment": "couple_weekend",
+    "perk": "late_checkout",
+    "offered": 153,
+    "accepted": 20
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "late_checkout",
+    "offered": 98,
+    "accepted": 11
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "late_checkout",
+    "offered": 187,
+    "accepted": 22
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "late_checkout",
+    "offered": 167,
+    "accepted": 18
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "late_checkout",
+    "offered": 205,
+    "accepted": 20
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "late_checkout",
+    "offered": 99,
+    "accepted": 15
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "late_checkout",
+    "offered": 160,
+    "accepted": 17
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "late_checkout",
+    "offered": 169,
+    "accepted": 16
+  },
+  {
+    "segment": "business",
+    "perk": "late_checkout",
+    "offered": 196,
+    "accepted": 28
+  },
+  {
+    "segment": "couple_weekend",
+    "perk": "early_checkin",
+    "offered": 103,
+    "accepted": 10
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "early_checkin",
+    "offered": 201,
+    "accepted": 23
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "early_checkin",
+    "offered": 96,
+    "accepted": 14
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "early_checkin",
+    "offered": 159,
+    "accepted": 18
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "early_checkin",
+    "offered": 194,
+    "accepted": 20
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "early_checkin",
+    "offered": 178,
+    "accepted": 17
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "early_checkin",
+    "offered": 168,
+    "accepted": 21
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "early_checkin",
+    "offered": 198,
+    "accepted": 17
+  },
+  {
+    "segment": "business",
+    "perk": "early_checkin",
+    "offered": 109,
+    "accepted": 11
+  },
+  {
+    "segment": "couple_weekend",
+    "perk": "wifi_premium",
+    "offered": 135,
+    "accepted": 8
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "wifi_premium",
+    "offered": 113,
+    "accepted": 9
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "wifi_premium",
+    "offered": 181,
+    "accepted": 12
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "wifi_premium",
+    "offered": 207,
+    "accepted": 14
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "wifi_premium",
+    "offered": 194,
+    "accepted": 15
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "wifi_premium",
+    "offered": 151,
+    "accepted": 15
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "wifi_premium",
+    "offered": 190,
+    "accepted": 13
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "wifi_premium",
+    "offered": 151,
+    "accepted": 12
+  },
+  {
+    "segment": "business",
+    "perk": "wifi_premium",
+    "offered": 171,
+    "accepted": 45
+  },
+  {
+    "segment": "couple_weekend",
+    "perk": "bottle_of_wine",
+    "offered": 177,
+    "accepted": 34
+  },
+  {
+    "segment": "couple_weekday",
+    "perk": "bottle_of_wine",
+    "offered": 118,
+    "accepted": 20
+  },
+  {
+    "segment": "family_weekend",
+    "perk": "bottle_of_wine",
+    "offered": 118,
+    "accepted": 5
+  },
+  {
+    "segment": "family_weekday",
+    "perk": "bottle_of_wine",
+    "offered": 139,
+    "accepted": 5
+  },
+  {
+    "segment": "solo_weekend",
+    "perk": "bottle_of_wine",
+    "offered": 126,
+    "accepted": 9
+  },
+  {
+    "segment": "solo_weekday",
+    "perk": "bottle_of_wine",
+    "offered": 81,
+    "accepted": 5
+  },
+  {
+    "segment": "group_weekend",
+    "perk": "bottle_of_wine",
+    "offered": 216,
+    "accepted": 19
+  },
+  {
+    "segment": "group_weekday",
+    "perk": "bottle_of_wine",
+    "offered": 161,
+    "accepted": 12
+  },
+  {
+    "segment": "business",
+    "perk": "bottle_of_wine",
+    "offered": 211,
+    "accepted": 10
+  }
+]

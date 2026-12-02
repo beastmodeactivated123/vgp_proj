@@ -1,0 +1,36 @@
+{
+  "hotel_id": "H1",
+  "name": "Hotel Lumen",
+  "city": "Portland, OR",
+  "run_week_start": "2026-12-08",
+  "run_week_end": "2026-12-14",
+  "down_dates": [],
+  "thresholds": {
+    "reasonable_chance_threshold": 0.10,
+    "oversell_limit_per_perk_per_week": 3,
+    "high_price_flag_threshold": 100,
+    "availability_check_timeout_seconds": 5,
+    "weekly_run_budget_seconds": 900,
+    "request_confirmation_window_hours": 24
+  },
+  "perks": [
+    {"perk": "spa_60", "display_name": "60-Minute Spa Treatment", "short_name": "spa", "price": 120, "cost": 55, "min_price": 90, "checkable": true},
+    {"perk": "upgrade", "display_name": "Room Upgrade", "short_name": "room upgrade", "price": 75, "cost": 15, "min_price": 50, "checkable": true},
+    {"perk": "dinner_for_two", "display_name": "Dinner for Two at the Hotel Restaurant", "short_name": "dinner", "price": 90, "cost": 50, "min_price": 70, "checkable": true},
+    {"perk": "late_checkout", "display_name": "Late Checkout (2pm)", "short_name": "late checkout", "price": 30, "cost": 10, "min_price": 20, "checkable": false},
+    {"perk": "early_checkin", "display_name": "Early Check-In (11am)", "short_name": "early check-in", "price": 25, "cost": 8, "min_price": 15, "checkable": false},
+    {"perk": "wifi_premium", "display_name": "Premium High-Speed Wi-Fi", "short_name": "wifi", "price": 15, "cost": 3, "min_price": 8, "checkable": true},
+    {"perk": "bottle_of_wine", "display_name": "Bottle of Wine on Arrival", "short_name": "wine", "price": 35, "cost": 12, "min_price": 20, "checkable": true}
+  ],
+  "segment_defaults": {
+    "couple_weekend": "spa_60",
+    "couple_weekday": "dinner_for_two",
+    "family_weekend": "early_checkin",
+    "family_weekday": "late_checkout",
+    "solo_weekend": "dinner_for_two",
+    "solo_weekday": "late_checkout",
+    "group_weekend": "dinner_for_two",
+    "group_weekday": "late_checkout",
+    "business": "wifi_premium"
+  }
+}

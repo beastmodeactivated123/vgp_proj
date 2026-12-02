@@ -1,0 +1,36 @@
+{
+  "hotel_id": "H2",
+  "name": "Bayview Inn & Suites",
+  "city": "Astoria, OR",
+  "run_week_start": "2026-12-13",
+  "run_week_end": "2026-12-19",
+  "down_dates": [],
+  "thresholds": {
+    "reasonable_chance_threshold": 0.10,
+    "oversell_limit_per_perk_per_week": 3,
+    "high_price_flag_threshold": 100,
+    "availability_check_timeout_seconds": 5,
+    "weekly_run_budget_seconds": 900,
+    "request_confirmation_window_hours": 24
+  },
+  "perks": [
+    {"perk": "spa_60", "display_name": "60-Minute Spa Treatment", "short_name": "spa", "price": 110, "cost": 50, "min_price": 85, "checkable": false},
+    {"perk": "upgrade", "display_name": "Room Upgrade", "short_name": "room upgrade", "price": 70, "cost": 15, "min_price": 45, "checkable": true},
+    {"perk": "dinner_for_two", "display_name": "Dinner for Two at the Bayview Grill", "short_name": "dinner", "price": 85, "cost": 45, "min_price": 65, "checkable": false},
+    {"perk": "late_checkout", "display_name": "Late Checkout (2pm)", "short_name": "late checkout", "price": 25, "cost": 8, "min_price": 15, "checkable": false},
+    {"perk": "early_checkin", "display_name": "Early Check-In (11am)", "short_name": "early check-in", "price": 20, "cost": 6, "min_price": 12, "checkable": false},
+    {"perk": "wifi_premium", "display_name": "Premium High-Speed Wi-Fi", "short_name": "wifi", "price": 12, "cost": 3, "min_price": 6, "checkable": true},
+    {"perk": "bottle_of_wine", "display_name": "Bottle of Wine on Arrival", "short_name": "wine", "price": 32, "cost": 11, "min_price": 18, "checkable": true}
+  ],
+  "segment_defaults": {
+    "couple_weekend": "spa_60",
+    "couple_weekday": "dinner_for_two",
+    "family_weekend": "early_checkin",
+    "family_weekday": "late_checkout",
+    "solo_weekend": "dinner_for_two",
+    "solo_weekday": "late_checkout",
+    "group_weekend": "dinner_for_two",
+    "group_weekday": "late_checkout",
+    "business": "wifi_premium"
+  }
+}

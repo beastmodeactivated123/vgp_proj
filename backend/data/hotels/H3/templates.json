@@ -1,0 +1,9 @@
+{
+  "spa_60": "Hi {first_name}, unwind with a 60-minute spa treatment during your {arrival_day} stay at Market Street Lodge, for ${price}.",
+  "upgrade": "Hi {first_name}, make your {arrival_day} arrival special with a room upgrade for ${price}.",
+  "dinner_for_two": "Hi {first_name}, celebrate your stay with Dinner for Two at The Market Table for ${price} -- only one spot left this week!",
+  "late_checkout": "Hi {first_name}, enjoy a relaxed {arrival_day} morning with late checkout (until 2pm) for ${price}.",
+  "early_checkin": "Hi {first_name}, start your {arrival_day} early with check-in from 11am for ${price}.",
+  "wifi_premium": "Hi {first_name}, stay connected throughout your stay with Premium High-Speed Wi-Fi for ${price}.",
+  "bottle_of_wine": "Hi {first_name}, arrive to a bottle of wine waiting in your room for ${price}."
+}

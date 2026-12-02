@@ -1,0 +1,48 @@
+"""Module 4 (likelihood model) tests. Not a Part C test (the model's own
+predictions aren't rule-governed), but verifies the model actually learned
+segment x perk affinity from the pooled history rather than just a global
+average, and that it stays fast enough for R-PERF-01.
+"""
+import json
+import time
+from pathlib import Path
+
+from app.likelihood import get_model
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def test_model_learns_segment_perk_affinity_not_just_global_average():
+    model = get_model()
+
+    couple_spa = model.predict("couple_weekend", ["spa_60"])["spa_60"]
+    family_spa = model.predict("family_weekday", ["spa_60"])["spa_60"]
+    assert couple_spa > family_spa * 3  # pooled data: couples ~12x more likely to take the spa
+
+    business_wifi = model.predict("business", ["wifi_premium"])["wifi_premium"]
+    business_spa = model.predict("business", ["spa_60"])["spa_60"]
+    assert business_wifi > business_spa * 5  # business travelers favor wifi, not spa
+
+
+def test_predictions_track_empirical_rates_within_a_fixed_hotel_catalog():
+    rows = json.loads((DATA_DIR / "pooled_acceptance_history.json").read_text())
+    by_combo = {(r["segment"], r["perk"]): r["accepted"] / r["offered"] for r in rows}
+    model = get_model()
+
+    for segment, perk in [("couple_weekend", "spa_60"), ("solo_weekday", "late_checkout"), ("business", "wifi_premium")]:
+        predicted = model.predict(segment, [perk])[perk]
+        empirical = by_combo[(segment, perk)]
+        assert abs(predicted - empirical) < 0.08
+
+
+def test_predict_is_fast_enough_for_the_weekly_run_budget():
+    """R-PERF-01: the weekly run for one hotel's ~75 bookings must finish in
+    under 15 minutes -- this model must not be the bottleneck."""
+    model = get_model()  # pays the one-time training cost outside the timed loop
+
+    start = time.time()
+    for _ in range(75):
+        model.predict("couple_weekend", ["spa_60", "upgrade", "dinner_for_two", "wifi_premium", "bottle_of_wine"])
+    elapsed = time.time() - start
+
+    assert elapsed < 5  # 75 bookings' worth of predictions, generously under budget

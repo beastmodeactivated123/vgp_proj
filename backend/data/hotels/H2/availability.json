@@ -1,0 +1,72 @@
+{
+  "2026-12-13": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 5,
+      "upgrade": 2,
+      "dinner_for_two": 6,
+      "wifi_premium": 999,
+      "bottle_of_wine": 12
+    }
+  },
+  "2026-12-14": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 3,
+      "upgrade": 2,
+      "dinner_for_two": 4,
+      "wifi_premium": 999,
+      "bottle_of_wine": 8
+    }
+  },
+  "2026-12-15": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 0,
+      "upgrade": 5,
+      "dinner_for_two": 4,
+      "wifi_premium": 999,
+      "bottle_of_wine": 12
+    }
+  },
+  "2026-12-16": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 2,
+      "upgrade": 6,
+      "dinner_for_two": 3,
+      "wifi_premium": 999,
+      "bottle_of_wine": 10
+    }
+  },
+  "2026-12-17": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 0,
+      "upgrade": 2,
+      "dinner_for_two": 4,
+      "wifi_premium": 999,
+      "bottle_of_wine": 10
+    }
+  },
+  "2026-12-18": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 3,
+      "upgrade": 3,
+      "dinner_for_two": 5,
+      "wifi_premium": 999,
+      "bottle_of_wine": 8
+    }
+  },
+  "2026-12-19": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 5,
+      "upgrade": 2,
+      "dinner_for_two": 5,
+      "wifi_premium": 999,
+      "bottle_of_wine": 8
+    }
+  }
+}
