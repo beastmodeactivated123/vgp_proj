@@ -5,5 +5,13 @@
   "late_checkout": "Hi {first_name}, enjoy a relaxed {arrival_day} morning with late checkout (until 2pm) for ${price}.",
   "early_checkin": "Hi {first_name}, start your {arrival_day} early with check-in from 11am for ${price}.",
   "wifi_premium": "Hi {first_name}, stay connected throughout your stay with Premium High-Speed Wi-Fi for ${price}.",
-  "bottle_of_wine": "Hi {first_name}, arrive to a bottle of wine waiting in your room for ${price}."
+  "bottle_of_wine": "Hi {first_name}, arrive to a bottle of wine waiting in your room for ${price}.",
+  "couples_massage": "Hi {first_name}, share a 90-minute couples massage during your {arrival_day} stay at Market Street Lodge, for ${price}.",
+  "breakfast_for_two": "Hi {first_name}, start each morning with breakfast for two at Market Street Lodge, for ${price}.",
+  "celebration_package": "Hi {first_name}, make your celebration special with cake and sparkling wine in your room, for ${price}.",
+  "parking": "Hi {first_name}, driving in on {arrival_day}? Reserve a parking spot for your whole stay for ${price}.",
+  "airport_transfer": "Hi {first_name}, flying in on {arrival_day}? Let us pick you up from the airport for ${price}.",
+  "bike_rental": "Hi {first_name}, explore the neighborhood with two city bikes during your stay, for ${price}.",
+  "kids_welcome_kit": "Hi {first_name}, we can have a kids' welcome kit waiting in your room on {arrival_day}, for ${price}.",
+  "pet_package": "Hi {first_name}, bringing a pet? Our pet stay package has a bed, bowls and treats ready for ${price}."
 }

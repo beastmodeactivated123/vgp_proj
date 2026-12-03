@@ -1,380 +1,9722 @@
 [
-  {
-    "segment": "couple_weekend",
-    "perk": "spa_60",
-    "offered": 118,
-    "accepted": 28
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "spa_60",
-    "offered": 92,
-    "accepted": 12
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "spa_60",
-    "offered": 217,
-    "accepted": 9
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "spa_60",
-    "offered": 94,
-    "accepted": 2
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "spa_60",
-    "offered": 134,
-    "accepted": 15
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "spa_60",
-    "offered": 191,
-    "accepted": 10
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "spa_60",
-    "offered": 141,
-    "accepted": 11
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "spa_60",
-    "offered": 188,
-    "accepted": 8
-  },
-  {
-    "segment": "business",
-    "perk": "spa_60",
-    "offered": 111,
-    "accepted": 2
-  },
-  {
-    "segment": "couple_weekend",
-    "perk": "upgrade",
-    "offered": 95,
-    "accepted": 14
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "upgrade",
-    "offered": 181,
-    "accepted": 20
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "upgrade",
-    "offered": 136,
-    "accepted": 16
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "upgrade",
-    "offered": 114,
-    "accepted": 12
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "upgrade",
-    "offered": 116,
-    "accepted": 11
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "upgrade",
-    "offered": 158,
-    "accepted": 14
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "upgrade",
-    "offered": 126,
-    "accepted": 17
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "upgrade",
-    "offered": 128,
-    "accepted": 12
-  },
-  {
-    "segment": "business",
-    "perk": "upgrade",
-    "offered": 220,
-    "accepted": 25
-  },
-  {
-    "segment": "couple_weekend",
-    "perk": "dinner_for_two",
-    "offered": 95,
-    "accepted": 19
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "dinner_for_two",
-    "offered": 207,
-    "accepted": 34
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "dinner_for_two",
-    "offered": 189,
-    "accepted": 12
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "dinner_for_two",
-    "offered": 199,
-    "accepted": 9
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "dinner_for_two",
-    "offered": 196,
-    "accepted": 14
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "dinner_for_two",
-    "offered": 143,
-    "accepted": 7
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "dinner_for_two",
-    "offered": 142,
-    "accepted": 15
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "dinner_for_two",
-    "offered": 156,
-    "accepted": 11
-  },
-  {
-    "segment": "business",
-    "perk": "dinner_for_two",
-    "offered": 167,
-    "accepted": 8
-  },
-  {
-    "segment": "couple_weekend",
-    "perk": "late_checkout",
-    "offered": 153,
-    "accepted": 20
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "late_checkout",
-    "offered": 98,
-    "accepted": 11
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "late_checkout",
-    "offered": 187,
-    "accepted": 22
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "late_checkout",
-    "offered": 167,
-    "accepted": 18
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "late_checkout",
-    "offered": 205,
-    "accepted": 20
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "late_checkout",
-    "offered": 99,
-    "accepted": 15
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "late_checkout",
-    "offered": 160,
-    "accepted": 17
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "late_checkout",
-    "offered": 169,
-    "accepted": 16
-  },
-  {
-    "segment": "business",
-    "perk": "late_checkout",
-    "offered": 196,
-    "accepted": 28
-  },
-  {
-    "segment": "couple_weekend",
-    "perk": "early_checkin",
-    "offered": 103,
-    "accepted": 10
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "early_checkin",
-    "offered": 201,
-    "accepted": 23
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "early_checkin",
-    "offered": 96,
-    "accepted": 14
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "early_checkin",
-    "offered": 159,
-    "accepted": 18
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "early_checkin",
-    "offered": 194,
-    "accepted": 20
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "early_checkin",
-    "offered": 178,
-    "accepted": 17
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "early_checkin",
-    "offered": 168,
-    "accepted": 21
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "early_checkin",
-    "offered": 198,
-    "accepted": 17
-  },
-  {
-    "segment": "business",
-    "perk": "early_checkin",
-    "offered": 109,
-    "accepted": 11
-  },
-  {
-    "segment": "couple_weekend",
-    "perk": "wifi_premium",
-    "offered": 135,
-    "accepted": 8
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "wifi_premium",
-    "offered": 113,
-    "accepted": 9
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "wifi_premium",
-    "offered": 181,
-    "accepted": 12
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "wifi_premium",
-    "offered": 207,
-    "accepted": 14
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "wifi_premium",
-    "offered": 194,
-    "accepted": 15
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "wifi_premium",
-    "offered": 151,
-    "accepted": 15
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "wifi_premium",
-    "offered": 190,
-    "accepted": 13
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "wifi_premium",
-    "offered": 151,
-    "accepted": 12
-  },
-  {
-    "segment": "business",
-    "perk": "wifi_premium",
-    "offered": 171,
-    "accepted": 45
-  },
-  {
-    "segment": "couple_weekend",
-    "perk": "bottle_of_wine",
-    "offered": 177,
-    "accepted": 34
-  },
-  {
-    "segment": "couple_weekday",
-    "perk": "bottle_of_wine",
-    "offered": 118,
-    "accepted": 20
-  },
-  {
-    "segment": "family_weekend",
-    "perk": "bottle_of_wine",
-    "offered": 118,
-    "accepted": 5
-  },
-  {
-    "segment": "family_weekday",
-    "perk": "bottle_of_wine",
-    "offered": 139,
-    "accepted": 5
-  },
-  {
-    "segment": "solo_weekend",
-    "perk": "bottle_of_wine",
-    "offered": 126,
-    "accepted": 9
-  },
-  {
-    "segment": "solo_weekday",
-    "perk": "bottle_of_wine",
-    "offered": 81,
-    "accepted": 5
-  },
-  {
-    "segment": "group_weekend",
-    "perk": "bottle_of_wine",
-    "offered": 216,
-    "accepted": 19
-  },
-  {
-    "segment": "group_weekday",
-    "perk": "bottle_of_wine",
-    "offered": 161,
-    "accepted": 12
-  },
-  {
-    "segment": "business",
-    "perk": "bottle_of_wine",
-    "offered": 211,
-    "accepted": 10
-  }
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 59,
+  "accepted": 28
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 57,
+  "accepted": 42
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 30,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 29,
+  "accepted": 24
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 60,
+  "accepted": 33
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 61,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 39,
+  "accepted": 7
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 62,
+  "accepted": 19
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 61,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 12
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 33,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 34,
+  "accepted": 10
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 61,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 68,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 62,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 37,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 61,
+  "accepted": 9
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 38,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 59,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 45,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 40,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 30,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 58,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 46,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 43,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 29,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 51,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 46,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 67,
+  "accepted": 34
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 60,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 45,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 62,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 42,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 67,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 71,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 68,
+  "accepted": 17
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 43,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 67,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 64,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 28,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 40,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 53,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 42,
+  "accepted": 5
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 42,
+  "accepted": 5
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 49,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 39,
+  "accepted": 4
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 62,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 51,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 64,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 33,
+  "accepted": 4
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 57,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 66,
+  "accepted": 6
+ },
+ {
+  "segment": "business",
+  "perk": "spa_60",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 28,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 74,
+  "accepted": 30
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 68,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 50,
+  "accepted": 23
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 49
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 37,
+  "accepted": 23
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 38,
+  "accepted": 28
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 32,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 61,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 31,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 64,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 47,
+  "accepted": 31
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 56,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 44,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 62
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 36
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 26,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 58,
+  "accepted": 30
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 69,
+  "accepted": 21
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 44,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 30
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 35,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 26
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 74,
+  "accepted": 36
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 17
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 75,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 39,
+  "accepted": 24
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 20
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 26,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 34
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 63,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 53,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 71,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 48,
+  "accepted": 28
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 31,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 17
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 19
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 64,
+  "accepted": 22
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 47,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 32,
+  "accepted": 26
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 75,
+  "accepted": 44
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 29
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 36,
+  "accepted": 19
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 71,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 50,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 35,
+  "accepted": 24
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 30
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 34,
+  "accepted": 16
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 63,
+  "accepted": 20
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 67,
+  "accepted": 17
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 33,
+  "accepted": 7
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 71,
+  "accepted": 42
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 58,
+  "accepted": 29
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 33,
+  "accepted": 24
+ },
+ {
+  "segment": "business",
+  "perk": "upgrade",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 37,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 38,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 40,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 45,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 40
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 47,
+  "accepted": 40
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 67,
+  "accepted": 37
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 58,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 57,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 26,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 74,
+  "accepted": 62
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 25,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 23
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 21
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 32,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 45,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 58,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 37,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 74,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 53,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 73,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 64,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 4
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 69,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 57,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 9
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 40,
+  "accepted": 4
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 37,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 33,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 29,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 32,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 4
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 33,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 39,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 31,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 67,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 35,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 57,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 51,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 45,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 48,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 60,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 70,
+  "accepted": 28
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 46,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 75,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 42,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 74,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 10
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 10
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 4
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 59,
+  "accepted": 6
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 61,
+  "accepted": 5
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 45,
+  "accepted": 11
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 4
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 36,
+  "accepted": 8
+ },
+ {
+  "segment": "business",
+  "perk": "dinner_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 29,
+  "accepted": 4
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 26,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 32,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 46,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 51,
+  "accepted": 26
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 42,
+  "accepted": 29
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 27,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 40,
+  "accepted": 12
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 35,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 36,
+  "accepted": 12
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 58,
+  "accepted": 26
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 19
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 68,
+  "accepted": 37
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 22
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 60,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 57,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 53,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 36
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 32
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 44,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 39,
+  "accepted": 12
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 70,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 33,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 47,
+  "accepted": 21
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 33,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 34
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 41,
+  "accepted": 25
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 49,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 28
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 25
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 17
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 36,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 53,
+  "accepted": 27
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 48,
+  "accepted": 22
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 27
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 44,
+  "accepted": 25
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 36,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 49,
+  "accepted": 24
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 42,
+  "accepted": 20
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 28
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 74,
+  "accepted": 49
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 27,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 39,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 58,
+  "accepted": 19
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 19
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 70,
+  "accepted": 35
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 63,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 45,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 71,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 70,
+  "accepted": 22
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 37
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 33
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 33,
+  "accepted": 13
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 73,
+  "accepted": 28
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 26,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 31
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 70,
+  "accepted": 42
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 38
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 30,
+  "accepted": 22
+ },
+ {
+  "segment": "business",
+  "perk": "late_checkout",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 33,
+  "accepted": 19
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 31,
+  "accepted": 9
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 53,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 26
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 59,
+  "accepted": 19
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 56,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 72,
+  "accepted": 47
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 59,
+  "accepted": 38
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 58,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 72,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 29,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 40,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 35
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 29,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 9
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 66,
+  "accepted": 35
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 20
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 37
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 61,
+  "accepted": 44
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 36
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 42,
+  "accepted": 12
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 31,
+  "accepted": 11
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 68,
+  "accepted": 34
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 70,
+  "accepted": 31
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 54,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 74,
+  "accepted": 35
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 60,
+  "accepted": 38
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 18
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 26,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 53,
+  "accepted": 21
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 49,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 30,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 58,
+  "accepted": 28
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 48,
+  "accepted": 23
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 32,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 35,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 18
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 50,
+  "accepted": 29
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 34,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 49,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 46,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 25
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 37,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 72,
+  "accepted": 31
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 48,
+  "accepted": 27
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 49,
+  "accepted": 24
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 62,
+  "accepted": 19
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 28,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 28,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 42,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 45,
+  "accepted": 23
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 48,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 15
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 33
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 60,
+  "accepted": 24
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 71,
+  "accepted": 31
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 71,
+  "accepted": 25
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 64,
+  "accepted": 37
+ },
+ {
+  "segment": "business",
+  "perk": "early_checkin",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 41
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 56,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 60,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 43,
+  "accepted": 7
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 23
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 24
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 66,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 9
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 38,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 53,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 73,
+  "accepted": 33
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 33,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 40,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 46,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 45,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 37,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 49,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 58,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 42,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 61,
+  "accepted": 11
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 33,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 58,
+  "accepted": 11
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 40,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 66,
+  "accepted": 26
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 17
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 26,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 22
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 58,
+  "accepted": 34
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 53,
+  "accepted": 30
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 68,
+  "accepted": 18
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 71,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 73,
+  "accepted": 20
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 30,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 33,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 27,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 44,
+  "accepted": 7
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 65,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 73,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 29,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 62,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 59,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 45,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 40,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 40,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 70,
+  "accepted": 32
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 28,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 56,
+  "accepted": 32
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 50
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 27
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 32
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 39,
+  "accepted": 35
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 59
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 51,
+  "accepted": 41
+ },
+ {
+  "segment": "business",
+  "perk": "wifi_premium",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 41
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 57,
+  "accepted": 24
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 23
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 37,
+  "accepted": 33
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 39,
+  "accepted": 26
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 43,
+  "accepted": 34
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 64,
+  "accepted": 40
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 36,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 31
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 27
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 70,
+  "accepted": 41
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 70,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 71,
+  "accepted": 10
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 46,
+  "accepted": 12
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 12
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 72,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 9
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 49,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 46,
+  "accepted": 4
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 31,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 42,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 32,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 44,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 70,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 48,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 53,
+  "accepted": 20
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 48,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 22
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 51,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 4
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 28,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 63,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 42,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 64,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 45,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 44,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 73,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 31
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 70,
+  "accepted": 25
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 74,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 7
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 24
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 63,
+  "accepted": 26
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 45,
+  "accepted": 13
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 75,
+  "accepted": 8
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 30,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 50,
+  "accepted": 5
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 40,
+  "accepted": 4
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 66,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 60,
+  "accepted": 8
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 35,
+  "accepted": 7
+ },
+ {
+  "segment": "business",
+  "perk": "bottle_of_wine",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 7
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 38,
+  "accepted": 3
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 5
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 53,
+  "accepted": 3
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 33,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 64,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 40,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 74,
+  "accepted": 9
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 32,
+  "accepted": 4
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 61,
+  "accepted": 5
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 41,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 37,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 36,
+  "accepted": 4
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 29,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 40,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 0
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 27,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 48,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 0
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 62,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 29,
+  "accepted": 0
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 36,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 1
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 70,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 38,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 46,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 38,
+  "accepted": 0
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 27,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 25,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 51,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 36,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 0
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 75,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 0
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 31,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 67,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 69,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 51,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 47,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 48,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 52,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 0
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 48,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 35,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 28,
+  "accepted": 1
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 64,
+  "accepted": 0
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 72,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 34,
+  "accepted": 0
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 35,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 0
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "couples_massage",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 37,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 49,
+  "accepted": 32
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 70,
+  "accepted": 32
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 35,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 39,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 64,
+  "accepted": 24
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 38,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 58,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 47,
+  "accepted": 26
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 40,
+  "accepted": 20
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 26
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 60,
+  "accepted": 29
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 23
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 45,
+  "accepted": 11
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 63,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 65,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 66,
+  "accepted": 38
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 62,
+  "accepted": 29
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 24
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 53,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 36,
+  "accepted": 12
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 64,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 21
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 73,
+  "accepted": 20
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 54,
+  "accepted": 32
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 31
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 29,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 24
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 53,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 67,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 71,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 71,
+  "accepted": 27
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 21
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 28
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 29,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 71,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 32,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 75,
+  "accepted": 31
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 75,
+  "accepted": 27
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 18
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 64,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 57,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 55,
+  "accepted": 30
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 40,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 27,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 42,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 74,
+  "accepted": 33
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 65,
+  "accepted": 29
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 53,
+  "accepted": 29
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 28
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 31,
+  "accepted": 8
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 59,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 50,
+  "accepted": 12
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 48,
+  "accepted": 11
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 48,
+  "accepted": 18
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 48,
+  "accepted": 18
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 30,
+  "accepted": 11
+ },
+ {
+  "segment": "business",
+  "perk": "breakfast_for_two",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 36,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 58,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 45,
+  "accepted": 40
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 72,
+  "accepted": 57
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 65,
+  "accepted": 36
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 57,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 9
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 27,
+  "accepted": 5
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 25,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 44,
+  "accepted": 24
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 47,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 51,
+  "accepted": 22
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 62,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 48,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 11
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 25,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 40,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 53,
+  "accepted": 22
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 26
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 67,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 10
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 25,
+  "accepted": 3
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 60,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 53,
+  "accepted": 24
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 58,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 40,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 25,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 59,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 36,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 28,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 37,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 66,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 64,
+  "accepted": 5
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 44,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 65,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 71,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 70,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 72,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 30,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 53,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 31,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 46,
+  "accepted": 27
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 37
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 26
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 42,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 75,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 38,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 57,
+  "accepted": 25
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 72,
+  "accepted": 32
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 35,
+  "accepted": 9
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 45,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 49,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 40,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 65,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 67,
+  "accepted": 9
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 59,
+  "accepted": 6
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 58,
+  "accepted": 6
+ },
+ {
+  "segment": "business",
+  "perk": "celebration_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 26,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 71,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 44,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 50,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 29,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 35,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 64,
+  "accepted": 31
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 29
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 69,
+  "accepted": 23
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 7
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 66,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 27
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 27,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 62,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 24
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 59,
+  "accepted": 38
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 29,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 73,
+  "accepted": 34
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 30
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 38,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 27,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 73,
+  "accepted": 42
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 65
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 43,
+  "accepted": 38
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 33,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 73,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 43,
+  "accepted": 23
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 47,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 51
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 45,
+  "accepted": 35
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 63,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 26,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 26,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 74,
+  "accepted": 24
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 59,
+  "accepted": 27
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 70,
+  "accepted": 31
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 30,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 25,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 43,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 18
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 69,
+  "accepted": 30
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 36,
+  "accepted": 19
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 62,
+  "accepted": 24
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 57,
+  "accepted": 18
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 35,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 38,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 39,
+  "accepted": 24
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 32,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 74,
+  "accepted": 59
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 46
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 65,
+  "accepted": 22
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 31,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 50,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 40
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 29
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 38,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 32
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 57,
+  "accepted": 18
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 65,
+  "accepted": 17
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 18
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 21
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 73,
+  "accepted": 36
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 13
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 45,
+  "accepted": 26
+ },
+ {
+  "segment": "business",
+  "perk": "parking",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 53,
+  "accepted": 32
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 72,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 74,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 39,
+  "accepted": 5
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 54,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 69,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 73,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 64,
+  "accepted": 12
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 3
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 71,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 58,
+  "accepted": 7
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 40,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 37,
+  "accepted": 6
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 71,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 35,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 31,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 4
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 75,
+  "accepted": 24
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 37,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 31,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 25,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 75,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 39,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 26,
+  "accepted": 4
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 63,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 25,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 52,
+  "accepted": 21
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 67,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 74,
+  "accepted": 22
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 62,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 26
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 32,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 45,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 9
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 50,
+  "accepted": 6
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 17
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 26,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 51,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 25
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 36,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 45,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 49,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 31,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 59,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 70,
+  "accepted": 25
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 37,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 31,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 54,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 70,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 48,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 51,
+  "accepted": 9
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 54,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 68,
+  "accepted": 13
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 57,
+  "accepted": 22
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 32,
+  "accepted": 9
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 64,
+  "accepted": 28
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 7
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 49,
+  "accepted": 23
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 25,
+  "accepted": 7
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 28
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 68,
+  "accepted": 26
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 29
+ },
+ {
+  "segment": "business",
+  "perk": "airport_transfer",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 58,
+  "accepted": 19
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 50,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 35,
+  "accepted": 11
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 74,
+  "accepted": 18
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 35
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 34
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 25
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 34,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 75,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 12
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 73,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 33,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 22
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 16
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 49,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 52,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 15
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 71,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 47,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 44,
+  "accepted": 23
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 36
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 48,
+  "accepted": 22
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 44,
+  "accepted": 7
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 5
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 61,
+  "accepted": 10
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 75,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 58,
+  "accepted": 24
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 65,
+  "accepted": 23
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 29,
+  "accepted": 8
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 41,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 62,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 39,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 53,
+  "accepted": 15
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 22
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 50,
+  "accepted": 28
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 35,
+  "accepted": 26
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 43
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 75,
+  "accepted": 16
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 60,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 44,
+  "accepted": 10
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 30,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 53,
+  "accepted": 21
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 32,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 41,
+  "accepted": 16
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 33,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 60,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 15
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 22
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 56,
+  "accepted": 35
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 63,
+  "accepted": 32
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 25,
+  "accepted": 17
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 45,
+  "accepted": 23
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 61,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 43,
+  "accepted": 7
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 48,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 68,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 64,
+  "accepted": 20
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 72,
+  "accepted": 20
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 46,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 31,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 34,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 70,
+  "accepted": 6
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 33,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 67,
+  "accepted": 7
+ },
+ {
+  "segment": "business",
+  "perk": "bike_rental",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 55,
+  "accepted": 5
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 38,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 46,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 60,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 43,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 57,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 57,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 38,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 75,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 65,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 1
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 60,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 59,
+  "accepted": 2
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 29
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 25,
+  "accepted": 12
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 55,
+  "accepted": 27
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 67,
+  "accepted": 36
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 57,
+  "accepted": 42
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 64,
+  "accepted": 58
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 69,
+  "accepted": 59
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 35
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 27,
+  "accepted": 11
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 36,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 36,
+  "accepted": 25
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 51,
+  "accepted": 40
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 66,
+  "accepted": 56
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 33,
+  "accepted": 20
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 44,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 27,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 52,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 62,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 58,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 32,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 50,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 25,
+  "accepted": 1
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 67,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 55,
+  "accepted": 2
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 60,
+  "accepted": 3
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 52,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 68,
+  "accepted": 5
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 32,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 26,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 61,
+  "accepted": 7
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 71,
+  "accepted": 7
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 28,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 72,
+  "accepted": 3
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 34,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 30,
+  "accepted": 2
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 60,
+  "accepted": 5
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 41,
+  "accepted": 4
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 28,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 25,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 64,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 44,
+  "accepted": 1
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 63,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 45,
+  "accepted": 2
+ },
+ {
+  "segment": "business",
+  "perk": "kids_welcome_kit",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 61,
+  "accepted": 2
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 55,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 8
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 32,
+  "accepted": 9
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 66,
+  "accepted": 15
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 51,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 74,
+  "accepted": 31
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 42,
+  "accepted": 21
+ },
+ {
+  "segment": "couple_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 61,
+  "accepted": 28
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 42,
+  "accepted": 10
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 66,
+  "accepted": 13
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 63,
+  "accepted": 17
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 63,
+  "accepted": 14
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 25,
+  "accepted": 12
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 63,
+  "accepted": 29
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 62,
+  "accepted": 32
+ },
+ {
+  "segment": "couple_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 40,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 68,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 74,
+  "accepted": 18
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 53,
+  "accepted": 17
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 25,
+  "accepted": 6
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 42,
+  "accepted": 20
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 62,
+  "accepted": 28
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 73,
+  "accepted": 42
+ },
+ {
+  "segment": "family_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 27,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 34,
+  "accepted": 8
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 61,
+  "accepted": 16
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 60,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 56,
+  "accepted": 14
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 30,
+  "accepted": 13
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 56,
+  "accepted": 24
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 37,
+  "accepted": 19
+ },
+ {
+  "segment": "family_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 71,
+  "accepted": 32
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 39,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 28,
+  "accepted": 7
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 54,
+  "accepted": 18
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 41,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 25,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 54,
+  "accepted": 30
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 59,
+  "accepted": 34
+ },
+ {
+  "segment": "solo_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 74,
+  "accepted": 41
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 12
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 41,
+  "accepted": 11
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 58,
+  "accepted": 19
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 57,
+  "accepted": 14
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 37,
+  "accepted": 20
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 30,
+  "accepted": 13
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 69,
+  "accepted": 32
+ },
+ {
+  "segment": "solo_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 61,
+  "accepted": 26
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 50,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 8
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 56,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 31,
+  "accepted": 6
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 54,
+  "accepted": 22
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 34,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 26,
+  "accepted": 10
+ },
+ {
+  "segment": "group_weekend",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 58,
+  "accepted": 21
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 31,
+  "accepted": 7
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 61,
+  "accepted": 11
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 61,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 74,
+  "accepted": 14
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 31,
+  "accepted": 12
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 74,
+  "accepted": 32
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 63,
+  "accepted": 27
+ },
+ {
+  "segment": "group_weekday",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 41,
+  "accepted": 18
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": false,
+  "offered": 46,
+  "accepted": 5
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "long",
+  "budget": true,
+  "offered": 36,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": false,
+  "offered": 26,
+  "accepted": 3
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": false,
+  "lead": "short",
+  "budget": true,
+  "offered": 60,
+  "accepted": 5
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": false,
+  "offered": 70,
+  "accepted": 13
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "long",
+  "budget": true,
+  "offered": 29,
+  "accepted": 5
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": false,
+  "offered": 65,
+  "accepted": 13
+ },
+ {
+  "segment": "business",
+  "perk": "pet_package",
+  "signal": true,
+  "lead": "short",
+  "budget": true,
+  "offered": 32,
+  "accepted": 5
+ }
 ]

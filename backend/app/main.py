@@ -7,13 +7,29 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import state
+from . import dashboard, state
 from .coordinator import run_coordinator
 
 app = FastAPI(title="Value Generation Project")
+
+
+@app.middleware("http")
+async def no_cache_frontend(request, call_next):
+    # Make browsers re-check the frontend files so a stale app.js never runs
+    # against a newer API.
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.on_event("startup")
+def start_with_nothing_offered():
+    # Each server start begins with no plan; the specialist runs it on demand.
+    state.clear_all_state()
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend"
 
@@ -27,6 +43,30 @@ class StaffConfirmRequest(BaseModel):
     confirmed: bool
 
 
+class RespondRequest(BaseModel):
+    action: str  # accept | decline | simulate
+
+
+class GuestRequest(BaseModel):
+    # Booking details and checklist answers only. No nationality, language,
+    # gender, age or accessibility fields exist here on purpose (R-ETH-04).
+    first_name: str | None = None
+    email: str | None = None
+    arrival: str
+    nights: int = 2
+    adults: int = 2
+    children: int = 0
+    room: str = "Deluxe King"
+    rate: int = 189
+    rate_plan: str = "flexible"
+    lead_days: int = 14
+    channel: str = "direct"
+    returning: bool = False
+    loyalty_member: bool = False
+    checklist: dict | None = None
+    note_text: str | None = None
+
+
 @app.get("/api/hotels")
 def get_hotels():
     return state.list_hotels()
@@ -34,10 +74,32 @@ def get_hotels():
 
 @app.get("/api/hotels/{hotel_id}/plan")
 def get_plan(hotel_id: str):
+    """Returns the saved plan, or null if the weekly plan hasn't been run yet."""
+    if hotel_id not in {h["hotel_id"] for h in state.list_hotels()}:
+        raise HTTPException(status_code=404, detail=f"Unknown hotel: {hotel_id}")
     try:
-        return state.get_or_run_plan(hotel_id)
+        return state.load_state(hotel_id)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail=f"Unknown hotel: {hotel_id}")
+
+
+def _require_hotel(hotel_id: str) -> None:
+    if hotel_id not in {h["hotel_id"] for h in state.list_hotels()}:
+        raise HTTPException(status_code=404, detail=f"Unknown hotel: {hotel_id}")
+
+
+@app.get("/api/hotels/{hotel_id}/overview")
+def get_overview(hotel_id: str):
+    """This hotel's own dashboard numbers only (R-PRIV-02)."""
+    _require_hotel(hotel_id)
+    return dashboard.hotel_overview(hotel_id, state.load_state(hotel_id))
+
+
+@app.get("/api/hotels/{hotel_id}/network")
+def get_network(hotel_id: str):
+    """Pooled, anonymized acceptance patterns + this hotel's own margins."""
+    _require_hotel(hotel_id)
+    return dashboard.network_trends(hotel_id)
 
 
 @app.post("/api/hotels/{hotel_id}/run")
@@ -58,10 +120,55 @@ def review_booking(hotel_id: str, booking_id: str, body: ReviewRequest):
 
 @app.post("/api/hotels/{hotel_id}/bookings/{booking_id}/accept")
 def accept_booking(hotel_id: str, booking_id: str):
+    return respond_booking(hotel_id, booking_id, RespondRequest(action="accept"))
+
+
+@app.post("/api/hotels/{hotel_id}/bookings/{booking_id}/respond")
+def respond_booking(hotel_id: str, booking_id: str, body: RespondRequest):
+    """Guest response for the demo: accept, decline, or 'simulate' (seeded draw)."""
     try:
-        return state.accept_booking(hotel_id, booking_id)
+        return state.respond(hotel_id, booking_id, body.action)
     except KeyError:
         raise HTTPException(status_code=404, detail=f"Unknown booking: {booking_id}")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/hotels/{hotel_id}/run/start")
+def run_start(hotel_id: str):
+    """Live demo: reset the plan and queue every guest (nothing processed yet)."""
+    _require_hotel(hotel_id)
+    st = state.start_run(hotel_id)
+    return {"total": st["run"]["total"], "cursor": 0, "summary": st["summary"], "rows": list(st["rows"].values())}
+
+
+@app.post("/api/hotels/{hotel_id}/run/step")
+def run_step(hotel_id: str, count: int = 1):
+    """Live demo: take the next `count` guests through the whole flow."""
+    _require_hotel(hotel_id)
+    try:
+        return state.step_run(hotel_id, max(1, min(count, 500)))
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+
+
+@app.get("/api/hotels/{hotel_id}/guest-options")
+def guest_options(hotel_id: str):
+    """What the Add guest form can offer for this hotel."""
+    _require_hotel(hotel_id)
+    st = state.load_state(hotel_id)
+    availability = st["availability"] if st else json.loads((state.HOTELS_DIR / hotel_id / "availability.json").read_text())
+    return {"dates": sorted(availability)}
+
+
+@app.post("/api/hotels/{hotel_id}/guests")
+def add_guest(hotel_id: str, body: GuestRequest):
+    """Add a guest live; the coordinator agent recommends a perk (rules decide)."""
+    _require_hotel(hotel_id)
+    try:
+        return state.add_guest(hotel_id, body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @app.post("/api/hotels/{hotel_id}/bookings/{booking_id}/staff-confirm")
@@ -94,15 +201,25 @@ def send_email(hotel_id: str, booking_id: str):
 def narrate_booking(hotel_id: str, booking_id: str):
     """On-demand Module 6 walkthrough for one booking (slow -- a live LLM
     call; see trace_log.md on why this isn't run for the whole weekly batch)."""
-    plan = state.get_or_run_plan(hotel_id)
+    plan = state.load_state(hotel_id)
+    if plan is None:
+        raise HTTPException(status_code=409, detail="Run the weekly plan first.")
     row = plan["rows"].get(booking_id)
     if row is None:
         raise HTTPException(status_code=404, detail=f"Unknown booking: {booking_id}")
 
     hotel_dir = state.HOTELS_DIR / hotel_id
     config = json.loads((hotel_dir / "config.json").read_text())
-    result = run_coordinator(row["raw_booking"], config, plan["availability"])
+    result = run_coordinator(row["raw_booking"], config, plan["availability"], set(plan["forced_request_only"]))
     return {"narration": result["narration"], "decision": result["decision"]}
+
+
+@app.get("/", response_class=HTMLResponse)
+def index():
+    """Serve the page with every CSS/JS URL stamped by the newest frontend file
+    time, so a browser can never pair fresh HTML with a stale cached stylesheet."""
+    version = str(int(max(p.stat().st_mtime for p in FRONTEND_DIR.iterdir() if p.is_file())))
+    return (FRONTEND_DIR / "index.html").read_text(encoding="utf-8").replace("{{v}}", version)
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

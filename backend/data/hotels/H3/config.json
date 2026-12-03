@@ -4,9 +4,12 @@
   "city": "Burlington, VT",
   "run_week_start": "2026-12-08",
   "run_week_end": "2026-12-14",
-  "down_dates": ["2026-12-10", "2026-12-11"],
+  "down_dates": [
+    "2026-12-10",
+    "2026-12-11"
+  ],
   "thresholds": {
-    "reasonable_chance_threshold": 0.10,
+    "reasonable_chance_threshold": 0.1,
     "oversell_limit_per_perk_per_week": 2,
     "high_price_flag_threshold": 100,
     "availability_check_timeout_seconds": 5,
@@ -20,7 +23,15 @@
     {"perk": "late_checkout", "display_name": "Late Checkout (2pm)", "short_name": "late checkout", "price": 28, "cost": 9, "min_price": 18, "checkable": false},
     {"perk": "early_checkin", "display_name": "Early Check-In (11am)", "short_name": "early check-in", "price": 22, "cost": 7, "min_price": 14, "checkable": false},
     {"perk": "wifi_premium", "display_name": "Premium High-Speed Wi-Fi", "short_name": "wifi", "price": 14, "cost": 3, "min_price": 7, "checkable": true},
-    {"perk": "bottle_of_wine", "display_name": "Bottle of Wine on Arrival", "short_name": "wine", "price": 34, "cost": 12, "min_price": 19, "checkable": true}
+    {"perk": "bottle_of_wine", "display_name": "Bottle of Wine on Arrival", "short_name": "wine", "price": 34, "cost": 12, "min_price": 19, "checkable": true},
+    {"perk": "couples_massage", "display_name": "90-Minute Couples Massage", "short_name": "couples massage", "price": 211, "cost": 106, "min_price": 173, "checkable": true, "requires": {"min_adults": 2}},
+    {"perk": "breakfast_for_two", "display_name": "Breakfast for Two", "short_name": "breakfast", "price": 31, "cost": 13, "min_price": 21, "checkable": false, "requires": {"min_adults": 2}},
+    {"perk": "celebration_package", "display_name": "Celebration Package (cake and sparkling wine)", "short_name": "celebration package", "price": 53, "cost": 21, "min_price": 38, "checkable": false, "requires": {"occasion": true}},
+    {"perk": "parking", "display_name": "Reserved Parking for Your Stay", "short_name": "parking", "price": 24, "cost": 5, "min_price": 14, "checkable": true, "requires": {"arriving_by": ["car"]}},
+    {"perk": "airport_transfer", "display_name": "Airport Transfer", "short_name": "airport transfer", "price": 62, "cost": 34, "min_price": 48, "checkable": false, "requires": {"arriving_by": ["flight"]}},
+    {"perk": "bike_rental", "display_name": "City Bike Rental for Two", "short_name": "bike rental", "price": 29, "cost": 8, "min_price": 17, "checkable": true},
+    {"perk": "kids_welcome_kit", "display_name": "Kids' Welcome Kit", "short_name": "kids' kit", "price": 19, "cost": 7, "min_price": 12, "checkable": false, "requires": {"min_children": 1}},
+    {"perk": "pet_package", "display_name": "Pet Stay Package", "short_name": "pet package", "price": 38, "cost": 12, "min_price": 24, "checkable": false, "requires": {"pet": true}}
   ],
   "segment_defaults": {
     "couple_weekend": "spa_60",

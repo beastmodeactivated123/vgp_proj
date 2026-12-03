@@ -3,70 +3,98 @@
     "status": "normal",
     "perks": {
       "spa_60": 0,
-      "upgrade": 5,
-      "dinner_for_two": 8,
+      "upgrade": 6,
+      "dinner_for_two": 6,
       "wifi_premium": 999,
-      "bottle_of_wine": 10
+      "bottle_of_wine": 8,
+      "couples_massage": 0,
+      "breakfast_for_two": 10,
+      "parking": 2,
+      "bike_rental": 0
     }
   },
   "2026-12-09": {
     "status": "normal",
     "perks": {
       "spa_60": 0,
-      "upgrade": 5,
-      "dinner_for_two": 5,
+      "upgrade": 2,
+      "dinner_for_two": 3,
       "wifi_premium": 999,
-      "bottle_of_wine": 12
+      "bottle_of_wine": 10,
+      "couples_massage": 2,
+      "breakfast_for_two": 4,
+      "parking": 5,
+      "bike_rental": 2
     }
   },
   "2026-12-10": {
     "status": "normal",
     "perks": {
-      "spa_60": 0,
-      "upgrade": 4,
-      "dinner_for_two": 5,
+      "spa_60": 2,
+      "upgrade": 5,
+      "dinner_for_two": 6,
       "wifi_premium": 999,
-      "bottle_of_wine": 10
+      "bottle_of_wine": 12,
+      "couples_massage": 2,
+      "breakfast_for_two": 8,
+      "parking": 0,
+      "bike_rental": 4
     }
   },
   "2026-12-11": {
     "status": "normal",
     "perks": {
-      "spa_60": 4,
-      "upgrade": 4,
+      "spa_60": 5,
+      "upgrade": 2,
       "dinner_for_two": 8,
       "wifi_premium": 999,
-      "bottle_of_wine": 8
+      "bottle_of_wine": 5,
+      "couples_massage": 3,
+      "breakfast_for_two": 4,
+      "parking": 0,
+      "bike_rental": 3
     }
   },
   "2026-12-12": {
     "status": "normal",
     "perks": {
       "spa_60": 0,
-      "upgrade": 3,
-      "dinner_for_two": 6,
+      "upgrade": 2,
+      "dinner_for_two": 5,
       "wifi_premium": 999,
-      "bottle_of_wine": 8
+      "bottle_of_wine": 5,
+      "couples_massage": 1,
+      "breakfast_for_two": 10,
+      "parking": 3,
+      "bike_rental": 4
     }
   },
   "2026-12-13": {
     "status": "normal",
     "perks": {
       "spa_60": 5,
-      "upgrade": 5,
+      "upgrade": 2,
       "dinner_for_two": 6,
       "wifi_premium": 999,
-      "bottle_of_wine": 5
+      "bottle_of_wine": 8,
+      "couples_massage": 0,
+      "breakfast_for_two": 10,
+      "parking": 5,
+      "bike_rental": 3
     }
   },
   "2026-12-14": {
     "status": "normal",
     "perks": {
-      "spa_60": 0,
-      "upgrade": 4,
-      "dinner_for_two": 4,
+      "spa_60": 5,
+      "upgrade": 3,
+      "dinner_for_two": 5,
       "wifi_premium": 999,
-      "bottle_of_wine": 8
+      "bottle_of_wine": 5,
+      "couples_massage": 2,
+      "breakfast_for_two": 6,
+      "parking": 0,
+      "bike_rental": 0
     }
   }
 }

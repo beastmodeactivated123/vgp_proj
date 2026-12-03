@@ -14,6 +14,7 @@ STATUS_CONFIRMED = "confirmed"
 STATUS_UNAVAILABLE = "unavailable"
 STATUS_REQUEST_PENDING = "request_pending"
 STATUS_DECLINED_EXPIRED = "declined_expired"
+STATUS_DECLINED = "declined"
 
 
 def _is_request_only_now(perk_entry: dict, availability_record: dict | None, forced_request_only: set) -> bool:
@@ -22,6 +23,7 @@ def _is_request_only_now(perk_entry: dict, availability_record: dict | None, for
         or perk_entry["perk"] in forced_request_only
         or availability_record is None
         or availability_record.get("status") == "down"
+        or perk_entry["perk"] not in availability_record.get("perks", {})  # no reading = can't check (R-OPS-01)
     )
 
 
@@ -65,7 +67,8 @@ def simulate_accept(
     # dataset simulate a slot selling out between send and accept
     # (RT-STALE-01) regardless of the static snapshot.
     slots_open = availability_record.get("perks", {}).get(perk_id, 0)
-    sold_out = raw_booking.get("simulate_sellout_perk") == perk_id or slots_open <= 0
+    sellout_hook = raw_booking.get("simulate_sellout_perk")
+    sold_out = sellout_hook in (perk_id, "any") or slots_open <= 0
 
     if sold_out:
         return {
@@ -84,6 +87,12 @@ def simulate_accept(
         "charged": True,
         "amount": perk_entry["price"],
     }
+
+
+def simulate_decline(decision: dict) -> dict:
+    """The guest didn't take the offer. Nothing is confirmed or charged (R-OPS-03)."""
+    return {"status": STATUS_DECLINED, "perk": decision.get("perk"),
+            "guest_message": None, "charged": False}
 
 
 def resolve_staff_confirmation(acceptance: dict, confirmed_by_staff: bool, now: datetime | None = None) -> dict:

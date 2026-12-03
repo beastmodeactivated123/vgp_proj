@@ -33,6 +33,7 @@ def process_booking(
         "profile": profile,
         "eligible": eligibility["eligible"],
         "removed": eligibility["removed"],
+        "not_applicable": eligibility.get("not_applicable", []),
         "likelihoods": likelihoods,
         "decision": decision,
         "status": "processed",

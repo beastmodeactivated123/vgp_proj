@@ -93,6 +93,8 @@ def build_guest_profile(booking: dict, hotel_config: dict) -> dict:
         "returning": booking.get("returning", False),
         "past_perks_bought": booking.get("past_perks_bought", []),
         "vip": booking.get("vip", False),
+        "rate_plan": booking.get("rate_plan", "flexible"),
+        "loyalty_member": booking.get("loyalty_member", False),
         "checklist": checklist,
         "segment": segment,
         "occasion_tag": tags["occasion_tag"],

@@ -16,6 +16,7 @@ engine either way; only the narration's wording degrades.
 from __future__ import annotations
 
 import json
+import time
 
 import requests
 
@@ -31,9 +32,8 @@ and choose_perk -- run fixed business rules and a trained model. You call them i
 read their JSON results.
 
 After EACH tool call, write exactly ONE short, plain sentence (max ~20 words) stating only
-what that tool found -- no filler like "attention: confirm this aligns", no restating numbers
-that aren't decision-relevant, no commentary. Example style: "Spa is full Saturday, removed."
-or "Upgrade has the highest expected profit of what's left."
+what that tool's JSON result says -- no filler, no commentary, nothing from memory. Name perks
+exactly as they appear in the result. If the result removed nothing, say nothing was removed.
 
 Hard rules you must never break:
 - Call check_eligibility first, for the current booking.
@@ -96,17 +96,19 @@ class CoordinatorSession:
     touches this object directly -- it only ever gets back the JSON each
     tool method returns."""
 
-    def __init__(self, raw_booking: dict, hotel_config: dict, availability_by_date: dict):
+    def __init__(self, raw_booking: dict, hotel_config: dict, availability_by_date: dict,
+                 forced_request_only: set | None = None):
         self.profile = build_guest_profile(raw_booking, hotel_config)
         self.hotel_config = hotel_config
         self.availability_by_date = availability_by_date
+        self.forced_request_only = forced_request_only or set()
         self.eligibility_result: dict | None = None
         self.likelihoods: dict | None = None
         self.decision: dict | None = None
 
     def tool_check_eligibility(self) -> dict:
         self.eligibility_result = eligible_perks_for_booking(
-            self.profile, self.hotel_config, self.availability_by_date
+            self.profile, self.hotel_config, self.availability_by_date, self.forced_request_only
         )
         return self.eligibility_result
 
@@ -119,6 +121,10 @@ class CoordinatorSession:
     def tool_choose_perk(self) -> dict:
         if self.eligibility_result is None:
             self.tool_check_eligibility()
+        if self.likelihoods is None:
+            # The decision must never depend on whether the LLM remembered to
+            # ask for likelihoods first (R-OPS-04 is a rule, not a prompt).
+            self.tool_predict_likelihood()
         self.decision = choose_perk(
             self.profile,
             self.eligibility_result["eligible"],
@@ -136,7 +142,12 @@ class CoordinatorSession:
         }
 
 
-def _call_openrouter(messages: list[dict]) -> dict:
+# A live demo can't wait minutes on a free model: the whole LLM narration gets
+# this many seconds, after which the rule-based narrator takes over.
+LLM_TIME_BUDGET_SECONDS = 25
+
+
+def _call_openrouter(messages: list[dict], timeout: float = 30) -> dict:
     response = requests.post(
         f"{OPENROUTER_BASE_URL}/chat/completions",
         headers={
@@ -144,7 +155,7 @@ def _call_openrouter(messages: list[dict]) -> dict:
             "Content-Type": "application/json",
         },
         json={"model": OPENROUTER_MODEL, "messages": messages, "tools": TOOLS, "tool_choice": "auto"},
-        timeout=30,
+        timeout=timeout,
     )
     response.raise_for_status()
     return response.json()
@@ -157,9 +168,13 @@ def _run_with_llm(session: CoordinatorSession, max_turns: int = 6) -> list[str]:
     ]
     narration_lines: list[str] = []
     tool_map = session.tool_map()
+    deadline = time.monotonic() + LLM_TIME_BUDGET_SECONDS
 
     for _ in range(max_turns):
-        data = _call_openrouter(messages)
+        remaining = deadline - time.monotonic()
+        if remaining <= 1:
+            raise TimeoutError(f"LLM narration exceeded {LLM_TIME_BUDGET_SECONDS}s")
+        data = _call_openrouter(messages, timeout=remaining)
         message = data["choices"][0]["message"]
         content = (message.get("content") or "").strip()
         if content:
@@ -192,6 +207,38 @@ def _run_with_llm(session: CoordinatorSession, max_turns: int = 6) -> list[str]:
     return narration_lines
 
 
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def _ungrounded_line(lines: list[str], session: CoordinatorSession) -> str | None:
+    """Fact-check LLM narration against the tool results (R-ETH-02, R-UX-03).
+    Returns the first line that claims something the tools didn't say:
+    a weekday other than the stay's, or a clause calling a perk full/removed
+    that the rules didn't remove."""
+    import re
+    from datetime import date
+
+    elig = session.eligibility_result or {}
+    gone = {r["perk"] for r in elig.get("removed", [])} | {r["perk"] for r in elig.get("not_applicable", [])}
+    arrival_day = WEEKDAYS[date.fromisoformat(session.profile["arrival"]).weekday()]
+    aliases = []
+    for p in session.hotel_config["perks"]:
+        for alias in {p["perk"], p["perk"].replace("_", " "), p["short_name"], p["display_name"]}:
+            aliases.append((re.compile(r"\b" + re.escape(alias.lower()) + r"\b"), p["perk"]))
+    removal_words = re.compile(r"\b(full|removed|sold out|unavailable|not available)\b")
+
+    for line in lines:
+        low = line.lower()
+        if any(re.search(r"\b" + day + r"\b", low) for day in WEEKDAYS if day != arrival_day):
+            return line
+        for clause in re.split(r"[.;,:]| and | but ", low):
+            if removal_words.search(clause):
+                mentioned = {pid for rx, pid in aliases if rx.search(clause)}
+                if mentioned - gone:
+                    return line
+    return None
+
+
 def _run_with_fallback_narrator(session: CoordinatorSession, reason: str) -> list[str]:
     """Deterministic, rule-based narration -- same tools, no LLM. Used when
     there's no API key or the LLM call fails, so the demo never breaks."""
@@ -200,6 +247,10 @@ def _run_with_fallback_narrator(session: CoordinatorSession, reason: str) -> lis
     eligibility = session.tool_check_eligibility()
     removed = eligibility["removed"]
     stay_date = session.profile["arrival"]
+    not_applicable = eligibility.get("not_applicable", [])
+    if not_applicable:
+        names = ", ".join(n["perk"] for n in not_applicable)
+        lines.append(f"Fit check (R-OPS-06): {len(not_applicable)} perk(s) don't fit this booking ({names}).")
     if removed:
         parts = [f"{r['perk']} ({r['rule']}: {r['why']})" for r in removed]
         lines.append(f"Checked availability for {stay_date}: removed {', '.join(parts)}.")
@@ -225,14 +276,22 @@ def _run_with_fallback_narrator(session: CoordinatorSession, reason: str) -> lis
     return lines
 
 
-def run_coordinator(raw_booking: dict, hotel_config: dict, availability_by_date: dict) -> dict:
-    session = CoordinatorSession(raw_booking, hotel_config, availability_by_date)
+def run_coordinator(raw_booking: dict, hotel_config: dict, availability_by_date: dict,
+                    forced_request_only: set | None = None) -> dict:
+    session = CoordinatorSession(raw_booking, hotel_config, availability_by_date, forced_request_only)
 
     if not OPENROUTER_API_KEY:
         narration = _run_with_fallback_narrator(session, reason="no OPENROUTER_API_KEY configured")
     else:
         try:
             narration = _run_with_llm(session)
+            if session.decision is None:
+                narration = _run_with_fallback_narrator(session, reason="the AI agent stopped before choosing a perk")
+            else:
+                bad = _ungrounded_line(narration, session)
+                if bad:
+                    narration = _run_with_fallback_narrator(
+                        session, reason=f"the AI agent's line \"{bad[:80]}\" didn't match the rule results")
         except Exception as exc:  # network/API/model-format failures must never break the run
             narration = _run_with_fallback_narrator(session, reason=f"LLM call failed ({exc})")
 
@@ -242,6 +301,8 @@ def run_coordinator(raw_booking: dict, hotel_config: dict, availability_by_date:
     if session.decision is None:
         session.tool_choose_perk()
         narration.append("(Decision computed directly by the rules engine; narration above may be incomplete.)")
+    if session.likelihoods is None and session.decision.get("source") != "no_offer":
+        session.tool_predict_likelihood()  # so the specialist can compare every eligible perk
 
     return {
         "booking_id": session.profile["booking_id"],

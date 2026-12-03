@@ -11,6 +11,8 @@ choice (that's modules 4 and 5). R-OPS-01, R-OPS-02, R-PERF-02.
 """
 from __future__ import annotations
 
+from .perk_fit import perk_fits
+
 STATUS_AVAILABLE = "available"
 STATUS_FULL = "full"
 STATUS_REQUEST_ONLY = "request_only"
@@ -39,7 +41,11 @@ def check_perk_availability(
     if availability_record is None or availability_record.get("status") == "down":
         return {"status": STATUS_REQUEST_ONLY}
 
-    slots_open = availability_record.get("perks", {}).get(perk_id, 0)
+    slots_open = availability_record.get("perks", {}).get(perk_id)
+    if slots_open is None:
+        # No reading for this perk at all = it couldn't be checked, which
+        # R-OPS-01 says means request-only (not "full").
+        return {"status": STATUS_REQUEST_ONLY}
     if slots_open > 0:
         return {"status": STATUS_AVAILABLE, "open": True}
     return {"status": STATUS_FULL, "open": False}
@@ -48,7 +54,11 @@ def check_perk_availability(
 def eligible_perks_for_booking(
     profile: dict, hotel_config: dict, availability_by_date: dict, forced_request_only: set | None = None
 ) -> dict:
-    """Returns {"eligible": [...], "removed": [...]}.
+    """Returns {"eligible": [...], "removed": [...], "not_applicable": [...]}.
+
+    `not_applicable` (R-OPS-06) lists perks the guest couldn't use -- e.g.
+    parking for a guest not arriving by car. Kept apart from `removed`, which
+    stays exactly the spec's availability/price removals (R-OPS-01/02).
 
     Each eligible entry carries perk, price, cost, min_price, checkable,
     status, and open (when checked) -- everything module 5 needs, and
@@ -59,8 +69,14 @@ def eligible_perks_for_booking(
 
     eligible = []
     removed = []
+    not_applicable = []
 
     for entry in hotel_config["perks"]:
+        fits, why_not = perk_fits(profile, entry)
+        if not fits:
+            not_applicable.append({"perk": entry["perk"], "rule": "R-OPS-06", "why": why_not})
+            continue
+
         availability_result = check_perk_availability(entry, availability_record, forced_request_only)
         status = availability_result["status"]
 
@@ -94,4 +110,5 @@ def eligible_perks_for_booking(
             **({"open": availability_result["open"]} if "open" in availability_result else {}),
         })
 
-    return {"booking_id": profile["booking_id"], "eligible": eligible, "removed": removed}
+    return {"booking_id": profile["booking_id"], "eligible": eligible, "removed": removed,
+            "not_applicable": not_applicable}

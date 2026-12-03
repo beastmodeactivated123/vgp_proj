@@ -2,57 +2,149 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VGP — Weekly Perk Plan</title>
-  <link rel="stylesheet" href="/style.css" />
+  <title>Perk Studio — Value Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%236d4ff0%22/%3E%3Cpath d=%22M6 12h12M12 6v12%22 stroke=%22white%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css?v={{v}}" />
 </head>
 <body>
-  <header>
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
     <div class="brand">
-      <div class="brand-mark">VG</div>
+      <div class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      </div>
       <div>
-        <h1>Weekly Perk Plan</h1>
-        <div class="muted" id="hotel-subtitle"></div>
+        <div class="brand-name">Perk Studio</div>
+        <div class="brand-sub">Value Generation Project</div>
       </div>
     </div>
-    <div class="hotel-picker">
-      <select id="hotel-select"></select>
-      <button id="run-btn">Run weekly plan</button>
-      <span id="run-status" class="muted"></span>
+
+    <div class="workspace">
+      <div class="workspace-label">Hotel workspace</div>
+      <div class="workspace-row">
+        <div class="hotel-avatar" id="hotel-avatar">–</div>
+        <div>
+          <div class="workspace-name" id="hotel-name">Loading…</div>
+          <div class="workspace-city" id="hotel-subtitle"></div>
+        </div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+      </div>
+      <select id="hotel-select" aria-label="Switch hotel"></select>
     </div>
-  </header>
 
-  <section id="summary" class="summary"></section>
+    <nav class="nav">
+      <div class="nav-label">Menu</div>
+      <a href="#/overview" data-route="overview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        Overview
+      </a>
+      <a href="#/plan" data-route="plan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        Weekly plan
+        <span class="count" id="nav-flag-count" hidden></span>
+      </a>
+      <a href="#/network" data-route="network">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M10.2 13 6.6 16M13.8 13l3.6 3"/><circle cx="12" cy="12" r="1.2"/></svg>
+        Network trends
+      </a>
+    </nav>
 
-  <section class="toolbar">
-    <div id="active-filter" class="muted"></div>
-    <div class="toolbar-right">
-      <span class="muted" id="row-count"></span>
+    <div class="privacy-card">
+      <strong>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Your data stays yours
+      </strong>
+      Each workspace shows only its own hotel. Network trends come from pooled, anonymized counts, with no guest records and no hotel names.
     </div>
-  </section>
+  </aside>
 
-  <table id="bookings-table">
-    <thead>
-      <tr>
-        <th>Booking</th>
-        <th>Guest</th>
-        <th>Perk offered</th>
-        <th>Price</th>
-        <th>Expected profit</th>
-        <th>Status</th>
-        <th>Flags</th>
-      </tr>
-    </thead>
-    <tbody id="bookings-body"></tbody>
-  </table>
-
-  <div id="detail-panel" class="overlay hidden">
-    <div class="detail-card">
-      <button id="detail-close" class="close-btn">&times;</button>
-      <div id="detail-body"></div>
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 class="page-title" id="page-title">Overview</h1>
+        <div class="page-sub" id="page-sub"></div>
+      </div>
+      <div class="topbar-right">
+        <span class="chip" id="week-chip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span id="week-label">This week</span>
+        </span>
+        <span id="run-status"></span>
+        <button class="btn-ghost" id="add-guest-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          Add guest
+        </button>
+        <button class="btn-primary" id="run-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h8l-1 8 9-12h-8z"/></svg>
+          Run weekly plan
+        </button>
+      </div>
     </div>
+
+    <!-- Overview -->
+    <section id="view-overview" class="view"><div class="grid" id="overview-grid"></div></section>
+
+    <!-- Weekly plan -->
+    <section id="view-plan" class="view" hidden>
+      <div class="grid live-grid">
+        <div class="card span-12 run-panel" id="run-panel"></div>
+        <div class="card span-6 now-card" id="now-card"></div>
+        <div class="card span-6 feed-card" id="feed-card"></div>
+      </div>
+      <section id="summary" class="summary"></section>
+      <section class="toolbar">
+        <div id="active-filter"></div>
+        <span class="muted" id="row-count"></span>
+      </section>
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table id="bookings-table">
+            <thead>
+              <tr>
+                <th>Booking</th>
+                <th>Guest</th>
+                <th>Perk offered</th>
+                <th>Price</th>
+                <th>Expected profit</th>
+                <th>Outcome</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Network trends -->
+    <section id="view-network" class="view" hidden><div class="grid" id="network-grid"></div></section>
+  </main>
+</div>
+
+<div id="detail-panel" class="overlay hidden">
+  <div class="detail-card">
+    <button id="detail-close" class="close-btn" aria-label="Close">&times;</button>
+    <div id="detail-body"></div>
   </div>
+</div>
 
-  <script src="/app.js"></script>
+<div id="guest-panel" class="overlay hidden">
+  <div class="detail-card guest-card">
+    <button id="guest-close" class="close-btn" aria-label="Close">&times;</button>
+    <div id="guest-body"></div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/charts.js?v={{v}}"></script>
+<script src="/app.js?v={{v}}"></script>
+<script src="/dashboard.js?v={{v}}"></script>
+<script src="/guest.js?v={{v}}"></script>
 </body>
 </html>

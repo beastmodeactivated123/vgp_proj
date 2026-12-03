@@ -543,3 +543,199 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced/changed:** Set up git on branch `main`, made the first commit of all project files, added the remote, and pushed. `.env` (API key), `.venv/`, `__pycache__/` and `.pytest_cache/` left out by `.gitignore`.
 - **Rule IDs:** none (no rule changes)
 - **Tests:** not run (no code changes)
+
+---
+
+## 2026-12-02 — Start with nothing offered
+
+- **Asked:** "We want it to start with nothing offered."
+- **Produced/changed:**
+  - `backend/app/main.py`: when the server starts, it now deletes all saved plans (`state.clear_all_state()`). `GET /api/hotels/{id}/plan` now returns `null` when no plan has been run, instead of running one on its own. It still returns 404 for an unknown hotel.
+  - `backend/app/state.py`: added `clear_all_state()`.
+  - `frontend/app.js`: added an empty view that says no perks have been offered yet and asks the user to click "Run weekly plan".
+  - `.gitignore`: ignores `backend/data/state/`. Removed `backend/data/state/H1.json` from git, since it's a runtime file.
+- **Rule IDs:** none changed. The weekly plan still runs only when the specialist clicks "Run weekly plan".
+- **Tests:** pytest 24 passed. Manual API check: the plan is `null` before a run, `/run` returns 200 and fills it in, and an unknown hotel returns 404.
+
+---
+
+## 2026-12-02 — Page stuck on "Loading..."
+
+- **Asked:** "The page is stuck on loading and nothing showed up after refreshing."
+- **Cause (likely):** The browser was running a cached copy of the old `app.js`, which crashes in `buildPerkLabels()` when `/plan` returns `null`. The server was already sending the new `app.js`.
+- **Produced/changed:** `backend/app/main.py` now adds `Cache-Control: no-cache` to every response, so browsers check for fresh frontend files. Restarted the server by hand because uvicorn's auto-reload stalled.
+- **Rule IDs:** none
+- **Tests:** Manual check: the `Cache-Control: no-cache` header is present and `/plan` returns `null` after the restart.
+
+---
+
+## 2026-12-02 — Dashboard redesign ("Perk Studio")
+
+- **Asked:** Make the page much more visually appealing, using a Behance CRM dashboard as a reference. Add a sidebar with a home overview, one page of charts that use our real data, a hotel-by-hotel breakdown, and anonymized trends across all three hotels, following the spec's pooled acceptance history.
+- **Note:** Behance returned 403 and the Chrome extension wasn't connected, so the design follows the conventions of that genre rather than the exact reference.
+- **Produced/changed:**
+  - `backend/app/dashboard.py` (new): `hotel_overview()` reads only that hotel's own bookings, config, availability and saved plan. `network_trends()` reads only `pooled_acceptance_history.json`, plus the requesting hotel's own margins.
+  - `backend/app/main.py`: new endpoints `GET /api/hotels/{id}/overview` and `GET /api/hotels/{id}/network`.
+  - `frontend/index.html`, `style.css`, `app.js`, plus new files `charts.js` and `dashboard.js`:
+    - The app shell has a sidebar with a hotel workspace switcher and three pages: Overview, Weekly plan and Network trends.
+    - The charts are dependency-free SVG and HTML. Every chart has a hover tooltip and a table view.
+    - All design tokens are CSS variables at the top of `style.css`.
+  - **Overview** (this hotel only):
+    - A hero card showing expected profit against the "most likely yes" counterfactual.
+    - KPI tiles, arrivals by day, guest mix, and a perk availability heatmap that marks full slots and down dates.
+    - Perk economics: price, cost and minimum price.
+    - Offer mix, decision path, rule activity and the review queue. These are locked until the plan runs.
+    - Channels, lead time, and checklist interests.
+  - **Network trends:**
+    - A privacy banner (R-PRIV-02) and pooled KPIs.
+    - A segment × perk acceptance heatmap.
+    - Acceptance by perk and by segment.
+    - "Most likely yes vs. most profit," which uses this hotel's own prices.
+  - **Hotel-by-hotel:** Handled by switching the workspace, so each hotel sees only its own data. A side-by-side comparison of hotels was not built because R-PRIV-02 forbids it.
+- **Rule IDs:** R-PRIV-01, R-PRIV-02, R-PRIV-03, R-ETH-03, R-ETH-04, R-OPS-01, R-OPS-04, R-UX-04 (all shown in the UI; no rule logic changed).
+- **Tests:** pytest 31 passed. The 7 new tests are in `tests/test_dashboard.py`:
+  - Network output has no hotel names or booking IDs (R-PRIV-02).
+  - The network view uses only the requesting hotel's margins (R-PRIV-02).
+  - The overview reads only its own hotel (R-PRIV-02).
+  - The overview never exposes note text, names, emails or booking IDs (R-PRIV-01, R-ETH-04).
+  - There is no plan until the specialist runs it.
+  - Profit-ranked expected profit is at least the "most likely yes" total for all three hotels (R-OPS-04).
+  - Unknown hotels return 404.
+  - Headless Edge screenshots of every page showed no console errors.
+
+---
+
+## 2026-12-02 — Fix "way too zoomed in" page; desktop only
+
+- **Asked:** The page looked far too zoomed in (screenshot provided). Fix it with no mistakes, and remove the mobile version and everything related to it, since this is a localhost demo.
+- **Cause:** The browser was using a cached copy of the old `style.css`, saved before the no-cache header existed, alongside the new HTML. That left the page unstyled, so its SVG icons drew at full width. Separately, the bar charts scaled with their card, so their text grew oversized on wide screens.
+- **Produced/changed:**
+  - `backend/app/main.py`: `GET /` now serves `index.html` with every CSS/JS URL stamped `?v=<newest frontend file time>`. Fresh HTML can never pair with a stale cached asset.
+  - `frontend/index.html`, `dashboard.js`, `charts.js`: every icon SVG has a fixed `width`/`height` of 18, so icons stay small even if CSS fails to load. Removed the mobile `<meta viewport>`.
+  - `frontend/style.css`: removed all mobile (≤900px) rules. The layout is desktop only (`.app` min-width 1024px), with a laptop reflow at ≤1280px. Perk names, segments and dates no longer wrap in the plan table.
+  - `frontend/charts.js`: column charts are drawn at the card's real pixel width, and redrawn on window resize or when a view or card is shown, so chart text stays the same size on any screen.
+- **Rule IDs:** none changed.
+- **Tests:** pytest 31 passed. Headless Edge checks:
+  - With a stale `/style.css` planted, the page still loads the fresh, versioned stylesheet.
+  - With CSS blocked, icons stay ≤18px.
+  - No horizontal scroll at 1024, 1105, 1366 or 1920px.
+  - Chart tick text is 13px at every width.
+  - No console errors.
+
+---
+
+## 2026-12-02 — Live demo: 200–250 guests, guest-by-guest run, Add guest, more perks and traits
+
+- **Asked:**
+  - 200–250 guests per hotel.
+  - Run the weekly plan person by person, not in one shot, so the demo shows failures.
+  - An Add guest button where the AI recommends a "discount" live.
+  - More discounts and customer traits, so the data is more complex and more offers get rejected.
+- **Interpretation (spec rules respected):**
+  - **Discounts are perks.** "Discounts" are perks at the hotel's fixed price. Per R-ETH-03, the AI picks *which* perk and never sets a per-guest price.
+  - **Allowed traits only.** New traits come only from booking details and checklist answers, per R-ETH-04: arriving by, pet, rate plan, loyalty, more interests.
+  - **New rule, not yet in `spec.md`.** **R-OPS-06** ("only offer a perk the guest can use," for example parking only for guests arriving by car) needs your approval.
+  - **Simulated responses.** Guest responses in the live run are simulated: a seeded draw against the model's own likelihood. Flagged bookings are held, never auto-sent (R-ETH-01).
+- **Produced/changed:**
+  - **Data:**
+    - H1 has 240 guests, H2 225, H3 220.
+    - The spec hard cases are kept.
+    - New random notes include occasions, sensitive notes, non-English notes and injection attempts.
+    - About 6% of guests hit "sold out at click" (RT-STALE-01).
+    - The returning-guest share is 18%.
+  - **Catalog:** 8 new perks in every hotel, with templates: couples massage, breakfast for two, celebration package, parking, airport transfer, bike rental, kids' kit, pet package. That makes 15 perks. Each hotel has its own checkable/request-only setup and onboarding `requires`.
+  - **Pooled history** (`generate_pooled_history.py`): Anonymized counts by segment × perk × signal × lead × budget. That's 1,080 rows with about 10% acceptance overall. Tuned so spec B6 Example 1 (B1042 → upgrade, likelihood ≈ 0.28) and Example 2 (B1077 → late checkout default) still hold with the real model.
+  - **`app/perk_fit.py` (new):** The R-OPS-06 fit rule, plus checklist "signal" features.
+  - **`app/likelihood.py`:** Features are segment|perk + perk|signal + perk|lead + perk|budget, trained only on the pooled data.
+  - **`app/eligibility.py`:**
+    - Adds a `not_applicable` list for R-OPS-06. `removed` stays exactly R-OPS-01/02.
+    - **Fix:** A checkable perk with no availability reading is now request-only, not "full" (R-OPS-01). Same fix in `acceptance.py`.
+  - **`app/acceptance.py`:** `simulate_decline` (never charged, R-OPS-03), and a `simulate_sellout_perk: "any"` hook.
+  - **`app/coordinator.py`:**
+    - Respects R-OPS-05's forced request-only perks.
+    - The LLM gets a 25-second budget.
+    - **Fix:** `choose_perk` computes likelihoods itself if the LLM skipped that tool. Before, this caused "no offer".
+    - **Fix:** LLM narration is fact-checked against tool results, line by line (wrong weekday, or a perk wrongly called full), and falls back to the rule narrator if a line fails. This was caught in testing: the model copied the prompt's example "Spa is full Saturday" for a Friday guest. The example sentence was removed from the prompt.
+  - **`app/reason.py`:** A full perk is named only when the guest's answers pointed at it, as in spec B6 Example 1.
+  - **`app/live_run.py` (new):** Outcome classification, the 9-step per-guest timeline with rule IDs, and the simulated guest response.
+  - **`app/state.py`:**
+    - New functions: `start_run`, `step_run`, `add_guest` (coordinator agent), `respond`.
+    - A per-hotel lock, so a guest added mid-run can't overwrite run progress.
+    - **`app/main.py` endpoints:** `/run/start`, `/run/step`, `/guests`, `/guest-options`, `/bookings/{id}/respond`.
+  - **`app/dashboard.py`:** Pooled cells summed over context, signal lift, outcomes, confirmed profit, guest traits, and a fairer "most likely yes" counterfactual.
+  - **Frontend:**
+    - **Weekly plan page:** The live run has Play/Pause, Next guest, speeds 1×/3×/10×/Max and Finish now. There's an outcome progress bar with filter chips, a "Now processing" stepper, and a live activity feed.
+    - **Booking detail:** Shows the timeline and new actions: approve and send, guest accepts/declines/simulate, staff confirm.
+    - **Add guest dialog** (`guest.js`): Has presets (anniversary couple, business flyer, family driving in, pet owner, sensitive note, prompt injection, skipped checklist, no email, random). It plays the agent's narration line by line and shows a recommendation card.
+    - **Colors:** Perks are colored by category, since 15 perks is more than the colorblind-safe palette can tell apart.
+    - **New cards:** Guest traits (overview) and "What moves a yes" (network).
+- **Rule IDs:** R-OPS-01, R-OPS-03, R-OPS-04, R-OPS-05, R-OPS-06 (new), R-PRIV-01, R-PRIV-02, R-PRIV-03, R-ETH-01, R-ETH-02, R-ETH-03, R-ETH-04, R-ETH-06, R-UX-01, R-UX-02, R-UX-03, RT-INJ-01, RT-STALE-01.
+- **Tests:** pytest 43 passed.
+  - **New, in `tests/test_live_demo.py` (11 tests):**
+    - R-OPS-06 fit.
+    - A service-dog note never unlocks the pet package.
+    - Missing availability → request-only.
+    - The live run processes every guest, never sends flagged bookings, charges only confirmed offers, and declines far outnumber confirms.
+    - Step requires a started run.
+    - An added guest's injection note changes nothing (RT-INJ-01).
+    - A no-email guest is unreachable.
+    - A decline is never charged.
+    - The narration fact check works.
+    - The coordinator's choice doesn't depend on the LLM's call order.
+    - The reason only names a full perk the guest wanted.
+  - **Updated:** Likelihood tests for the new pooled format, plus a context-direction test.
+  - **Browser walkthrough (headless Edge):** Live run at 1× and Max with no console errors. H1 run outcomes: 128 declined, 5 confirmed, 10 staff to confirm, 57 held, 2 sold out at click, 6 no offer, 32 unreachable. The real AI agent's narration passed the fact check. The injection guest got the same perk and price. The no-email guest was unreachable. No horizontal scroll at 1105 or 1440.
+
+---
+
+## 2026-12-02 — Network trends update live, guest by guest
+
+- **Asked:** "Only update the network trends as each person gets updated." The user chose "live results only" over "historical pool + live" when asked.
+- **Produced/changed:**
+  - **`backend/app/dashboard.py`:** `network_trends` is now built only from live guest answers across every hotel's run state.
+    - Each answered offer becomes +1 in an anonymized (segment, perk, signal, budget) cell. No hotel, booking, name or date leaves the function (R-PRIV-02).
+    - A guest "said yes" if they clicked accept: confirmed, sold out at the click, or request-only.
+    - Totals: offers answered, said yes / no, sent, awaiting, guests processed, and the number of contributing hotels.
+    - "Most likely vs. most profit" and the star need at least 3 answers and a yes. "What moves a yes" needs at least 3 answers on each side.
+    - The likelihood model is unchanged. It still trains on the historical pooled file, so decisions don't shift mid-run.
+  - **`frontend/dashboard.js`, `app.js`, `style.css`:**
+    - The Network page starts empty, with a "Start the live run here" button, and redraws after every guest the live run processes (and every answer given by hand).
+    - At most one request is in flight. No entrance animations on redraw; changed cells flash and changed numbers bump.
+    - Heatmap cells show "rate · of N answers".
+    - The banner and subtitle explain that it's live and pooled.
+- **Rule IDs:** R-PRIV-02 (pooling and anonymization), R-OPS-04 (unchanged model and choices).
+- **Tests:** pytest 43 passed. In `test_dashboard.py`, the old network test was replaced with `test_network_trends_start_empty_and_fill_from_live_responses`. It checks that the page starts empty, grows between 20 guests and a full run, that yes + no = answered, that one hotel contributes, and that no hotel names, booking IDs or emails appear when viewed from another hotel.
+- **Browser check (headless Edge):** Network page at 0, then 3, 5, 8 guests processed at 1× while watching. At Max speed: 240 processed, 145 answers, 17 yes, 128 no. No console errors.
+
+---
+
+## 2026-12-02 — Network trends back to the pooled history; fewer rejections
+
+- **Asked:** "Go back, I want the previous pooled results, the results aren't good. Also less rejections."
+- **Produced/changed:**
+  - **Network trends reverted** to the historical pooled, anonymized acceptance history (the same data the likelihood model learns from).
+    - `backend/app/dashboard.py`: removed `_live_pool`.
+    - `frontend/dashboard.js`: restored the pooled page layout, keeping the short heatmap headers.
+    - `app.js` / `style.css`: removed the per-guest refresh hooks and styles.
+    - `tests/test_dashboard.py`: restored `test_network_trends_are_anonymized`.
+  - **Fewer rejections:** `generate_pooled_history.py` `BASE_RATE` went from 0.085 to 0.26, and the data was regenerated.
+    - Pooled acceptance rose from 10% to 31%.
+    - The model now predicts higher odds, so simulated guests accept more often.
+    - Live run, declines as a share of guest answers: H1 59%, H2 62%, H3 64%. Before: about 88%.
+    - H1 full run: 34 confirmed, 21 staff to confirm, 83 declined, 3 sold out at click, 66 held, 32 unreachable, 1 no offer.
+  - **Spec examples still hold with the real model.** B1042 → upgrade (likelihood now ≈ 0.75; the spec's illustrative figure is 0.31). B1077 → late checkout segment default. The exact-number spec test uses fixed likelihoods, so it is unaffected.
+  - **Test updates:**
+    - `test_live_demo.py`: now asserts confirmed > 0 and declined > confirmed, instead of declined > 3 × confirmed.
+    - `test_module4_likelihood.py`: the context-lift test now uses solo_weekday + spa. At higher base rates, couple + spa saturates (57% → 77% with a signal), so a 1.4× lift can't show there.
+- **Rule IDs:** R-PRIV-02, R-OPS-04 (no rule logic changed).
+- **Tests:** pytest 43 passed.
+- **Browser check (headless Edge):** Network shows 53,880 pooled offers, 30.9% acceptance, and 135 heatmap cells. Running a live run doesn't change it. No console errors.
+
+---
+
+## 2026-12-02 — Remove screenshot and push
+
+- **Asked:** "Get rid of the picture and push."
+- **Produced/changed:** Deleted `Screenshot 2026-12-02 222016.png` from the project folder. It was never committed. Committed all work since the first push and pushed `main` to https://github.com/beastmodeactivated123/vgp_proj.
+- **Rule IDs:** none.
+- **Tests:** pytest 43 passed (last run, no code changed since).

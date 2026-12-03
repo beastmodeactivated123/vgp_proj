@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from .perk_fit import has_signal
 from .segments import WEEKEND_ARRIVAL_WEEKDAYS
 
 NUMBER_WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven"}
@@ -49,10 +50,13 @@ def _interests_phrase(profile: dict) -> str | None:
     return f"interested in {_join_with_and(interests)}"
 
 
-def _removed_full_phrase(removed: list[dict], hotel_config: dict) -> str | None:
+def _removed_full_phrase(removed: list[dict], hotel_config: dict, profile: dict) -> str | None:
+    """Names a full perk only when the guest's own answers pointed at it (as in
+    spec B6 Example 1: interested in spa, and the spa is full) -- otherwise a
+    full perk isn't a fact about why THIS guest got THIS offer."""
     perks_by_id = {p["perk"]: p for p in hotel_config["perks"]}
     for entry in removed:
-        if entry["rule"] != "R-OPS-01":
+        if entry["rule"] != "R-OPS-01" or not has_signal(profile, entry["perk"]):
             continue
         short_name = perks_by_id[entry["perk"]]["short_name"]
         stay_date = entry["why"].split(" on ", 1)[-1]
@@ -74,7 +78,7 @@ def build_reason(profile: dict, removed: list[dict], hotel_config: dict) -> str:
         clauses.append(interests_phrase)
 
     sentence = ", ".join(clauses)
-    full_phrase = _removed_full_phrase(removed, hotel_config)
+    full_phrase = _removed_full_phrase(removed, hotel_config, profile)
     if full_phrase:
         sentence = f"{sentence}; {full_phrase}"
 
