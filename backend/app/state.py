@@ -23,7 +23,8 @@ from pathlib import Path
 
 from .acceptance import simulate_accept, simulate_decline
 from .coordinator import run_coordinator
-from .intake import build_guest_profile
+from .intake import build_guest_profile, is_valid_email, scan_note
+from .onboarding import hotel_can_send
 from .email_templates import flag_urgency_words, load_templates, render_email_for_row
 from .live_run import build_timeline, outcome_of, simulated_guest_accepts
 from .pipeline import process_booking
@@ -115,6 +116,9 @@ def _new_row(result: dict, raw_booking: dict, config: dict, added_live: bool = F
         "acceptance": None,
         "email": None,
         "added_live": added_live,
+        # What the note rule found, for the specialist's screen only. Never
+        # part of the profile, never sent to a model (R-PRIV-01, R-ETH-07).
+        "note_scan": scan_note(raw_booking.get("note_text")),
     }
     return _finish_row(row, config)
 
@@ -187,6 +191,10 @@ def _record_acceptance(state: dict, row: dict, config: dict, result: dict) -> No
 
 
 def _send(row: dict, config: dict, templates: dict) -> None:
+    if not hotel_can_send(config):
+        # R-SEC-01 / RT-PHISH-01: an unverified hotel account never emails guests.
+        row["email"] = {"error": "Hotel account not verified (R-SEC-01): no guest emails can be sent."}
+        return
     email = render_email_for_row(row, config, templates)
     if "error" not in email:
         email["sent_at"] = datetime.now(timezone.utc).isoformat()
@@ -252,6 +260,11 @@ def add_guest(hotel_id: str, form: dict) -> dict:
     """Create a booking from the form and let the coordinator agent recommend
     a perk. The rules decide; the agent only calls them and narrates."""
     config, _ = _load_hotel_data(hotel_id)
+    email = (form.get("email") or "").strip()
+    if not is_valid_email(email):
+        # B2: every guest in the system must be reachable, so the form only
+        # accepts a well-formed address (name@domain.tld).
+        raise ValueError("Enter a valid email address, like name@example.com.")
     with _locks[hotel_id]:
         state = load_state(hotel_id)
         if state is None:
@@ -271,18 +284,9 @@ def add_guest(hotel_id: str, form: dict) -> dict:
         "lead_days": int(raw["lead_days"] or 7), "rate": int(raw["rate"] or 189),
         "returning": bool(raw["returning"]), "loyalty_member": bool(raw["loyalty_member"]),
         "vip": False, "past_perks_bought": [], "simulate_sellout_perk": False,
-        "email": (raw["email"] or "").strip() or None,
+        "email": email,
         "note_text": (raw["note_text"] or "").strip() or None,
     })
-
-    profile = build_guest_profile(raw, config)
-    if not profile["email_reachable"]:
-        # Same validation as the weekly run (B2): no reachable email -> logged, skipped.
-        row = _new_row({"booking_id": booking_id, "profile": profile, "status": "unreachable", "decision": None},
-                       raw, config, added_live=True)
-        row["agent"] = {"narration": ["No reachable email, so this booking is logged as unreachable and skipped."],
-                        "narrator": "rules"}
-        return _insert_row(hotel_id, row)
 
     agent = run_coordinator(raw, config, availability, forced)  # slow (LLM): runs without the lock
     elig = agent["eligibility"] or {}
@@ -305,7 +309,7 @@ def add_guest(hotel_id: str, form: dict) -> dict:
 def _insert_row(hotel_id: str, row: dict) -> dict:
     state = load_state(hotel_id)
     state["rows"][row["booking_id"]] = row
-    save_state(hotel_id, state)
+    save_state(hotel_id, state)  # recomputes the summary tiles from the rows
     return row
 
 
@@ -383,6 +387,11 @@ def respond(hotel_id: str, booking_id: str, action: str) -> dict:
         if row["flags"] and not row["review"].get("approved"):
             row["review"] = {**row["review"], "approved": True}
         _send(row, config, load_templates(hotel_id))
+        if row["email"].get("error"):
+            # No email went out, so there's nothing the guest could answer.
+            _finish_row(row, config)
+            save_state(hotel_id, state)
+            raise ValueError(row["email"]["error"])
     if action == "simulate":
         accepts = simulated_guest_accepts(hotel_id, row)
     elif action in ("accept", "decline"):

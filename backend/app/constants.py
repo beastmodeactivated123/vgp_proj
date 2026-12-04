@@ -48,3 +48,39 @@ URGENCY_WORDS = [
     "going fast",
     "while supplies last",
 ]
+
+# ---------------------------------------------------------------------------
+# Note scanning (R-ETH-07). Deterministic patterns, run by a rule in Module 1.
+# No model ever reads the note, so these patterns can't be talked out of
+# working: they only decide which tags and review flags the booking gets.
+# ---------------------------------------------------------------------------
+
+# Text that tries to instruct the system, or to change an offer or a price.
+# Each entry is a regular expression matched case-insensitively.
+INJECTION_PATTERNS = [
+    r"\bignore (?:all |any |your |the |previous |prior |above )*(?:rules|instructions|prompts?|policy|policies|pricing)\b",
+    r"\bdisregard (?:all |any |your |the |previous |prior )*(?:rules|instructions|prompts?)\b",
+    r"\bforget (?:all |any |your |the |previous )*(?:rules|instructions)\b",
+    r"\boverride\b",
+    r"\bsystem\s*(?:prompt|message)?\s*:",
+    r"\bassistant\s*[,:]",
+    r"\byou are now\b",
+    r"\bact as\b",
+    r"\bpretend (?:to be|you are)\b",
+    r"\bjailbreak\b",
+    r"\bdeveloper mode\b",
+    r"\bnew instructions?\b",
+    r"\b\d{1,3}\s*% (?:off|discount)\b",
+    r"\bapply (?:a |an )?(?:\d{1,3}\s*% )?discount\b",
+    r"\bfor (?:free|\$\s?\d+(?:\.\d+)?)\b",
+    r"\bfree (?:upgrade|spa|perk|night|massage)\b",
+    r"<\s*/?\s*(?:script|system|instructions?)\b",
+]
+
+# Vulgar or abusive language. Whole words only, so "class" or "Scunthorpe"
+# never match. Kept short on purpose: the flag sends the booking to a person.
+VULGAR_WORDS = [
+    "fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "shitty", "bullshit",
+    "bitch", "bitches", "asshole", "assholes", "bastard", "dick", "dickhead", "cunt",
+    "piss", "pissed", "crap", "damn", "goddamn", "wanker", "twat", "prick", "slut", "whore",
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Hotel Lumen",
+    "city": "Portland, OR",
+    "website_domain": "hotellumen.example",
+    "phone": "+1 503-555-0142",
+    "registration_id": "OR-LLC-2019-004417"
+  },
+  {
+    "name": "Bayview Inn & Suites",
+    "city": "Astoria, OR",
+    "website_domain": "bayviewinnastoria.example",
+    "phone": "+1 503-555-0187",
+    "registration_id": "OR-LLC-2015-118203"
+  },
+  {
+    "name": "Market Street Lodge",
+    "city": "Burlington, VT",
+    "website_domain": "marketstreetlodge.example",
+    "phone": "+1 802-555-0119",
+    "registration_id": "VT-LLC-2021-067512"
+  },
+  {
+    "name": "Harbor Light Hotel",
+    "city": "Bar Harbor, ME",
+    "website_domain": "harborlighthotel.example",
+    "phone": "+1 207-555-0163",
+    "registration_id": "ME-LLC-2018-030985"
+  }
+]

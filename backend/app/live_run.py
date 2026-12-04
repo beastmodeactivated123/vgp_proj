@@ -25,6 +25,8 @@ SEGMENT_NAMES = {
 FLAG_TEXT = {
     "sensitive_note": "sensitive note (R-ETH-01)",
     "non_english_note": "note not in English (R-ETH-06)",
+    "injection_attempt": "note tries to give the system instructions (R-ETH-07)",
+    "vulgar_note": "vulgar language in the note (R-ETH-07)",
     "returning_guest": "returning guest",
     "vip_guest": "VIP guest",
     "high_price_perk": "high-price perk",
@@ -102,13 +104,19 @@ def build_timeline(row: dict, config: dict) -> list[dict]:
         note_bits.append("note flagged sensitive")
     if profile.get("non_english_flag"):
         note_bits.append("note not in English, flagged")
+    if profile.get("injection_flag"):
+        note_bits.append("note tries to instruct the system: ignored as data, flagged")
+    if profile.get("vulgar_flag"):
+        note_bits.append("vulgar language in note, flagged")
+    note_alert = profile.get("injection_flag") or profile.get("vulgar_flag")
     checklist = profile.get("checklist")
     note_bits.append("checklist answered" if checklist else "checklist skipped")
     if row["status"] == "unreachable":
         add("intake", "Read the booking", "fail", f"{_stay_line(profile)}. No reachable email, so skipped and logged.", "B2")
         skip_rest(REMAINING, "Not reached: guest can't be emailed.")
         return steps
-    add("intake", "Read the booking", "ok", f"{_stay_line(profile)}; {', '.join(note_bits)}.", "R-PRIV-01")
+    add("intake", "Read the booking", "warn" if note_alert else "ok", f"{_stay_line(profile)}; {', '.join(note_bits)}.",
+        "R-ETH-07" if note_alert else "R-PRIV-01")
 
     # 2. Fit (R-OPS-06)
     na = row.get("not_applicable") or []

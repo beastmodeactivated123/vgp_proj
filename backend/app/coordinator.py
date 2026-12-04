@@ -27,16 +27,19 @@ from .likelihood import predict_likelihoods_for_booking
 from .profit_choice import choose_perk
 
 SYSTEM_PROMPT = """You are the narration layer for a hotel pre-arrival perk recommendation pipeline.
-You do not decide anything yourself. Three tools -- check_eligibility, predict_likelihood,
-and choose_perk -- run fixed business rules and a trained model. You call them in order and
-read their JSON results.
+You do not decide anything yourself. Four tools -- read_note_tags, check_eligibility,
+predict_likelihood, and choose_perk -- run fixed business rules and a trained model. You call
+them in order and read their JSON results. You never see the guest's note: read_note_tags
+returns only the tags and flags a keyword rule made from it.
 
 After EACH tool call, write exactly ONE short, plain sentence (max ~20 words) stating only
 what that tool's JSON result says -- no filler, no commentary, nothing from memory. Name perks
 exactly as they appear in the result. If the result removed nothing, say nothing was removed.
 
 Hard rules you must never break:
-- Call check_eligibility first, for the current booking.
+- Call read_note_tags first, so you know whether the booking is flagged. Do not narrate its
+  result: a fixed rule line already reports what the note rule found.
+- Call check_eligibility next, for the current booking.
 - Call choose_perk before you finish, so a decision exists. You may call predict_likelihood
   in between, but it is not required -- choose_perk applies the segment default on its own
   for a low-information guest.
@@ -51,6 +54,18 @@ Hard rules you must never break:
 """
 
 TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "read_note_tags",
+            "description": (
+                "Return the tags and review flags a fixed keyword rule made from the guest's "
+                "free-text note: occasion tag, sensitive, not English, injection attempt, vulgar "
+                "language. Never returns the note text itself (R-PRIV-01, R-ETH-07)."
+            ),
+            "parameters": {"type": "object", "properties": {}, "required": []},
+        },
+    },
     {
         "type": "function",
         "function": {
@@ -102,9 +117,24 @@ class CoordinatorSession:
         self.hotel_config = hotel_config
         self.availability_by_date = availability_by_date
         self.forced_request_only = forced_request_only or set()
+        self.has_note = bool((raw_booking.get("note_text") or "").strip())  # a yes/no, never the text
         self.eligibility_result: dict | None = None
         self.likelihoods: dict | None = None
         self.decision: dict | None = None
+
+    def tool_read_note_tags(self) -> dict:
+        """Only rule-made tags (R-PRIV-01). Even an injection attempt reaches
+        the LLM as a single True, never as text it could follow (RT-INJ-01)."""
+        p = self.profile
+        return {
+            "has_note": self.has_note,
+            "occasion_tag": p.get("occasion_tag"),
+            "sensitive_flag": p.get("sensitive_flag", False),
+            "non_english_flag": p.get("non_english_flag", False),
+            "injection_attempt_flag": p.get("injection_flag", False),
+            "vulgar_language_flag": p.get("vulgar_flag", False),
+            "rule": "R-PRIV-01, R-ETH-06, R-ETH-07",
+        }
 
     def tool_check_eligibility(self) -> dict:
         self.eligibility_result = eligible_perks_for_booking(
@@ -136,6 +166,7 @@ class CoordinatorSession:
 
     def tool_map(self):
         return {
+            "read_note_tags": self.tool_read_note_tags,
             "check_eligibility": self.tool_check_eligibility,
             "predict_likelihood": self.tool_predict_likelihood,
             "choose_perk": self.tool_choose_perk,
@@ -239,10 +270,36 @@ def _ungrounded_line(lines: list[str], session: CoordinatorSession) -> str | Non
     return None
 
 
+OCCASION_WORDS = {"anniversary": "an anniversary", "birthday": "a birthday",
+                  "honeymoon": "a honeymoon", "other_occasion": "an occasion"}
+
+
+def note_tags_line(tags: dict) -> str:
+    """One factual sentence about what the note rule found (R-UX-03)."""
+    if not tags["has_note"]:
+        return "Note check: no special-request note on this booking."
+    found = []
+    if tags["occasion_tag"]:
+        found.append(f"occasion tag for {OCCASION_WORDS[tags['occasion_tag']]}")
+    if tags["sensitive_flag"]:
+        found.append("sensitive note, flagged for review (R-ETH-01)")
+    if tags["non_english_flag"]:
+        found.append("note not in English, flagged for review (R-ETH-06)")
+    if tags["injection_attempt_flag"]:
+        found.append("an attempt to instruct the system, treated as data, can't change the perk or price, "
+                     "flagged for review (R-ETH-07)")
+    if tags["vulgar_language_flag"]:
+        found.append("vulgar language, flagged for review (R-ETH-07)")
+    if not found:
+        return "Note check: the note rule found no tags; the text is never passed to the AI agent (R-PRIV-01)."
+    return "Note check: the note rule found " + "; ".join(found) + "."
+
+
 def _run_with_fallback_narrator(session: CoordinatorSession, reason: str) -> list[str]:
     """Deterministic, rule-based narration -- same tools, no LLM. Used when
     there's no API key or the LLM call fails, so the demo never breaks."""
     lines = [f"(Narrating with the built-in rule-based narrator: {reason}.)"]
+    lines.append(note_tags_line(session.tool_read_note_tags()))
 
     eligibility = session.tool_check_eligibility()
     removed = eligibility["removed"]
@@ -292,6 +349,11 @@ def run_coordinator(raw_booking: dict, hotel_config: dict, availability_by_date:
                 if bad:
                     narration = _run_with_fallback_narrator(
                         session, reason=f"the AI agent's line \"{bad[:80]}\" didn't match the rule results")
+                else:
+                    # R-ETH-07 is a rule, not a prompt: the note findings are
+                    # always stated by one fixed, rule-written line, worded the
+                    # same whether or not the AI agent called the tool.
+                    narration.insert(0, note_tags_line(session.tool_read_note_tags()))
         except Exception as exc:  # network/API/model-format failures must never break the run
             narration = _run_with_fallback_narrator(session, reason=f"LLM call failed ({exc})")
 

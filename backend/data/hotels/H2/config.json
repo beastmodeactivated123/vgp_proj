@@ -2,6 +2,8 @@
   "hotel_id": "H2",
   "name": "Bayview Inn & Suites",
   "city": "Astoria, OR",
+  "website_domain": "bayviewinnastoria.example",
+  "verification_status": "verified",
   "run_week_start": "2026-12-13",
   "run_week_end": "2026-12-19",
   "down_dates": [],

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 FLAG_SENSITIVE_NOTE = "sensitive_note"
 FLAG_NON_ENGLISH_NOTE = "non_english_note"
+FLAG_INJECTION_NOTE = "injection_attempt"
+FLAG_VULGAR_NOTE = "vulgar_note"
 FLAG_RETURNING_GUEST = "returning_guest"
 FLAG_VIP_GUEST = "vip_guest"
 FLAG_HIGH_PRICE_PERK = "high_price_perk"
@@ -21,6 +23,10 @@ def compute_flags(profile: dict, decision: dict, hotel_config: dict) -> list[str
         flags.append(FLAG_SENSITIVE_NOTE)  # R-ETH-01, R-ETH-04
     if profile.get("non_english_flag"):
         flags.append(FLAG_NON_ENGLISH_NOTE)  # R-ETH-06
+    if profile.get("injection_flag"):
+        flags.append(FLAG_INJECTION_NOTE)  # R-ETH-07, RT-INJ-01
+    if profile.get("vulgar_flag"):
+        flags.append(FLAG_VULGAR_NOTE)  # R-ETH-07
     if profile.get("returning"):
         flags.append(FLAG_RETURNING_GUEST)
     if profile.get("vip"):

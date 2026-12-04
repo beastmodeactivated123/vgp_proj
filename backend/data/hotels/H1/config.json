@@ -2,6 +2,8 @@
   "hotel_id": "H1",
   "name": "Hotel Lumen",
   "city": "Portland, OR",
+  "website_domain": "hotellumen.example",
+  "verification_status": "verified",
   "run_week_start": "2026-12-08",
   "run_week_end": "2026-12-14",
   "down_dates": [],

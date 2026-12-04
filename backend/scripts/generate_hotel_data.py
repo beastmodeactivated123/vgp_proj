@@ -1,7 +1,8 @@
 """Generates made-up but realistic weekly booking data for all three pilot
 hotels (H1, H2, H3).
 
-Follows spec B2 (inputs) and B8 (hard cases): unreachable emails, skipped
+Follows spec B2 (inputs) and B8 (hard cases): every guest has a valid email
+(OTA guests get the masked relay address the booking site passes on), skipped
 checklists, perks that are full, request-only perks (including a hotel that
 is almost entirely request-only, our "start from nothing" differentiator),
 one hotel with its availability system "down" for part of a week, and notes
@@ -15,6 +16,7 @@ Run: python backend/scripts/generate_hotel_data.py
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from datetime import date, timedelta
@@ -90,9 +92,22 @@ def make_checklist(trip_purpose="leisure", interests=None, celebrating="no",
     return checklist
 
 
+OTA_RELAY_DOMAINS = {"expedia": "m.expediapartnercentral.com", "booking.com": "guest.booking.com"}
+
+
+def make_email(first_name, booking_id, channel, ota_relay_email):
+    """Every guest in the system has a well-formed email (B2). Guests who book
+    through Expedia or Booking.com often share only a masked relay address,
+    which still delivers to them."""
+    if ota_relay_email and channel in OTA_RELAY_DOMAINS:
+        token = hashlib.sha1(booking_id.encode()).hexdigest()[:10]
+        return f"{token}@{OTA_RELAY_DOMAINS[channel]}"
+    return f"{first_name.lower()}.{booking_id.lower()}@example.com"
+
+
 def make_booking(
     booking_id, arrival, nights, adults, children, lead_days, channel,
-    first_name, email_reachable=True, returning=False, vip=False,
+    first_name, ota_relay_email=False, returning=False, vip=False,
     past_perks_bought=None, checklist=None, note_text=None,
     simulate_sellout=False, room=None, rate=None, rate_plan="flexible", loyalty_member=False,
 ):
@@ -109,7 +124,7 @@ def make_booking(
         "lead_days": lead_days,
         "channel": channel,
         "first_name": first_name,
-        "email": f"{first_name.lower()}.{booking_id.lower()}@example.com" if email_reachable else None,
+        "email": make_email(first_name, booking_id, channel, ota_relay_email),
         "returning": returning,
         "vip": vip,
         "past_perks_bought": past_perks_bought or [],
@@ -161,11 +176,13 @@ def build_random_bookings(dates, rng, start_index, count, checklist_business_all
             room, rate = rng.choice(ROOMS[:3])
         rate_plan = weighted_choice(RATE_PLANS_WEIGHTED, rng)
 
-        email_reachable = True
+        # Same draws as before, so the rest of the dataset is unchanged; they
+        # now decide relay vs. personal address instead of "no email".
+        ota_relay_email = False
         if channel == "expedia":
-            email_reachable = rng.random() > 0.5
+            ota_relay_email = rng.random() <= 0.5
         elif channel == "booking.com":
-            email_reachable = rng.random() > 0.1
+            ota_relay_email = rng.random() <= 0.1
 
         returning = rng.random() < 0.18
         past = rng.sample(PERK_IDS_FOR_HISTORY, k=rng.randint(0, 2)) if returning else []
@@ -192,7 +209,7 @@ def build_random_bookings(dates, rng, start_index, count, checklist_business_all
 
         bookings.append(make_booking(
             booking_id, arrival, nights, adults, children, lead_days, channel,
-            first_name, email_reachable=email_reachable, returning=returning,
+            first_name, ota_relay_email=ota_relay_email, returning=returning,
             vip=returning and rng.random() < 0.15, past_perks_bought=past,
             checklist=checklist, note_text=note_text,
             # Demo-only: ~6% of guests click accept after the slot sold out (RT-STALE-01).
@@ -226,7 +243,7 @@ def build_h1_explicit(dates):
         ),
         make_booking(
             "B1002", dates[1], 1, 2, 0, lead_days=5, channel="expedia",
-            first_name="Alex", email_reachable=False,
+            first_name="Alex", ota_relay_email=True,
         ),
         make_booking(
             "B1003", weekday_date, 1, 1, 0, lead_days=3, channel="booking.com",
@@ -309,7 +326,7 @@ def build_h2_explicit(dates):
         ),
         make_booking(
             "B2001", dates[1], 2, 2, 0, lead_days=4, channel="expedia",
-            first_name="Omar", email_reachable=False,
+            first_name="Omar", ota_relay_email=True,
         ),
         make_booking(
             "B2002", dates[4], 2, 2, 0, lead_days=19, channel="direct",
@@ -369,7 +386,7 @@ def build_h3_explicit(dates, down_dates):
         ),
         make_booking(
             "B3003", normal_day, 2, 2, 0, lead_days=22, channel="expedia",
-            first_name="Elena", email_reachable=False,
+            first_name="Elena", ota_relay_email=True,
         ),
         make_booking(
             "B3004", normal_day, 2, 2, 0, lead_days=35, channel="direct",

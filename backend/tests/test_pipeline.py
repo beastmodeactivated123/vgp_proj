@@ -33,14 +33,24 @@ def test_full_week_runs_under_budget_for_every_hotel():
         assert len(results) == len(bookings)
 
 
-def test_unreachable_emails_are_skipped_not_processed():
-    """R-OPS/B2 validation: bookings with no reachable email are logged as
-    unreachable and skipped, never sent a decision."""
-    config, bookings, availability = load_hotel("H1")
-    results = {r["booking_id"]: r for r in (process_booking(b, config, availability) for b in bookings)}
+def test_every_generated_booking_has_a_valid_email():
+    """B2: every guest in the made-up data has a well-formed email. OTA
+    guests (formerly "no email") now carry the booking site's relay address."""
+    from app.intake import is_valid_email
+    for hotel_id in ["H1", "H2", "H3"]:
+        _, bookings, _ = load_hotel(hotel_id)
+        assert all(is_valid_email(b["email"]) for b in bookings), hotel_id
+    _, h1, _ = load_hotel("H1")
+    assert next(b for b in h1 if b["booking_id"] == "B1002")["email"].endswith("@m.expediapartnercentral.com")
 
-    assert results["B1002"]["status"] == "unreachable"
-    assert results["B1002"]["decision"] is None
+
+def test_bad_email_import_is_still_skipped_not_processed():
+    """B2 validation stays enforced for imported data: a booking with no
+    well-formed email is logged as unreachable and never given a decision."""
+    config, bookings, availability = load_hotel("H1")
+    for bad in (None, "not-an-email"):
+        result = process_booking({**bookings[1], "email": bad}, config, availability)
+        assert result["status"] == "unreachable" and result["decision"] is None
 
 
 def test_every_processed_booking_gets_exactly_one_reason_sentence():

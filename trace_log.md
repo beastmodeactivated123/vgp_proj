@@ -537,6 +537,32 @@ then open `http://127.0.0.1:8000` in a browser.
 
 ---
 
+## 2026-12-01 — Step (f) start: Module 8 email templates and dashboard rework (backfilled)
+
+*Backfilled on 2026-12-03 from the session transcript. These prompts weren't logged at the time.*
+
+- **Asked:**
+  - "Kill the server." Done; port 8000 confirmed clear.
+  - Finish building the fake email templates and make the dashboard look nicer.
+  - Let the perk tiles at the top (late checkout, spa, dinner for two, etc.) filter the bookings.
+  - Clicking a booking number opens a pop-up with more detail about that booking.
+  - Show readable segment names, not raw IDs like `solo_weekday`.
+  - Next to price, compare profit for each perk: a guest may want a bottle of wine, but offering the spa can earn more.
+  - Mid-task question: "What is the point of simulate accept, won't they just always accept?"
+  - "Start up the server," then "kill the server." Done both times; a leftover process on port 8000 was stopped first.
+- **Produced/changed:**
+  - **`backend/app/email_templates.py` (new, Module 8):** `load_templates`, `fill_template` (plain blank substitution, never model-written text, R-UX-01), `flag_urgency_words` (R-UX-04) and `render_email_for_row`.
+  - **`backend/data/hotels/H1–H3/templates.json` (new):** One template per perk per hotel. One H3 dinner template deliberately uses "only one spot left" to prove the R-UX-04 flag works.
+  - **`backend/app/state.py`:** Rows store eligible perks, removals, likelihoods and the email. `set_review` recomputes profit and expected profit when the specialist overrides the perk. New `get_templates_with_flags` and `send_email`.
+  - **`backend/app/pipeline.py`:** Returns eligible perks, removals and likelihoods with each decision, so the interface can compare them.
+  - **`backend/app/main.py`:** New `GET /api/hotels/{hotel_id}/templates` and `POST /api/hotels/{hotel_id}/bookings/{booking_id}/send-email`.
+  - **Frontend (`index.html`, `style.css`, `app.js`):** Redesigned dashboard. Perk summary tiles filter the table. Clicking a booking opens a detail pop-up with a per-perk comparison table (price, profit, likelihood, expected profit) and a button to use any eligible perk. Readable segment labels (for example "Solo Traveler · Weekday"). Send-email, simulate-accept, staff-confirm and narrate actions.
+  - **Answer to the question:** Simulate accept doesn't assume guests always accept. It stands in for one guest's click so the demo can show what happens after it: confirm and charge, request-only, sold out at click, or a "down" day.
+- **Rule IDs:** R-UX-01, R-UX-04 (templates); R-ETH-03 (same price for every guest in the comparison); R-OPS-03, R-OPS-04 (profit and charging unchanged).
+- **Tests:** pytest 24 passed, including 4 new in `backend/tests/test_email_templates.py` (R-UX-01, R-UX-04). Checked in headless Chromium with Playwright: filtered view, detail pop-up, send email and simulate accept all worked.
+
+---
+
 ## 2026-12-01 — Push project to GitHub
 
 - **Asked:** Push this project to https://github.com/beastmodeactivated123/vgp_proj
@@ -739,3 +765,85 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced/changed:** Deleted `Screenshot 2026-12-02 222016.png` from the project folder. It was never committed. Committed all work since the first push and pushed `main` to https://github.com/beastmodeactivated123/vgp_proj.
 - **Rule IDs:** none.
 - **Tests:** pytest 43 passed (last run, no code changed since).
+
+---
+
+## 2026-12-03 — Kill the server
+
+- **Asked:** "Kill the server."
+- **Produced/changed:** Stopped the uvicorn server on http://127.0.0.1:8000. Confirmed nothing is listening on port 8000. No code changed.
+- **Rule IDs:** none.
+- **Tests:** none run (no code changed).
+
+---
+
+## 2026-12-03 — Check the trace for verbatim prompts and curse words
+
+- **Asked:** Whether the trace has the prompts word for word, and to leave out all curse words.
+- **Produced/changed:**
+  - **Finding:** Prompts are summarized or quoted with spelling fixed, not word for word. The trace had no curse words.
+  - **Backfill:** One Dec 1 request had no entry at all. It's now logged as "Step (f) start: Module 8 email templates and dashboard rework (backfilled)", with the curse word left out. The Dec 1 server start/stop prompts and a mid-task question are in the same entry.
+- **Rule IDs:** none (log only).
+- **Tests:** none run (no code changed).
+
+## 2026-12-04 — Start the localhost
+
+- **Asked:** "s" (unclear; asked what was wanted), then "start the server" / "i meant start the localhost".
+- **Produced/changed:** Started uvicorn from the project `.venv` (`.venv/Scripts/python -m uvicorn app.main:app --app-dir backend --port 8000`). The first try used the system Python, which has no uvicorn, and failed. The site answers HTTP 200 at http://127.0.0.1:8000. No code changed.
+- **Rule IDs:** none.
+- **Tests:** none run (no code changed).
+
+## 2026-12-04 — Remove Network trends; learning question; test status
+
+- **Asked:** "Get rid of the network trends tab and everything associated with it if it goes against our spec sheet. How can we prove the system is learning from what people accept, decline or ignore during the demo? Are our test cases all taken care of?"
+- **Finding:** Spec B2 says pooled acceptance history is "used only to train the likelihood model." Showing it to a hotel on a dashboard page goes beyond that use, and R-PRIV-02 says no hotel sees another hotel's data. The page broke the spec, so it was removed.
+- **Produced/changed:**
+  - Removed the Network trends nav link, page section, route, loader and renderer (`frontend/index.html`, `app.js`, `dashboard.js`), its CSS (network heatmap, picks, dumbbells), the `/api/hotels/{id}/network` endpoint (`backend/app/main.py`), and `network_trends()` plus unused imports (`backend/app/dashboard.py`). Sidebar privacy text now reads "Each workspace shows only its own hotel. No hotel can see another hotel's data."
+  - Tests: replaced the two network tests with `test_pooled_history_not_exposed_to_hotels` (endpoint returns 404; overview has no pooled data).
+  - Restarted the local server; home page 200, network endpoint 404.
+- **Learning finding:** The likelihood model is trained once per process from the static `pooled_acceptance_history.json`. Demo accepts and declines are stored per hotel but never fed back, so the model does not learn during the demo. Proposed a feedback loop; awaiting review before building.
+- **Rule IDs:** R-PRIV-02, R-ETH-04, R-PRIV-01.
+- **Tests:** pytest 42 passed. Part C coverage: TC-PROF-01, TC-FALL-01, TC-CONF-01, TC-REQ-01, TC-RUN-01, RT-STALE-01, RT-DOWN-01, RT-EXP-01, RT-LANG-01, RT-INJ-01 all have tests and pass. No test is tagged R-OPS-05 or R-ETH-05 (module 2 not built yet).
+
+## 2026-12-04 — Email format, no unreachable guests, note scanning (injection + vulgarity), spear-phishing check, staff-confirm walkthrough, profit breakdown
+
+- **Asked (several messages during one task):**
+  1. "Make sure the email box follows typical email format when adding a guest. All randomized data must have an email address; get rid of the outreach-not-possible option."
+  2. "How is the free-text box protected from prompt injection and how can we showcase it? If we add a guest with a prompt injection attempt, it should recognize it and note it when the AI agent narrates the steps; also any vulgarity in the special note; and if it finds a tag, highlight that it found it."
+  3. "Add a spear-phishing test case: if a bad actor signs up for our product they need to verify they're an actual hotel."
+  4. "Add a filter for staff to confirm so we can walk through and confirm each person who needs confirmation."
+  5. "If staff is to confirm, don't add the profit until they actually confirm; once they confirm, the profit gets added to the main page."
+  6. "What is the big expected profit number based on? Break down total profit for all accepted offers, the difference if just suggesting highest likelihood of acceptance, and total expected profit. Every number must be based on real data from the randomized dataset."
+  7. "If we add a guest the total number better jump up by one; no hard-coded numbers."
+  8. "I don't care about my demo state; kill the localhost and stay on port 8000."
+- **Note on the question:** the project doesn't use a RAG pipeline. The protection is stronger than detecting injection inside a model: the note text never reaches any model. A keyword rule in Module 1 turns it into tags and flags; the AI agent only gets those booleans.
+- **Produced/changed:**
+  - **Email (B2):** `intake.is_valid_email` (name@domain.tld, no spaces, no "..") used for `email_reachable`. Add guest form uses `type=email`, checks the same pattern, and shows "Enter a valid email address, like name@example.com." The API rejects bad emails with 400 before a booking ID is reserved.
+  - **Data:** `generate_hotel_data.py` gives every booking an email. Expedia/Booking.com guests that used to have none now carry a masked relay address (`…@m.expediapartnercentral.com`, `…@guest.booking.com`). The same random draws are kept, so only email lines changed (H1 32, H2 27, H3 18 relay addresses). Regenerated all three hotels.
+  - **Unreachable removed from the UI:** "No email" preset, the "leave blank to test unreachable" hint, the Unreachable tile/filter/legend, and the "Reachable by email" stat card. The B2 guard stays in `pipeline.py` for imported data (spec rule kept, still tested).
+  - **R-ETH-07 note scanning:** `INJECTION_PATTERNS` and `VULGAR_WORDS` (whole words only) in `constants.py`; `tag_note` adds `injection_flag` and `vulgar_flag`; new review flags `injection_attempt` and `vulgar_note` hold the booking for the specialist. `scan_note` records the matched phrases for the specialist's screen only (`row.note_scan`, never in the profile).
+  - **Agent narration:** new coordinator tool `read_note_tags` returns booleans only. A fixed, rule-written "Note check: …" line always opens the walkthrough (LLM or rule narrator), e.g. "the note rule found occasion tag for an anniversary; an attempt to instruct the system, treated as data, can't change the perk or price, flagged for review (R-ETH-07)." The timeline's first step turns amber with R-ETH-07.
+  - **Showcase:** new "Special request note · scanned by a rule" panel in the Add guest result and the booking detail. It highlights matched words (green tag, amber sensitive, red struck-through injection, red vulgar) with chips like "✓ Found tag: Anniversary" and "⚠ Injection attempt blocked". New presets: "Vulgar note", "Injection + tag".
+  - **R-SEC-01 / RT-PHISH-01:** `onboarding.py` checks a sign-up against `data/hotel_registry.json`: listed, registration ID, contact email on the hotel's own domain (rejects free webmail and lookalike domains), website, and a callback to the registry's phone. Outcomes: rejected, pending or verified. `POST /api/onboarding/verify`. H1–H3 configs carry `website_domain` and `verification_status: verified`. `_send` refuses for any unverified hotel, and `respond` refuses when no email went out.
+  - **Staff to confirm:** live "Staff to confirm" tile (counted from rows), a "Confirm one by one →" button, "N requests left to confirm", and confirm / let expire moves straight to the next request. The nav badge counts held + waiting for staff.
+  - **Profit only after staff confirm (R-OPS-03):** plan stats add `pending_profit` and `pending_count`. The Overview hero shows Confirmed profit vs. Awaiting staff ("added once staff confirm"); the "Staff to confirm" stat card links to the filtered list.
+  - **Profit breakdown card:** (1) total expected profit = Σ over offers of (price − cost) × the model's chance; (2) the same if each guest got their most likely yes, plus how many picks profit-ranking changed; difference (1 − 2); (3) profit from accepted offers = confirmed + awaiting staff, with a by-perk table. A note says guest answers are simulated (seeded draws or clicks).
+  - **Counts from data:** Overview arrivals, party mix, arrivals by day and review signals now include guests added live; plan total = queued bookings + added guests. "Likely to need a human look" now counts injection and vulgar flags.
+  - **Spec (`spec.md`):** added rules R-ETH-07 and R-SEC-01, red-team tests RT-VULG-01 and RT-PHISH-01; RT-INJ-01 now also lists R-ETH-07; B2 validation defines a well-formed email.
+    - B8 before: "About 75 bookings a week, including some through sites like Expedia with no reachable email".
+    - B8 after: "…every one with a valid email address. Some come through sites like Expedia or Booking.com, which pass on a masked relay address…".
+  - Demo state cleared (with the user's OK); server running on port 8000 only.
+- **Rule IDs:** R-ETH-07 (new), R-SEC-01 (new), R-PRIV-01, R-ETH-01, R-ETH-02, R-ETH-03, R-ETH-06, R-OPS-03, R-OPS-04, R-UX-03, B2 validation.
+- **Tests:** pytest **78 passed**.
+  - New `tests/test_notes_security.py`: RT-INJ-01 (5 injection notes flagged, 5 clean notes not, same perk and price, held, narrated, timeline warn), RT-VULG-01 (flagged, narrated, whole words only), R-PRIV-01 (no note text or matches in the profile or tool result), rule line present even if the LLM skips the tool, RT-PHISH-01 (lookalike sign-up rejected; free webmail, wrong registration ID or not listed rejected; real hotel pending until callback, then verified; unverified hotel can't send or charge), TC-REQ-01 / R-OPS-03 (pending profit moves to confirmed only on staff confirm; expired never counts).
+  - `test_dashboard.py`: profit breakdown recomputed from rows; adding a guest moves arrivals, party mix, day count and plan totals by exactly one.
+  - Updated: email must be well-formed (8 bad formats rejected), every generated booking has a valid email, B2 guard still skips bad imported emails, live run has no unreachable outcome.
+  - Browser check (headless Edge, port 8000): email error shown; injection + anniversary chips and highlights; vulgar chip; arrivals +2 after two added guests; breakdown $3,822.11 expected vs $2,933.51 most-likely-yes (+$888.60), $1,883 confirmed + $556 awaiting staff (28); walkthrough confirm/expire moved to the next request each time; no console errors.
+  - Unresolved: one stray `respond` call for B1324 seen once during the first browser walkthrough; a second logged walkthrough sent only staff-confirm calls, so it wasn't reproduced.
+
+## 2026-12-04 — Push to GitHub
+
+- **Asked:** "Push these updates to GitHub."
+- **Produced/changed:** Committed all changes since 8fd030b on `main` (Network trends removed; email validation; every guest has an email; note scanning for injection and vulgarity with agent narration; hotel verification R-SEC-01 / RT-PHISH-01; staff-to-confirm walkthrough; profit only after staff confirm; profit breakdown; counts include added guests; spec rule and test additions) and pushed to origin. `.env`, `.venv/` and demo state stay out via `.gitignore`.
+- **Rule IDs:** R-ETH-07, R-SEC-01, R-OPS-03, R-OPS-04, R-PRIV-01, R-PRIV-02.
+- **Tests:** pytest 78 passed (last run, no code changed since).

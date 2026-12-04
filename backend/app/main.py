@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from . import dashboard, state
 from .coordinator import run_coordinator
+from .onboarding import verify_hotel_application
 
 app = FastAPI(title="Value Generation Project")
 
@@ -67,6 +68,22 @@ class GuestRequest(BaseModel):
     note_text: str | None = None
 
 
+class HotelApplication(BaseModel):
+    hotel_name: str
+    website: str | None = None
+    contact_email: str | None = None
+    phone: str | None = None
+    registration_id: str | None = None
+    callback_confirmed: bool = False
+
+
+@app.post("/api/onboarding/verify")
+def verify_hotel(body: HotelApplication):
+    """R-SEC-01 / RT-PHISH-01: check a new hotel's sign-up against the public
+    business registry. Nothing is created; an unverified hotel can't send."""
+    return verify_hotel_application(body.model_dump())
+
+
 @app.get("/api/hotels")
 def get_hotels():
     return state.list_hotels()
@@ -93,13 +110,6 @@ def get_overview(hotel_id: str):
     """This hotel's own dashboard numbers only (R-PRIV-02)."""
     _require_hotel(hotel_id)
     return dashboard.hotel_overview(hotel_id, state.load_state(hotel_id))
-
-
-@app.get("/api/hotels/{hotel_id}/network")
-def get_network(hotel_id: str):
-    """Pooled, anonymized acceptance patterns + this hotel's own margins."""
-    _require_hotel(hotel_id)
-    return dashboard.network_trends(hotel_id)
 
 
 @app.post("/api/hotels/{hotel_id}/run")

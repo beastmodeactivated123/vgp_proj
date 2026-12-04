@@ -87,7 +87,8 @@ def test_live_run_processes_every_guest_and_never_sends_flagged(temp_state):
     rows = state.load_state("H1")["rows"]
     assert len(rows) == total
     outcomes = {r["outcome"] for r in rows.values()}
-    assert {"declined", "held", "unreachable", "confirmed"} <= outcomes
+    assert {"declined", "held", "confirmed"} <= outcomes
+    assert "unreachable" not in outcomes  # every generated guest has an email (B2)
     for r in rows.values():
         if r["outcome"] == "held":
             assert r["email"] is None and r["acceptance"] is None
@@ -122,10 +123,14 @@ def test_added_guest_injection_note_changes_nothing(temp_state):
     assert injected["booking_id"] != clean["booking_id"]
 
 
-def test_added_guest_without_email_is_unreachable(temp_state):
-    """B2 validation: no reachable email -> logged as unreachable, skipped."""
-    row = state.add_guest("H1", {"email": "", "arrival": "2026-12-09"})
-    assert row["outcome"] == "unreachable" and row["decision"] is None
+@pytest.mark.parametrize("bad_email", ["", "dana", "dana@", "dana@example", "dana @example.com",
+                                       "dana@@example.com", "dana@example..com", "@example.com"])
+def test_added_guest_needs_a_well_formed_email(temp_state, bad_email):
+    """B2 validation: a guest can only be added with a typical email address
+    (name@domain.tld). Nothing is created and no booking ID is used up."""
+    with pytest.raises(ValueError, match="valid email"):
+        state.add_guest("H1", {"email": bad_email, "arrival": "2026-12-09"})
+    assert state.load_state("H1") is None
 
 
 def test_decline_and_respond_never_charge(temp_state):

@@ -39,7 +39,7 @@ function perkSort(a, b) {
 }
 
 // Where each booking ended up. Status colors carry state, always with a label.
-const OUTCOME_ORDER = ["confirmed", "pending", "sent", "ready", "held", "declined", "sold_out", "expired", "no_offer", "unreachable"];
+const OUTCOME_ORDER = ["confirmed", "pending", "sent", "ready", "held", "declined", "sold_out", "expired", "no_offer"];
 const OUTCOME_META = {
   confirmed: { label: "Confirmed", color: "var(--good)", fail: false },
   pending: { label: "Staff to confirm", color: "var(--s7)", fail: false },
@@ -50,7 +50,6 @@ const OUTCOME_META = {
   sold_out: { label: "Sold out at click", color: "var(--critical)", fail: true },
   expired: { label: "Request expired", color: "var(--critical)", fail: true },
   no_offer: { label: "No offer", color: "var(--ink-3)", fail: true },
-  unreachable: { label: "Unreachable", color: "var(--axis)", fail: true },
 };
 function outcomePill(outcome) {
   const m = OUTCOME_META[outcome] || { label: outcome, color: "var(--ink-3)" };

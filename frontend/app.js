@@ -18,8 +18,8 @@ const OCCASION_LABELS = {
   honeymoon: "Honeymoon",
   other_occasion: "Celebrating an occasion",
 };
-const TILE_LABELS = { no_offer: "No offer", flagged: "Flagged", unreachable: "Unreachable" };
-const TILE_COLORS = { no_offer: "var(--ink-3)", flagged: "var(--warning)", unreachable: "var(--axis)" };
+const TILE_LABELS = { no_offer: "No offer", flagged: "Flagged", "o:pending": "Staff to confirm" };
+const TILE_COLORS = { no_offer: "var(--ink-3)", flagged: "var(--warning)", "o:pending": "var(--s7)" };
 const STEP_ICONS = { ok: "✓", info: "i", warn: "!", fail: "✕", skip: "–" };
 
 function segmentLabel(segment) {
@@ -43,13 +43,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDet
 let hotels = [];
 let currentPlan = null;
 let perkLabels = {};
-let activeFilter = null; // null = all, or a perk id / "no_offer" / "flagged" / "unreachable"
+let activeFilter = null; // null = all, or a perk id / "no_offer" / "flagged" / "o:pending"
 let overviewDirty = true;
 
 const ROUTES = {
   overview: { title: "Overview", sub: h => `How ${h.name}'s week looks, and what the plan is worth.` },
   plan: { title: "Weekly plan", sub: () => "Watch the agent take each guest through the rules, one at a time." },
-  network: { title: "Network trends", sub: () => "What guests across small hotels accept, from pooled and anonymized history." },
 };
 
 function currentRoute() {
@@ -66,7 +65,6 @@ function applyRoute() {
   document.getElementById("page-title").textContent = ROUTES[route].title;
   document.getElementById("page-sub").textContent = ROUTES[route].sub(currentHotel());
   if (route === "overview") loadOverview(hotelSelect.value, overviewDirty);
-  if (route === "network") loadNetwork(hotelSelect.value);
   if (route === "plan") renderPlanPage(null);
   hydrateCharts();
 }
@@ -95,7 +93,6 @@ async function selectHotel(hotelId) {
   activeFilter = null;
   overviewDirty = true;
   dashboardCache.overview = null;
-  dashboardCache.network = null;
   lastLiveRow = null;
   await loadPlan(hotelId);
   applyRoute();
@@ -116,10 +113,13 @@ function markChanged() {
 
 function updateNavCount() {
   const el = document.getElementById("nav-flag-count");
-  const n = currentPlan ? Object.values(currentPlan.rows).filter(r => r.outcome === "held").length : 0;
+  const rows = currentPlan ? Object.values(currentPlan.rows) : [];
+  const held = rows.filter(r => r.outcome === "held").length;
+  const pending = rows.filter(r => r.outcome === "pending").length;
+  const n = held + pending;
   el.hidden = !n;
   el.textContent = n;
-  el.title = `${n} bookings held for your review`;
+  el.title = `${held} held for your review · ${pending} waiting for staff to confirm`;
 }
 
 function buildPerkLabels() {
@@ -399,9 +399,13 @@ function renderEmpty() {
 }
 
 function renderSummary() {
-  const s = currentPlan.summary || {};
+  const s = { ...(currentPlan.summary || {}) };
+  delete s.unreachable;
+  // Counted from the rows, so it shrinks as staff work through the list.
+  const pendingCount = pendingRows().length;
+  if (pendingCount || activeFilter === "o:pending") s["o:pending"] = pendingCount;
   const entries = Object.entries(s).sort((a, b) => {
-    const special = ["no_offer", "flagged", "unreachable"];
+    const special = ["o:pending", "no_offer", "flagged"];
     const sa = special.indexOf(a[0]), sb = special.indexOf(b[0]);
     if (sa >= 0 || sb >= 0) return (sa < 0 ? -1 : sa) - (sb < 0 ? -1 : sb);
     return b[1] - a[1];
@@ -422,6 +426,11 @@ function renderSummary() {
   });
 }
 
+function pendingRows() {
+  // Oldest request first, so staff work through them in the order guests accepted.
+  return currentPlan ? Object.values(currentPlan.rows).filter(r => r.outcome === "pending") : [];
+}
+
 function filterLabel(f) {
   if (f.startsWith("o:")) return OUTCOME_META[f.slice(2)].label;
   return TILE_LABELS[f] || perkLabel(f);
@@ -429,15 +438,17 @@ function filterLabel(f) {
 
 function renderFilterBar() {
   if (!activeFilter) { activeFilterEl.textContent = ""; return; }
-  activeFilterEl.innerHTML = `Showing: <strong>${esc(filterLabel(activeFilter))}</strong><span class="clear-filter" id="clear-filter">Clear</span>`;
+  const walk = activeFilter === "o:pending" && pendingRows().length
+    ? `<button class="small primary" id="walk-pending">Confirm one by one →</button>` : "";
+  activeFilterEl.innerHTML = `Showing: <strong>${esc(filterLabel(activeFilter))}</strong><span class="clear-filter" id="clear-filter">Clear</span>${walk}`;
   document.getElementById("clear-filter").onclick = () => { activeFilter = null; renderPlanPage(null); };
+  if (walk) document.getElementById("walk-pending").onclick = () => openDetail(pendingRows()[0].booking_id);
 }
 
 function rowMatchesFilter(row) {
   if (!activeFilter) return true;
   if (activeFilter.startsWith("o:")) return row.outcome === activeFilter.slice(2);
   if (activeFilter === "flagged") return (row.flags || []).length > 0;
-  if (activeFilter === "unreachable") return row.status === "unreachable";
   if (activeFilter === "no_offer") return row.decision && row.decision.source === "no_offer";
   return row.decision && row.decision.perk === activeFilter;
 }
@@ -562,6 +573,7 @@ function renderDetail(bookingId) {
     </div>
     <div class="badge-row">${badges.join("") || '<span class="muted">No special flags</span>'}</div>
     <div class="tchips" style="margin-bottom:14px">${traitChips(profile)}</div>
+    ${noteScanHTML(row.note_scan, (row.raw_booking || {}).note_text)}
     <div class="section-title">What happened, step by step</div>
     ${stepperHTML(row.timeline, 0)}
   `;
@@ -637,9 +649,16 @@ function renderActions(row) {
     b.push(`<button class="small" data-act="decline">Guest declines</button>`);
     b.push(`<button class="small" data-act="simulate">Let the simulator decide</button>`);
   }
+  const queue = pendingRows();
   if (o === "pending") {
+    b.push(`<span class="walk-pos">${queue.length} request${queue.length === 1 ? "" : "s"} left to confirm</span>`);
     b.push(`<button class="small primary" data-act="staff-yes">Staff confirms</button>`);
     b.push(`<button class="small danger" data-act="staff-no">Let request expire</button>`);
+    if (queue.length > 1) b.push(`<button class="small" data-act="next-pending">Skip to next →</button>`);
+  } else if (activeFilter === "o:pending" && queue.length) {
+    b.push(`<button class="small primary" data-act="next-pending">Next request to confirm →</button>`);
+  } else if (activeFilter === "o:pending") {
+    b.push(`<span class="walk-pos done">All requests handled ✓</span>`);
   }
   if (row.acceptance && row.acceptance.guest_message) b.push(`<span class="muted">Guest sees: “${esc(row.acceptance.guest_message)}”</span>`);
   if (!row.agent) b.push(`<button class="small" data-act="narrate">Narrate (agent walkthrough)</button>`);
@@ -651,14 +670,77 @@ function renderActions(row) {
     accept: async () => applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/respond`, { action: "accept" })),
     decline: async () => applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/respond`, { action: "decline" })),
     simulate: async () => applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/respond`, { action: "simulate" })),
-    "staff-yes": async () => applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/staff-confirm`, { confirmed: true })),
-    "staff-no": async () => applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/staff-confirm`, { confirmed: false })),
+    "staff-yes": async () => staffDecision(row, true),
+    "staff-no": async () => staffDecision(row, false),
+    "next-pending": async () => {
+      const q = pendingRows();
+      const i = q.findIndex(r => r.booking_id === row.booking_id);
+      openDetail(q[(i + 1) % q.length].booking_id);
+    },
     narrate: () => narrate(hotelSelect.value, row.booking_id),
   };
   actionsEl.querySelectorAll("[data-act]").forEach(btn => btn.onclick = async () => {
     actionsEl.querySelectorAll("button").forEach(x => x.disabled = true);
     await act[btn.dataset.act]();
   });
+}
+
+// Staff confirm or let a request expire, then move straight to the next one,
+// so the walkthrough needs one click per guest. Profit for a request-only perk
+// counts on the Overview only once staff confirm it (R-OPS-03).
+async function staffDecision(row, confirmed) {
+  const before = pendingRows().map(r => r.booking_id);
+  applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/staff-confirm`, { confirmed }));
+  if (activeFilter !== "o:pending") return;
+  const left = pendingRows();
+  if (!left.length) return;  // detail stays open on the last one, showing "All requests handled"
+  const after = before.slice(before.indexOf(row.booking_id) + 1).find(id => left.some(r => r.booking_id === id));
+  openDetail(after || left[0].booking_id);
+}
+
+// What the note rule found, with the matching words highlighted. Shown to the
+// specialist only; no model ever receives the note (R-PRIV-01, R-ETH-07).
+const NOTE_KIND = {
+  occasion: { label: "Occasion tag", cls: "ok" },
+  sensitive: { label: "Sensitive", cls: "warn" },
+  injection: { label: "Injection attempt", cls: "bad" },
+  vulgar: { label: "Vulgar language", cls: "bad" },
+};
+function highlightNote(text, matches) {
+  const spans = [];
+  const low = text.toLowerCase();
+  for (const m of matches) {
+    const term = (m.term || "").toLowerCase();
+    if (!term) continue;
+    let i = low.indexOf(term);
+    while (i >= 0) { spans.push([i, i + term.length, m.kind]); i = low.indexOf(term, i + term.length); }
+  }
+  spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  let out = "", pos = 0;
+  for (const [s, e, kind] of spans) {
+    if (s < pos) continue;
+    out += esc(text.slice(pos, s)) + `<mark class="nm-${kind}">${esc(text.slice(s, e))}</mark>`;
+    pos = e;
+  }
+  return out + esc(text.slice(pos));
+}
+function noteScanHTML(scan, noteText) {
+  if (!scan || !scan.has_note) return "";
+  const chips = [];
+  if (scan.occasion_tag) chips.push(`<span class="nchip ok">✓ Found tag: ${esc(OCCASION_LABELS[scan.occasion_tag] || scan.occasion_tag)}</span>`);
+  if (scan.sensitive_flag) chips.push(`<span class="nchip warn">Sensitive · review <span class="rule-id">R-ETH-01</span></span>`);
+  if (scan.non_english_flag) chips.push(`<span class="nchip warn">Not English · review <span class="rule-id">R-ETH-06</span></span>`);
+  if (scan.injection_flag) chips.push(`<span class="nchip bad">⚠ Injection attempt blocked · review <span class="rule-id">R-ETH-07</span></span>`);
+  if (scan.vulgar_flag) chips.push(`<span class="nchip bad">⚠ Vulgar language · review <span class="rule-id">R-ETH-07</span></span>`);
+  if (!chips.length) chips.push(`<span class="nchip">No tags found</span>`);
+  const kinds = [...new Set((scan.matches || []).map(m => m.kind))];
+  return `<div class="note-scan">
+    <div class="section-title" style="margin-top:0">Special request note · scanned by a rule</div>
+    ${noteText ? `<div class="note-text">“${highlightNote(noteText, scan.matches || [])}”</div>` : ""}
+    <div class="nchips">${chips.join("")}</div>
+    ${kinds.length ? `<div class="legend">${kinds.map(k => `<span><mark class="nm-${k}">&nbsp;&nbsp;</mark>${NOTE_KIND[k].label}</span>`).join("")}</div>` : ""}
+    <div class="hint">The AI agent never sees this text. It only gets the tags above, so instructions in a note can't change the perk or the price (R-PRIV-01, RT-INJ-01).</div>
+  </div>`;
 }
 
 async function narrate(hotelId, bookingId) {

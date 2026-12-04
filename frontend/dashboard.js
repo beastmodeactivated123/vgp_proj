@@ -1,13 +1,12 @@
-// Overview (this hotel only) and Network trends (pooled, anonymized) pages.
+// Overview page (this hotel only).
 
-const dashboardCache = { overview: null, network: null };
+const dashboardCache = { overview: null };
 
 const SOURCE_META = {
   likelihood_choice: { label: "Profit-ranked pick", color: "var(--brand)" },
   segment_default: { label: "Segment default", color: "var(--s3)" },
   specialist_override: { label: "Specialist override", color: "var(--s4)" },
   no_offer: { label: "No offer", color: "var(--ink-3)" },
-  unreachable: { label: "Unreachable", color: "var(--axis)" },
 };
 const RULE_TEXT = {
   "R-OPS-01": "Full on a stay date",
@@ -69,8 +68,10 @@ function renderOverview(d) {
     `<div class="span-6 stat-grid">
       ${statCard({ icon: ICONS.users, tone: "tone-brand", label: "Arrivals this week", value: num(k.arrivals),
         foot: `${num(k.room_nights)} room-nights · avg rate ${money(k.avg_rate)}` })}
-      ${statCard({ icon: ICONS.mail, tone: "tone-blue", label: "Reachable by email", value: `${num(k.reachable)}<small class="muted"> / ${num(k.arrivals)}</small>`,
-        meter: k.reachable / (k.arrivals || 1), meterColor: "var(--s1)", foot: pct(k.reachable / (k.arrivals || 1)) })}
+      ${statCard({ icon: ICONS.mail, tone: "tone-blue", label: "Staff to confirm", value: num(plan ? plan.pending_count : 0),
+        foot: plan && plan.pending_count
+          ? `${money(plan.pending_profit)} not counted until staff confirm · <a href="#/plan" data-filter-link="o:pending" style="color:var(--brand-ink);font-weight:700;text-decoration:none">Confirm →</a>`
+          : "Request-only perks the guest accepted" })}
       ${statCard({ icon: ICONS.check, tone: "tone-good", label: "Checklist answered", value: `${num(k.checklist_answered)}<small class="muted"> / ${num(k.arrivals)}</small>`,
         meter: k.checklist_answered / (k.arrivals || 1), meterColor: "var(--good)", foot: `${pct(k.checklist_answered / (k.arrivals || 1))} · optional (R-PRIV-03)` })}
       ${plan
@@ -79,6 +80,8 @@ function renderOverview(d) {
         : statCard({ icon: ICONS.eye, tone: "tone-warn", label: "Likely to need a human look", value: num(k.review_signals),
             foot: "Notes, VIP or returning guests" })}
     </div>`,
+
+    plan ? profitBreakdownCard(plan) : "",
 
     card({
       span: 8, title: "Arrivals by day", sub: "Who's checking in each day, by party type",
@@ -122,6 +125,9 @@ function renderOverview(d) {
   hydrateCharts(document.getElementById("overview-grid"));
   const runCta = document.getElementById("hero-run");
   if (runCta) runCta.onclick = () => startLiveRun();
+  document.querySelectorAll("#overview-grid [data-filter-link]").forEach(a => a.onclick = () => {
+    activeFilter = a.dataset.filterLink;  // the Weekly plan opens on that filter
+  });
 }
 
 const TRAIT_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
@@ -170,10 +176,54 @@ function heroCard(d) {
     <div class="hero-eyebrow">${inProgress ? `Live run · ${num(plan.processed)} of ${num(plan.total)} guests so far` : "Expected perk profit · this week"}</div>
     <div class="hero-figure">$${Number(whole).toLocaleString()}<small>.${cents}</small></div>
     <div><span class="hero-delta">${ICONS.trend} ${uplift >= 0 ? "+" : "−"}${money(Math.abs(uplift), 2)} (${uplift >= 0 ? "+" : "−"}${pct(Math.abs(upliftPct))}) vs. offering each guest their most likely yes</span></div>
-    <div class="hero-note">${num(plan.offers)} offers · average acceptance chance ${pct(plan.avg_likelihood, 1)}.
-      ${o.confirmed ? `<b>${money(plan.confirmed_profit)} profit confirmed</b> from ${num(o.confirmed)} accepted offers; ${num(o.declined || 0)} declined.` : "Ranked by price minus cost, times the chance the guest says yes."}</div>
+    <div class="hero-note">${num(plan.offers)} offers · average acceptance chance ${pct(plan.avg_likelihood, 1)}. Ranked by price minus cost, times the chance the guest says yes.</div>
+    <div class="hero-banked">
+      <div><span class="k">Confirmed profit</span><b>${money(plan.confirmed_profit, 2)}</b><span class="s">${num(o.confirmed || 0)} perk${o.confirmed === 1 ? "" : "s"} confirmed · ${num(o.declined || 0)} declined</span></div>
+      <div><span class="k">Awaiting staff</span><b class="muted-b">${money(plan.pending_profit, 2)}</b><span class="s">${num(plan.pending_count)} request${plan.pending_count === 1 ? "" : "s"} · added once staff confirm</span></div>
+    </div>
     <div class="hero-bar">${segBar(parts, { fmt: v => money(v, 2) })}</div>
   </div>`;
+}
+
+// Where the profit numbers come from. Every figure is summed from this
+// hotel's saved plan: each offer's price minus cost (hotel config) times the
+// model's acceptance chance, and the outcomes of the simulated guest answers.
+function profitBreakdownCard(plan) {
+  const uplift = plan.total_expected_profit - plan.easiest_yes_expected_profit;
+  const accepted = Object.entries(plan.accepted_by_perk || {})
+    .map(([perk, a]) => ({ perk, ...a, total: a.confirmed_profit + a.pending_profit }))
+    .sort((a, b) => b.total - a.total);
+  const acceptedTotal = plan.confirmed_profit + plan.pending_profit;
+  const o = plan.outcomes || {};
+  const answered = (o.confirmed || 0) + (o.pending || 0) + (o.declined || 0) + (o.sold_out || 0) + (o.expired || 0);
+  const col = (k, v, s, cls = "") => `<div class="pb-col ${cls}"><span class="k">${k}</span><b>${v}</b><span class="s">${s}</span></div>`;
+  const body = `
+    <div class="pb-grid">
+      ${col("1 · Total expected profit", money(plan.total_expected_profit, 2),
+        `Sum over ${num(plan.offers)} offers of (price − cost) × the model's chance the guest says yes. This is the big number above.`)}
+      ${col("2 · If we offered the most likely yes", money(plan.easiest_yes_expected_profit, 2),
+        `Same guests, same eligible perks, same threshold; only the pick changes. Profit-ranking picked a different perk for ${num(plan.changed_by_profit)} of ${num(plan.model_ranked_offers)} model-ranked offers.`)}
+      ${col("Difference (1 − 2)", `${uplift >= 0 ? "+" : "−"}${money(Math.abs(uplift), 2)}`,
+        "Expected profit gained by ranking on profit instead of on the easiest yes (R-OPS-04).", uplift >= 0 ? "good" : "bad")}
+      ${col("3 · Profit from accepted offers", money(acceptedTotal, 2),
+        `${money(plan.confirmed_profit, 2)} confirmed (${num(o.confirmed || 0)}) + ${money(plan.pending_profit, 2)} awaiting staff (${num(plan.pending_count)}). Only confirmed profit counts as earned.`)}
+    </div>
+    <div class="section-title">Accepted offers by perk</div>
+    ${accepted.length ? `<table class="compare-table pb-table">
+      <thead><tr><th>Perk</th><th>Profit each</th><th>Confirmed</th><th>Confirmed profit</th><th>Awaiting staff</th><th>Not yet counted</th></tr></thead>
+      <tbody>${accepted.map(a => `<tr><td><span class="perk-cell"><i style="background:${perkColor(a.perk)}"></i>${esc(perkName(a.perk))}</span></td>
+        <td>${money(a.margin)}</td><td>${num(a.confirmed)}</td><td><b>${money(a.confirmed_profit, 2)}</b></td>
+        <td>${num(a.pending)}</td><td class="muted">${money(a.pending_profit, 2)}</td></tr>`).join("")}
+      <tr class="total"><td>Total</td><td></td><td>${num(o.confirmed || 0)}</td><td><b>${money(plan.confirmed_profit, 2)}</b></td>
+        <td>${num(plan.pending_count)}</td><td class="muted">${money(plan.pending_profit, 2)}</td></tr></tbody></table>`
+      : `<div class="muted">No guest has accepted an offer yet.</div>`}
+    <div class="hint" style="margin-top:10px">Guest answers in this demo are simulated: each guest says yes with the model's own chance for that perk (a seeded draw), or by your Accept/Decline clicks. ${num(answered)} guests have answered so far. Prices and costs are the hotel's own; no number on this page is typed in by hand.</div>`;
+  return card({
+    span: 12, title: "Where the profit numbers come from", sub: "Expected profit for the plan, the easiest-yes comparison, and profit from accepted offers",
+    body,
+    table: dataTable(["Perk", "Profit each", "Confirmed", "Confirmed profit", "Awaiting staff", "Not yet counted"],
+      accepted.map(a => [perkName(a.perk), money(a.margin), a.confirmed, money(a.confirmed_profit, 2), a.pending, money(a.pending_profit, 2)])),
+  });
 }
 
 function availabilityCard(d) {
@@ -292,129 +342,6 @@ function planCards(d) {
       table: dataTable(["Flag", "Bookings"], flags.map(([f, n]) => [titleCase(f), n])),
     }),
   ];
-}
-
-function liftText(r) {
-  if (r.rate_without > 0) return (r.rate_with / r.rate_without).toFixed(1) + "×";
-  return r.rate_with > 0 ? "new" : "—";
-}
-
-function signalCard(n) {
-  const rows = [...n.signal_lift].sort((a, b) => (b.rate_with - b.rate_without) - (a.rate_with - a.rate_without));
-  const max = Math.max(...rows.map(r => Math.max(r.rate_with, r.rate_without)), 0.01);
-  const body = rows.length ? `<div class="chart dumbbells">${rows.map((r, i) => {
-    const a = (r.rate_without / max) * 100, b = (r.rate_with / max) * 100;
-    const lo = Math.min(a, b), hi = Math.max(a, b);
-    return `<div class="db mark" ${tipAttr(tipHTML(perkName(r.perk), [["var(--axis)", "No matching answer", pct(r.rate_without, 1)], [perkColor(r.perk), "Checklist points at it", pct(r.rate_with, 1)], ["", "Lift", liftText(r)]]))}>
-      <div class="hbar-label"><i style="background:${perkColor(r.perk)}"></i><span>${esc(perkName(r.perk))}</span></div>
-      <div class="db-track"><span class="db-line grow-x" style="left:${lo}%;width:${hi - lo}%;animation-delay:${i * 40}ms"></span>
-        <span class="db-dot off" style="left:${a}%"></span><span class="db-dot on" style="left:${b}%;background:${perkColor(r.perk)}"></span></div>
-      <div class="hbar-val">${liftText(r)}</div>
-    </div>`;
-  }).join("")}</div>
-  <div class="legend"><span><i style="background:var(--axis);border-radius:50%"></i>No matching checklist answer</span><span><i style="background:var(--ink-2);border-radius:50%"></i>Guest's answers point at the perk (perk's category color)</span></div>`
-    : lockedState("No data", "No perk has offers both with and without a matching checklist answer.");
-  return card({
-    span: 6, title: "What moves a yes", sub: "Acceptance when the guest's checklist answers, occasion or past purchases point at the perk, vs. when they don't",
-    body,
-    table: dataTable(["Perk", "Without", "With", "Lift"], rows.map(r => [perkName(r.perk), pct(r.rate_without, 1), pct(r.rate_with, 1), liftText(r)])),
-  });
-}
-
-// =====================================================================
-// NETWORK TRENDS (pooled, anonymized)
-// =====================================================================
-
-async function loadNetwork(hotelId) {
-  const grid = document.getElementById("network-grid");
-  if (dashboardCache.network && dashboardCache.network._hotel === hotelId) return;
-  grid.innerHTML = `<div class="card span-12"><div class="spinner">Loading network trends…</div></div>`;
-  const data = await (await fetch(`/api/hotels/${hotelId}/network`)).json();
-  if (hotelId !== hotelSelect.value) return;
-  data._hotel = hotelId;
-  dashboardCache.network = data;
-  renderNetwork(data);
-}
-
-function renderNetwork(n) {
-  const t = n.totals;
-  const hotel = currentHotel();
-  const diffs = n.picks.filter(p => p.most_likely.perk !== p.most_profit.perk);
-
-  // Segment × perk heatmap
-  const rates = n.segments.flatMap(s => n.perks.map(p => n.heatmap[s]?.[p]?.rate)).filter(v => v !== null && v !== undefined);
-  const maxRate = Math.max(...rates, 0.01);
-  const cols = `minmax(150px, 1.4fr) repeat(${n.perks.length}, minmax(56px, 1fr))`;
-  const SHORT = { couples_massage: "Couples massage", dinner_for_two: "Dinner", breakfast_for_two: "Breakfast", bottle_of_wine: "Wine",
-    celebration_package: "Celebrate", airport_transfer: "Airport", bike_rental: "Bikes", kids_welcome_kit: "Kids' kit",
-    pet_package: "Pets", wifi_premium: "Wi-Fi", upgrade: "Upgrade", late_checkout: "Late out", early_checkin: "Early in" };
-  let cells = `<div></div>` + n.perks.map(p => `<div class="hd nhd" title="${esc(perkName(p))}"><i style="background:${perkColor(p)}"></i><b>${esc(SHORT[p] || perkName(p))}</b></div>`).join("");
-  n.segments.forEach((s, ri) => {
-    const row = n.heatmap[s] || {};
-    const best = Object.entries(row).filter(([, c]) => c.rate !== null).sort((a, b) => b[1].rate - a[1].rate)[0]?.[0];
-    cells += `<div class="rl">${esc(segmentLabel(s))}</div>`;
-    n.perks.forEach((p, ci) => {
-      const c = row[p];
-      const delay = `animation-delay:${(ri * n.perks.length + ci) * 6}ms`;
-      if (!c) { cells += `<div class="cell unlimited" style="${delay}">—</div>`; return; }
-      const step = Math.min(7, Math.max(0, Math.round((c.rate / maxRate) * 7)));
-      const fg = step >= 4 ? "#fff" : "var(--ink)";
-      cells += `<div class="cell ${p === best ? "best" : ""}" style="background:var(--seq-${step});color:${fg};${delay}"
-        ${tipAttr(tipHTML(`${segmentLabel(s)} · ${perkName(p)}`, [["", "Acceptance rate", pct(c.rate, 1)], ["", "Accepted", `${num(c.accepted)} of ${num(c.offered)}`]]))}>${pct(c.rate)}</div>`;
-    });
-  });
-
-  const byPerk = [...n.by_perk].sort((a, b) => b.rate - a.rate);
-  const bySeg = [...n.by_segment].sort((a, b) => b.rate - a.rate);
-  const pickOpt = (o, highlight) => `<div class="opt"><i style="background:${perkColor(o.perk)}"></i><span class="nm" ${highlight ? 'style="font-weight:800"' : ""}>${esc(perkName(o.perk))}</span>
-    <span class="rt">${pct(o.rate)}</span><span class="ep">${money(o.expected_profit, 2)}</span></div>`;
-
-  document.getElementById("network-grid").innerHTML = [
-    `<div class="banner span-12">
-      <div class="ic">${ICONS.shield}</div>
-      <div><b>Shared patterns, never shared records</b>
-        <p>These trends come from pooled, anonymized offer counts by segment and perk across participating small hotels. No guest records, booking IDs or hotel names are in this data, and no hotel can see another hotel's numbers. This is the same data the likelihood model learns from.</p></div>
-      <span class="rule">R-PRIV-02</span>
-    </div>`,
-    `<div class="span-12 stat-grid four">
-      ${statCard({ icon: ICONS.layers, tone: "tone-brand", label: "Offers in the pool", value: num(t.offered), foot: "Past pre-arrival offers" })}
-      ${statCard({ icon: ICONS.check, tone: "tone-good", label: "Accepted", value: num(t.accepted), foot: "Guests who said yes" })}
-      ${statCard({ icon: ICONS.percent, tone: "tone-blue", label: "Network acceptance rate", value: pct(t.rate, 1),
-        meter: t.rate / Math.max(...n.by_perk.map(p => p.rate)), meterColor: "var(--s1)", foot: "vs. best perk" })}
-      ${statCard({ icon: ICONS.trend, tone: "tone-warn", label: "Where profit beats popularity", value: `${diffs.length}<small class="muted"> / ${n.picks.length}</small>`,
-        foot: "segments, using your prices" })}
-    </div>`,
-    card({
-      span: 12, title: "What each segment says yes to", sub: "Acceptance rate by guest segment and perk. ★ marks each segment's most-accepted perk.",
-      body: `<div class="heat nheat" style="grid-template-columns:${cols}">${cells}</div>
-        <div class="heat-key"><span class="k">Lower <span class="ramp">${[1, 2, 3, 4, 5, 6, 7].map(i => `<i style="background:var(--seq-${i})"></i>`).join("")}</span> Higher acceptance</span></div>`,
-      table: dataTable(["Segment", ...n.perks.map(perkName)], n.segments.map(s => [segmentLabel(s), ...n.perks.map(p => n.heatmap[s]?.[p] ? pct(n.heatmap[s][p].rate, 1) : "—")])),
-    }),
-    signalCard(n),
-    card({
-      span: 6, title: "Acceptance by perk", sub: "Across every segment in the pool",
-      body: hBars(byPerk.map(p => ({ label: perkName(p.perk), value: p.rate, color: perkColor(p.perk), valueLabel: pct(p.rate, 1),
-        tip: tipHTML(perkName(p.perk), [[perkColor(p.perk), "Acceptance", pct(p.rate, 1)], ["", "Accepted", `${num(p.accepted)} of ${num(p.offered)}`]]) }))),
-      table: dataTable(["Perk", "Offered", "Accepted", "Rate"], byPerk.map(p => [perkName(p.perk), p.offered, p.accepted, pct(p.rate, 1)])),
-    }),
-    card({
-      span: 8, title: "Most likely yes vs. most profit", tag: hotel.name ? `Your prices · ${hotel.name}` : "Your prices",
-      sub: `Network acceptance rates times <b>your</b> hotel's profit per perk. Highlighted rows are where chasing yeses would leave money on the table.`,
-      body: `<div class="pick-head"><span>Segment</span><span>Most likely yes · rate · $/offer</span><span>Most profit · rate · $/offer</span></div>
-        <div class="picks">${n.picks.map(p => {
-          const diff = p.most_likely.perk !== p.most_profit.perk;
-          return `<div class="pick ${diff ? "diff" : ""}"><span class="seg">${esc(segmentLabel(p.segment))}</span>${pickOpt(p.most_likely)}${pickOpt(p.most_profit, diff)}</div>`;
-        }).join("")}</div>`,
-      table: dataTable(["Segment", "Most likely", "Exp. $/offer", "Most profit", "Exp. $/offer"],
-        n.picks.map(p => [segmentLabel(p.segment), perkName(p.most_likely.perk), money(p.most_likely.expected_profit, 2), perkName(p.most_profit.perk), money(p.most_profit.expected_profit, 2)])),
-    }),
-    card({
-      span: 4, title: "Acceptance by segment", sub: "Which guests respond most to pre-arrival offers",
-      body: hBars(bySeg.map(s => ({ label: segmentLabel(s.segment), value: s.rate, color: "var(--s7)", valueLabel: pct(s.rate, 1),
-        tip: tipHTML(segmentLabel(s.segment), [["var(--s7)", "Acceptance", pct(s.rate, 1)], ["", "Accepted", `${num(s.accepted)} of ${num(s.offered)}`]]) }))),
-      table: dataTable(["Segment", "Offered", "Accepted", "Rate"], bySeg.map(s => [segmentLabel(s.segment), s.offered, s.accepted, pct(s.rate, 1)])),
-    }),
-  ].join("");
 }
 
 loadHotels();

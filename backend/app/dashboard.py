@@ -1,16 +1,11 @@
-"""Dashboard data for the specialist's Overview and Network pages (modules 9
-and 10's "simple dashboard").
+"""Dashboard data for the specialist's Overview page (modules 9 and 10's
+"simple dashboard").
 
-Two strictly separate sources, so no hotel ever sees another hotel's data
-(R-PRIV-02):
-
-- `hotel_overview(hotel_id)` reads ONLY that hotel's own folder (bookings,
-  config, availability) plus that hotel's own saved plan, if one was run.
-- `network_trends(hotel_id)` reads ONLY the pooled, anonymized acceptance
-  history (aggregate counts, no hotel or guest identifiers). The requesting
-  hotel's own prices are layered on top so the specialist can see "most
-  likely yes" vs "most profit" -- the hotel's own data meeting the shared
-  patterns, never another hotel's.
+`hotel_overview(hotel_id)` reads ONLY that hotel's own folder (bookings,
+config, availability) plus that hotel's own saved plan, if one was run, so no
+hotel ever sees another hotel's data (R-PRIV-02). The pooled acceptance
+history is never read here: it is used only to train the likelihood model
+(spec B2).
 
 Nothing here reads note text: guest profiles come from Module 1, which turns
 notes into tags and drops the text (R-PRIV-01). No guest names, emails or
@@ -23,8 +18,6 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 from .intake import build_guest_profile
-from .likelihood import POOLED_HISTORY_PATH
-from .segments import ALL_SEGMENTS
 
 PARTY_TYPES = ["couple", "family", "solo", "group", "business"]
 LEAD_BUCKETS = [(0, 7, "0–7 days"), (8, 14, "8–14 days"), (15, 30, "15–30 days"),
@@ -62,6 +55,11 @@ def _plan_stats(plan: dict, config: dict) -> dict:
     margins = {p["perk"]: p["price"] - p["cost"] for p in config["perks"]}
     outcomes: Counter = Counter()
     confirmed_profit = 0.0
+    pending_profit = 0.0
+    pending_count = 0
+    accepted_by_perk: dict = {}
+    model_ranked_offers = 0  # offers where profit-ranking and "most likely yes" could differ
+    changed_by_profit = 0    # ...and where they actually picked different perks
     offers_by_perk: Counter = Counter()
     expected_by_perk: defaultdict = defaultdict(float)
     source_mix: Counter = Counter()
@@ -74,8 +72,22 @@ def _plan_stats(plan: dict, config: dict) -> dict:
 
     for row in rows:
         outcomes[row.get("outcome", "ready")] += 1
-        if row.get("outcome") == "confirmed":
-            confirmed_profit += margins.get(row["decision"]["perk"], 0)
+        # Profit counts only once a perk is confirmed. A request-only perk the
+        # guest accepted waits for staff and isn't added until they confirm
+        # (R-OPS-03); it's shown separately as "awaiting staff".
+        if row.get("outcome") in ("confirmed", "pending"):
+            perk_id = row["decision"]["perk"]
+            bucket = accepted_by_perk.setdefault(perk_id, {"confirmed": 0, "confirmed_profit": 0.0,
+                                                           "pending": 0, "pending_profit": 0.0, "margin": margins.get(perk_id, 0)})
+            if row["outcome"] == "confirmed":
+                confirmed_profit += margins.get(perk_id, 0)
+                bucket["confirmed"] += 1
+                bucket["confirmed_profit"] += margins.get(perk_id, 0)
+            else:
+                pending_profit += margins.get(perk_id, 0)
+                pending_count += 1
+                bucket["pending"] += 1
+                bucket["pending_profit"] += margins.get(perk_id, 0)
         if row["status"] == "unreachable":
             source_mix["unreachable"] += 1
             continue
@@ -112,6 +124,11 @@ def _plan_stats(plan: dict, config: dict) -> dict:
                       if p["perk"] in row["likelihoods"] and row["likelihoods"][p["perk"]] >= threshold]
         if decision["source"] == "likelihood_choice" and candidates:
             easiest_total += max(candidates)[1]
+            model_ranked_offers += 1
+            likeliest = max((row["likelihoods"][p["perk"]], p["perk"]) for p in row["eligible"]
+                            if p["perk"] in row["likelihoods"] and row["likelihoods"][p["perk"]] >= threshold)[1]
+            if likeliest != perk:
+                changed_by_profit += 1
         else:
             easiest_total += expected
 
@@ -131,8 +148,15 @@ def _plan_stats(plan: dict, config: dict) -> dict:
         "acceptance": dict(acceptance),
         "outcomes": dict(outcomes),
         "confirmed_profit": round(confirmed_profit, 2),
+        "pending_profit": round(pending_profit, 2),
+        "pending_count": pending_count,
+        "accepted_by_perk": {k: {**v, "confirmed_profit": round(v["confirmed_profit"], 2),
+                                 "pending_profit": round(v["pending_profit"], 2)} for k, v in accepted_by_perk.items()},
+        "model_ranked_offers": model_ranked_offers,
+        "changed_by_profit": changed_by_profit,
         "processed": len(rows),
-        "total": max(plan.get("run", {}).get("total", 0), len(rows)),
+        # Bookings queued for the run plus every guest added live.
+        "total": max(plan.get("run", {}).get("total", 0) + sum(1 for r in rows if r.get("added_live")), len(rows)),
         "live": plan.get("run", {}).get("mode") == "live",
     }
 
@@ -142,7 +166,10 @@ def hotel_overview(hotel_id: str, plan: dict | None) -> dict:
 
     config, bookings = _load_hotel_data(hotel_id)
     availability = json.loads((HOTELS_DIR / hotel_id / "availability.json").read_text())
-    profiles = [build_guest_profile(b, config) for b in bookings]
+    # This week's arrivals = the booking system export plus every guest added
+    # live in the demo, so each added guest moves every count on the page.
+    added = [row["raw_booking"] for row in (plan or {}).get("rows", {}).values() if row.get("added_live")]
+    profiles = [build_guest_profile(b, config) for b in bookings + added]
 
     week_dates = sorted({p["arrival"] for p in profiles} | set(availability))
     arrivals = {d: Counter() for d in week_dates}
@@ -158,7 +185,8 @@ def hotel_overview(hotel_id: str, plan: dict | None) -> dict:
 
     interests = Counter(i for p in profiles if p["checklist"] for i in p["checklist"].get("interests", []))
     review_signals = sum(1 for p in profiles
-                         if p["sensitive_flag"] or p["non_english_flag"] or p["returning"] or p["vip"])
+                         if p["sensitive_flag"] or p["non_english_flag"] or p["injection_flag"] or p["vulgar_flag"]
+                         or p["returning"] or p["vip"])
     rates = [p["rate"] for p in profiles if p.get("rate")]
 
     checkable = [p["perk"] for p in config["perks"] if p["checkable"]]
@@ -169,7 +197,6 @@ def hotel_overview(hotel_id: str, plan: dict | None) -> dict:
         },
         "kpis": {
             "arrivals": len(profiles),
-            "reachable": sum(1 for p in profiles if p["email_reachable"]),
             "checklist_answered": sum(1 for p in profiles if p["checklist"]),
             "occasions": sum(1 for p in profiles if p["occasion_tag"]),
             "review_signals": review_signals,
@@ -207,84 +234,3 @@ def hotel_overview(hotel_id: str, plan: dict | None) -> dict:
         "plan": _plan_stats(plan, config) if plan else None,
     }
 
-
-def network_trends(hotel_id: str) -> dict:
-    """Pooled, anonymized patterns from the historical pooled acceptance
-    history -- the same data the likelihood model learns from. Rows carry
-    only segment/perk/context/offered/accepted -- no hotel or guest
-    identifiers -- and we return only aggregates of them (R-PRIV-02)."""
-    from .state import _load_hotel_data
-
-    pooled = json.loads(POOLED_HISTORY_PATH.read_text())
-    config, _ = _load_hotel_data(hotel_id)
-    margins = {p["perk"]: p["price"] - p["cost"] for p in config["perks"]}
-    perks = [p["perk"] for p in config["perks"]]
-
-    by_perk: defaultdict = defaultdict(lambda: [0, 0])
-    by_segment: defaultdict = defaultdict(lambda: [0, 0])
-    by_signal: defaultdict = defaultdict(lambda: [0, 0, 0, 0])  # perk -> [off, acc] without, [off, acc] with
-    budget_split: defaultdict = defaultdict(lambda: [0, 0, 0, 0])
-    cells: dict = {}
-    for r in pooled:
-        by_perk[r["perk"]][0] += r["offered"]
-        by_perk[r["perk"]][1] += r["accepted"]
-        by_segment[r["segment"]][0] += r["offered"]
-        by_segment[r["segment"]][1] += r["accepted"]
-        i = 2 if r.get("signal") else 0
-        by_signal[r["perk"]][i] += r["offered"]
-        by_signal[r["perk"]][i + 1] += r["accepted"]
-        j = 2 if r.get("budget") else 0
-        budget_split[r["perk"]][j] += r["offered"]
-        budget_split[r["perk"]][j + 1] += r["accepted"]
-        c = cells.setdefault(r["segment"], {}).setdefault(r["perk"], {"offered": 0, "accepted": 0})
-        c["offered"] += r["offered"]
-        c["accepted"] += r["accepted"]
-    for seg_cells in cells.values():
-        for c in seg_cells.values():
-            c["rate"] = round(c["accepted"] / c["offered"], 4) if c["offered"] else None
-
-    segments = [s for s in ALL_SEGMENTS if s in cells]
-    picks = []
-    for seg in segments:
-        options = [(perk, c["rate"]) for perk, c in cells[seg].items() if c["rate"] is not None and perk in margins]
-        if not options:
-            continue
-        likely = max(options, key=lambda o: o[1])
-        profit = max(options, key=lambda o: o[1] * margins[o[0]])
-        picks.append({
-            "segment": seg,
-            "most_likely": {"perk": likely[0], "rate": likely[1],
-                            "expected_profit": round(likely[1] * margins[likely[0]], 2)},
-            "most_profit": {"perk": profit[0], "rate": profit[1],
-                            "expected_profit": round(profit[1] * margins[profit[0]], 2)},
-        })
-
-    total_offered = sum(r["offered"] for r in pooled)
-    total_accepted = sum(r["accepted"] for r in pooled)
-    return {
-        "source": "pooled_anonymized_acceptance_history",
-        "totals": {
-            "offered": total_offered,
-            "accepted": total_accepted,
-            "rate": round(total_accepted / total_offered, 4) if total_offered else None,
-            "segments": len(segments),
-            "perks": len(by_perk),
-        },
-        "perks": perks,
-        "segments": segments,
-        "by_perk": [{"perk": k, "offered": v[0], "accepted": v[1], "rate": round(v[1] / v[0], 4)}
-                    for k, v in by_perk.items() if v[0]],
-        "by_segment": [{"segment": k, "offered": v[0], "accepted": v[1], "rate": round(v[1] / v[0], 4)}
-                       for k, v in by_segment.items() if v[0]],
-        "heatmap": cells,
-        "picks": picks,
-        "signal_lift": [
-            {"perk": k, "rate_without": round(v[1] / v[0], 4), "rate_with": round(v[3] / v[2], 4)}
-            for k, v in by_signal.items() if v[0] and v[2]
-        ],
-        "budget_effect": [
-            {"perk": k, "rate_flexible": round(v[1] / v[0], 4), "rate_budget": round(v[3] / v[2], 4)}
-            for k, v in budget_split.items() if v[0] and v[2]
-        ],
-        "your_margins": margins,
-    }
