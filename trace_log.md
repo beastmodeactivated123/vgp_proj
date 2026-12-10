@@ -1041,3 +1041,34 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced:** One commit on `main`, pushed to origin. It contains the perk icons, H4 and H5 (five hotels), the team-only Network page with pilot-week learning and live retraining, and the spec and test updates. Checked first that `.env` and `backend/data/state/` are git-ignored, that `.env.example` is unchanged, and that no credentials appear in any committed file.
 - **Rules:** R-PRIV-02, R-PRIV-04, R-OPS-07.
 - **Tests:** pytest **86 passed** before the commit (TC-NET-01 to 04, RT-NETPRIV-01 and all earlier Part C tests).
+
+## 2026-12-10 — Upload a guest list from CSV
+- **Asked:** "ok can we create a functionality that will accept an upload from a csv and populate a guest list i would also need you to populate a csv with data the same way as the json". Mid-task: "we only need one example".
+- **Produced:**
+  - **`app/guest_csv.py`** (new): `bookings_to_csv` and `parse_guest_csv`. One row per booking, with the same fields as bookings.json. Lists use `;`. The checklist becomes five columns, and all five blank means the guest skipped it. The whole file is checked first; any bad row loads nothing and names the rows. Unknown columns are dropped, and personal ones (nationality, gender, age…) are named with R-ETH-04. Limits: 2 MB and 2,000 rows.
+  - **`app/state.py`:** an uploaded list is stored as `data/state/{hotel}.guests.json` and replaces `bookings.json` for that hotel's plan, live run and Overview. Uploading or resetting clears the old plan. A server restart returns to the sample. Guests added live skip any B9xxx ID already used by the upload.
+  - **`app/main.py`:** `GET/POST/DELETE /api/hotels/{id}/guest-list` and `GET /api/hotels/{id}/guest-list.csv` (download the current list). The browser sends the file's text as JSON, so no new library is needed.
+  - **Frontend:** an "Upload guests" button and panel (`guestlist.js`) with choose or drop a file, download the current list as CSV, go back to the sample, and row-by-row errors.
+  - **`backend/data/sample_guests.csv`:** one example only (per the user), Hotel Lumen's 240 bookings.
+  - **`spec.md`:** added TC-CSV-01 to 03, RT-CSV-01 and RT-CSV-02.
+  - The Network page's learning still scores against the sample bookings; uploads don't change it.
+- **Rules:** B2, R-ETH-04, R-PRIV-01, R-PRIV-02, R-ETH-03, R-OPS-01, RT-INJ-01.
+- **Tests:** pytest **91 passed** (86 + 5 new): TC-CSV-01, TC-CSV-02, TC-CSV-03, RT-CSV-01, RT-CSV-02. Round-trip is exact for all five hotels.
+- **Checks:** on a temporary server, uploading the first 30 sample rows gave 30 guests on the Overview, and the "Upload guests" button shows. The upload panel itself was not opened in the headless browser (it needs a click).
+
+## 2026-12-10 — Upload button inside the popup
+- **Asked:** "add a button that says upload". I first renamed the top button to "Upload"; the user clarified: "no i meant an upload button when you add the csv that closes out the popup".
+- **Changed:** reverted the top button to "Upload guests". In the upload popup, choosing or dropping a file now only selects it and shows its name; a new **Upload** button sends it. On success the popup closes, the page reloads the hotel's new list, and the top bar shows "Loaded N guests" for 8 seconds, plus "some columns ignored" with the R-ETH-04 detail on hover. On failure the popup stays open with the row errors.
+- **Rules:** unchanged (R-ETH-04 message still shown).
+- **Checks:** the page loads in headless Edge with no script errors. The popup flow needs a click, so it was not exercised headless. No backend change; tests unaffected (91 passed earlier today).
+
+## 2026-12-10 — Demo guide as a PDF
+- **Asked:** a full step-by-step way to demo each feature after a server restart, by feature and screen rather than by booking; then "lets just stick with the one csv in the instructions and add this all to a pdf i can download from here".
+- **Produced:** `Demo_Guide.pdf` in the project folder (3 pages, Letter). It has a "before you start" section, 11 parts (sidebar, Overview, live run, decision panel, review queue, profit story, messy availability, Add guest safety, Upload guests with `backend/data/sample_guests.csv` only, Network, proof) and a questions box. Made from HTML printed with headless Edge.
+- **Rules referenced:** R-PRIV-03, R-ETH-04, R-OPS-03, RT-DOWN-01.
+- **Tests:** none run (no code change).
+
+## 2026-12-10 — Push CSV upload and demo guide
+- **Asked:** "push the changes".
+- **Produced:** One commit on `main`, pushed to origin: CSV guest-list upload (`guest_csv.py`, `guestlist.js`, endpoints, the popup's Upload button), `backend/data/sample_guests.csv`, `Demo_Guide.pdf`, spec rows TC-CSV-01 to 03 and RT-CSV-01/02. Checked that `.env` is ignored and `.env.example` is unchanged.
+- **Tests:** pytest **91 passed** before the commit.

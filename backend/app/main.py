@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -194,6 +194,39 @@ def add_guest(hotel_id: str, body: GuestRequest):
         return state.add_guest(hotel_id, body.model_dump())
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+class GuestListUpload(BaseModel):
+    csv: str  # the file's text; the browser reads it, so no multipart library is needed
+
+
+@app.get("/api/hotels/{hotel_id}/guest-list")
+def guest_list(hotel_id: str):
+    _require_hotel(hotel_id)
+    return state.guest_list_info(hotel_id)
+
+
+@app.get("/api/hotels/{hotel_id}/guest-list.csv")
+def guest_list_csv(hotel_id: str):
+    """This week's guests in the upload format: a ready-made example to edit."""
+    _require_hotel(hotel_id)
+    return Response(state.guest_list_csv(hotel_id), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="{hotel_id}_guests.csv"'})
+
+
+@app.post("/api/hotels/{hotel_id}/guest-list")
+def upload_guest_list(hotel_id: str, body: GuestListUpload):
+    _require_hotel(hotel_id)
+    try:
+        return state.upload_guest_list(hotel_id, body.csv)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.delete("/api/hotels/{hotel_id}/guest-list")
+def reset_guest_list(hotel_id: str):
+    _require_hotel(hotel_id)
+    return state.reset_guest_list(hotel_id)
 
 
 @app.post("/api/hotels/{hotel_id}/bookings/{booking_id}/staff-confirm")

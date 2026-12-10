@@ -753,3 +753,18 @@ body.team-view .workspace { opacity: .45; pointer-events: none; }
 .ll-hotels i { width: 9px; height: 9px; border-radius: 50%; }
 .ll-hint { font-size: 12px; }
 .live-learn button[disabled] { opacity: .5; cursor: default; }
+
+/* Upload guests */
+.upload-card { max-width: 560px; }
+.upload-card h2 { margin: 0 0 6px; font-size: 20px; }
+.upload-card p { color: var(--ink-2); margin: 0 0 14px; line-height: 1.5; }
+.upload-source { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+.upload-drop { display: block; border: 2px dashed var(--axis); border-radius: 12px; padding: 22px; text-align: center; cursor: pointer; margin-bottom: 14px; }
+.upload-drop:hover, .upload-drop.drag { border-color: var(--brand); background: var(--surface-2); }
+.upload-drop input { display: none; }
+.upload-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.upload-msg { margin-top: 14px; font-size: 14px; line-height: 1.5; }
+.upload-msg.ok { color: var(--ink); }
+.upload-msg.err { color: #b42318; }
+.upload-msg.err ul { margin: 6px 0 0; padding-left: 18px; }
+body.team-view #upload-guests-btn { display: none; }

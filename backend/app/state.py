@@ -26,6 +26,7 @@ from . import network
 from .coordinator import run_coordinator
 from .intake import build_guest_profile, is_valid_email, scan_note
 from .onboarding import hotel_can_send
+from .guest_csv import bookings_to_csv, describe_ignored, parse_guest_csv
 from .email_templates import flag_urgency_words, load_templates, render_email_for_row
 from .likelihood import get_model
 from .live_run import build_timeline, outcome_of, simulated_guest_accepts
@@ -59,11 +60,48 @@ def list_hotels() -> list[dict]:
     return hotels
 
 
+def _guest_list_path(hotel_id: str) -> Path:
+    # An uploaded guest list lives with the demo state, so a server restart
+    # (which clears STATE_DIR) goes back to the sample bookings.
+    return STATE_DIR / f"{hotel_id}.guests.json"
+
+
 def _load_hotel_data(hotel_id: str):
     hotel_dir = HOTELS_DIR / hotel_id
     config = json.loads((hotel_dir / "config.json").read_text())
-    bookings = json.loads((hotel_dir / "bookings.json").read_text())
+    uploaded = _guest_list_path(hotel_id)
+    source = uploaded if uploaded.exists() else hotel_dir / "bookings.json"
+    bookings = json.loads(source.read_text(encoding="utf-8"))
     return config, bookings
+
+
+def guest_list_info(hotel_id: str) -> dict:
+    _, bookings = _load_hotel_data(hotel_id)
+    return {"source": "upload" if _guest_list_path(hotel_id).exists() else "sample", "count": len(bookings)}
+
+
+@_locked
+def upload_guest_list(hotel_id: str, csv_text: str) -> dict:
+    """Replace this week's guests with an uploaded CSV. The file is checked
+    whole first; nothing changes unless every row is valid. The current plan
+    is cleared because it was built for the old list."""
+    config = json.loads((HOTELS_DIR / hotel_id / "config.json").read_text())
+    bookings, ignored = parse_guest_csv(csv_text, config, sorted(_fresh_availability(hotel_id)))
+    _guest_list_path(hotel_id).write_text(json.dumps(bookings), encoding="utf-8")
+    _state_path(hotel_id).unlink(missing_ok=True)
+    return {**guest_list_info(hotel_id), "ignored": describe_ignored(ignored)}
+
+
+@_locked
+def reset_guest_list(hotel_id: str) -> dict:
+    _guest_list_path(hotel_id).unlink(missing_ok=True)
+    _state_path(hotel_id).unlink(missing_ok=True)
+    return guest_list_info(hotel_id)
+
+
+def guest_list_csv(hotel_id: str) -> str:
+    _, bookings = _load_hotel_data(hotel_id)
+    return bookings_to_csv(bookings)
 
 
 def _fresh_availability(hotel_id: str) -> dict:
@@ -271,7 +309,8 @@ GUEST_FIELDS = ("first_name", "email", "arrival", "nights", "adults", "children"
 def add_guest(hotel_id: str, form: dict) -> dict:
     """Create a booking from the form and let the coordinator agent recommend
     a perk. The rules decide; the agent only calls them and narrates."""
-    config, _ = _load_hotel_data(hotel_id)
+    config, bookings = _load_hotel_data(hotel_id)
+    taken = {b["booking_id"] for b in bookings}
     email = (form.get("email") or "").strip()
     if not is_valid_email(email):
         # B2: every guest in the system must be reachable, so the form only
@@ -285,6 +324,8 @@ def add_guest(hotel_id: str, form: dict) -> dict:
         if form.get("arrival") not in state["availability"]:
             raise ValueError(f"arrival must be one of this week's dates: {sorted(state['availability'])}")
         state["added_seq"] = state.get("added_seq", 0) + 1
+        while f"B9{state['added_seq']:03d}" in taken:  # an uploaded list may use B9xxx ids
+            state["added_seq"] += 1
         booking_id = f"B9{state['added_seq']:03d}"
         save_state(hotel_id, state)  # reserves the id
         availability = json.loads(json.dumps(state["availability"]))  # snapshot for the agent
