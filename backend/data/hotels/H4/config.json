@@ -1,0 +1,191 @@
+{
+  "hotel_id": "H4",
+  "name": "Harbor Light Hotel",
+  "city": "Bar Harbor, ME",
+  "website_domain": "harborlighthotel.example",
+  "verification_status": "verified",
+  "run_week_start": "2026-12-08",
+  "run_week_end": "2026-12-14",
+  "down_dates": [],
+  "thresholds": {
+    "reasonable_chance_threshold": 0.1,
+    "oversell_limit_per_perk_per_week": 3,
+    "high_price_flag_threshold": 100,
+    "availability_check_timeout_seconds": 5,
+    "weekly_run_budget_seconds": 900,
+    "request_confirmation_window_hours": 24
+  },
+  "perks": [
+    {
+      "perk": "spa_60",
+      "display_name": "60-Minute Spa Treatment",
+      "short_name": "spa",
+      "price": 126,
+      "cost": 55,
+      "min_price": 90,
+      "checkable": true
+    },
+    {
+      "perk": "upgrade",
+      "display_name": "Room Upgrade",
+      "short_name": "room upgrade",
+      "price": 79,
+      "cost": 15,
+      "min_price": 50,
+      "checkable": true
+    },
+    {
+      "perk": "dinner_for_two",
+      "display_name": "Dinner for Two at the Hotel Restaurant",
+      "short_name": "dinner",
+      "price": 94,
+      "cost": 50,
+      "min_price": 70,
+      "checkable": false
+    },
+    {
+      "perk": "late_checkout",
+      "display_name": "Late Checkout (2pm)",
+      "short_name": "late checkout",
+      "price": 32,
+      "cost": 10,
+      "min_price": 20,
+      "checkable": false
+    },
+    {
+      "perk": "early_checkin",
+      "display_name": "Early Check-In (11am)",
+      "short_name": "early check-in",
+      "price": 26,
+      "cost": 8,
+      "min_price": 15,
+      "checkable": false
+    },
+    {
+      "perk": "wifi_premium",
+      "display_name": "Premium High-Speed Wi-Fi",
+      "short_name": "wifi",
+      "price": 16,
+      "cost": 3,
+      "min_price": 8,
+      "checkable": true
+    },
+    {
+      "perk": "bottle_of_wine",
+      "display_name": "Bottle of Wine on Arrival",
+      "short_name": "wine",
+      "price": 37,
+      "cost": 12,
+      "min_price": 20,
+      "checkable": false
+    },
+    {
+      "perk": "couples_massage",
+      "display_name": "90-Minute Couples Massage",
+      "short_name": "couples massage",
+      "price": 231,
+      "cost": 110,
+      "min_price": 180,
+      "checkable": true,
+      "requires": {
+        "min_adults": 2
+      }
+    },
+    {
+      "perk": "breakfast_for_two",
+      "display_name": "Breakfast for Two",
+      "short_name": "breakfast",
+      "price": 34,
+      "cost": 14,
+      "min_price": 22,
+      "checkable": true,
+      "requires": {
+        "min_adults": 2
+      }
+    },
+    {
+      "perk": "celebration_package",
+      "display_name": "Celebration Package (cake and sparkling wine)",
+      "short_name": "celebration package",
+      "price": 58,
+      "cost": 22,
+      "min_price": 40,
+      "checkable": false,
+      "requires": {
+        "occasion": true
+      }
+    },
+    {
+      "perk": "parking",
+      "display_name": "Reserved Parking for Your Stay",
+      "short_name": "parking",
+      "price": 26,
+      "cost": 5,
+      "min_price": 15,
+      "checkable": true,
+      "requires": {
+        "arriving_by": [
+          "car"
+        ]
+      }
+    },
+    {
+      "perk": "airport_transfer",
+      "display_name": "Airport Transfer",
+      "short_name": "airport transfer",
+      "price": 68,
+      "cost": 35,
+      "min_price": 50,
+      "checkable": false,
+      "requires": {
+        "arriving_by": [
+          "flight"
+        ]
+      }
+    },
+    {
+      "perk": "bike_rental",
+      "display_name": "City Bike Rental for Two",
+      "short_name": "bike rental",
+      "price": 32,
+      "cost": 8,
+      "min_price": 18,
+      "checkable": true
+    },
+    {
+      "perk": "kids_welcome_kit",
+      "display_name": "Kids' Welcome Kit",
+      "short_name": "kids' kit",
+      "price": 21,
+      "cost": 7,
+      "min_price": 12,
+      "checkable": false,
+      "requires": {
+        "min_children": 1
+      }
+    },
+    {
+      "perk": "pet_package",
+      "display_name": "Pet Stay Package",
+      "short_name": "pet package",
+      "price": 42,
+      "cost": 12,
+      "min_price": 25,
+      "checkable": false,
+      "requires": {
+        "pet": true
+      }
+    }
+  ],
+  "segment_defaults": {
+    "couple_weekend": "spa_60",
+    "couple_weekday": "breakfast_for_two",
+    "family_weekend": "early_checkin",
+    "family_weekday": "late_checkout",
+    "solo_weekend": "dinner_for_two",
+    "solo_weekday": "late_checkout",
+    "group_weekend": "dinner_for_two",
+    "group_weekday": "late_checkout",
+    "business": "wifi_premium"
+  }
+}

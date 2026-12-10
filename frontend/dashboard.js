@@ -211,7 +211,7 @@ function profitBreakdownCard(plan) {
     <div class="section-title">Accepted offers by perk</div>
     ${accepted.length ? `<table class="compare-table pb-table">
       <thead><tr><th>Perk</th><th>Profit each</th><th>Confirmed</th><th>Confirmed profit</th><th>Awaiting staff</th><th>Not yet counted</th></tr></thead>
-      <tbody>${accepted.map(a => `<tr><td><span class="perk-cell"><i style="background:${perkColor(a.perk)}"></i>${esc(perkName(a.perk))}</span></td>
+      <tbody>${accepted.map(a => `<tr><td><span class="perk-cell">${perkIcon(a.perk)}${esc(perkName(a.perk))}</span></td>
         <td>${money(a.margin)}</td><td>${num(a.confirmed)}</td><td><b>${money(a.confirmed_profit, 2)}</b></td>
         <td>${num(a.pending)}</td><td class="muted">${money(a.pending_profit, 2)}</td></tr>`).join("")}
       <tr class="total"><td>Total</td><td></td><td>${num(o.confirmed || 0)}</td><td><b>${money(plan.confirmed_profit, 2)}</b></td>
@@ -238,7 +238,7 @@ function availabilityCard(d) {
   let cells = `<div></div>` + a.dates.map(dt => `<div class="hd"><b>${a.cells[dt].weekday}</b>${fmtDate(dt, { day: "numeric" })}</div>`).join("");
   let fullCount = 0;
   a.checkable_perks.forEach((p, ri) => {
-    cells += `<div class="rl"><i style="background:${perkColor(p)}"></i>${esc(perkName(p))}</div>`;
+    cells += `<div class="rl">${perkIcon(p)}${esc(perkName(p))}</div>`;
     a.dates.forEach((dt, ci) => {
       const c = a.cells[dt];
       const v = c.perks[p];
@@ -277,7 +277,7 @@ function economicsCard(d) {
     const tip = tipHTML(p.display_name, [["", "Price (same for every guest)", money(p.price)], ["var(--axis)", "Cost", money(p.cost)],
       [perkColor(p.perk), "Profit", money(p.margin)], ["", "Minimum price", money(p.min_price)], ["", "Availability", p.checkable ? "Checkable" : "Request-only"]]);
     return `<div class="hbar mark" ${tipAttr(tip)}>
-      <div class="hbar-label"><i style="background:${perkColor(p.perk)}"></i><span>${esc(perkName(p.perk))}</span></div>
+      <div class="hbar-label">${perkIcon(p.perk)}<span>${esc(perkName(p.perk))}</span></div>
       <div class="econ-track">
         <b class="grow-x" style="width:${w(p.cost)}%;background:var(--axis);animation-delay:${i * 50}ms"></b>
         <b class="grow-x" style="left:calc(${w(p.cost)}% + 2px);width:calc(${w(p.margin)}% - 2px);background:${perkColor(p.perk)};animation-delay:${i * 50 + 80}ms"></b>
@@ -345,3 +345,135 @@ function planCards(d) {
 }
 
 loadHotels();
+
+// =====================================================================
+// NETWORK (our team only, R-PRIV-04). Never shown inside a hotel workspace:
+// hotels appear by letter, numbers are aggregates, and every pick is scored
+// against the simulated guest behaviour (made-up data).
+// =====================================================================
+
+const HOTEL_COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s7)"];
+function hotelColor(letters, h) { return HOTEL_COLORS[letters.indexOf(h) % HOTEL_COLORS.length]; }
+
+async function loadNetwork() {
+  const grid = document.getElementById("network-grid");
+  if (!grid.children.length) grid.innerHTML = `<div class="card span-12"><div class="spinner">Loading network…</div></div>`;
+  const data = await (await fetch("/api/team/network")).json();
+  renderNetwork(data);
+}
+
+// Two bars per row (a = before / without, b = ours), sharing one scale.
+function pairedBars(rows, { fmt, max, aName, bName, aColor = "var(--axis)", bColor = "var(--brand)" }) {
+  const m = max ?? Math.max(...rows.flatMap(r => [r.a, r.b]), 1e-9);
+  const bar = (v, c, i) => `<div class="hbar-track"><b class="grow-x" style="width:${Math.max(0.5, (v / m) * 100)}%;background:${c};animation-delay:${i * 50}ms"></b></div>`;
+  return `<div class="chart pairs">${rows.map((r, i) => `
+    <div class="pair mark" ${tipAttr(tipHTML(r.label, [[aColor, aName, fmt(r.a)], [bColor, bName, fmt(r.b)]]))}>
+      <div class="pair-label">${esc(r.label)}${r.note ? `<small>${r.note}</small>` : ""}</div>
+      <div class="pair-bars">
+        <div class="pair-row"><span class="pair-name">${esc(aName)}</span>${bar(r.a, aColor, i)}<span class="hbar-val">${esc(fmt(r.a))}</span></div>
+        <div class="pair-row"><span class="pair-name">${esc(bName)}</span>${bar(r.b, bColor, i)}<span class="hbar-val">${esc(fmt(r.b))}</span></div>
+      </div>
+    </div>`).join("")}</div>`;
+}
+
+function renderNetwork(d) {
+  const grid = document.getElementById("network-grid");
+  const weeks = d.pilot_weeks;
+  const first = weeks[0].overall, last = weeks[weeks.length - 1].overall;
+  const m = d.model;
+  const live = m.version > 0;
+  const now = m.current;
+  const labels = [...weeks.map(w => `Wk ${w.week}`), ...(live ? [`Live v${m.version}`] : [])];
+  const series = key => [...weeks.map(w => w.overall[key]), ...(live ? [now[key]] : [])];
+  const pp = v => `${Number(v).toFixed(1)} pp`;
+  const usd = v => money(v, 2);
+  const learned = d.pooled_offers + m.live_included;
+
+  const banner = `<div class="card span-12 team-banner">
+    <div class="stat-icon tone-brand">${ICONS.shield}</div>
+    <div><b>Our team only.</b> No hotel workspace links to or loads this page (R-PRIV-04). Hotels are shown by letter, and every number is a total across guests: no names, emails, notes or booking IDs.
+      <div class="muted">Picks are scored against simulated guest behaviour, which the model never reads. Made-up data shows the system learning; only a real pilot can show real guests accept more.</div></div>
+  </div>`;
+
+  const stats = `<div class="span-12 stat-grid stat-grid-4">
+    ${statCard({ icon: ICONS.layers, tone: "tone-brand", label: "Hotels in the network", value: num(d.hotels.length),
+      foot: `Learned from ${num(learned)} offers${m.live_included ? `, ${num(m.live_included)} of them live` : ""}` })}
+    ${statCard({ icon: ICONS.percent, tone: "tone-blue", label: "Prediction error", value: pp(now.prediction_error_pp),
+      foot: `Was ${pp(first.prediction_error_pp)} after week 1` })}
+    ${statCard({ icon: ICONS.trend, tone: "tone-good", label: "Expected profit per emailed booking", value: usd(now.profit_per_booking),
+      foot: `${now.profit_per_booking >= first.profit_per_booking ? "+" : "−"}${usd(Math.abs(now.profit_per_booking - first.profit_per_booking))} since week 1 · usual email ${usd(now.baseline_profit_per_booking)}` })}
+    ${statCard({ icon: ICONS.check, tone: "tone-warn", label: "Picks that match the best perk", value: pct(now.best_pick_share),
+      foot: `Was ${pct(first.best_pick_share)} after week 1`, meter: now.best_pick_share })}
+  </div>`;
+
+  const errorCard = card({ span: 6, title: "Prediction error by week",
+    sub: "Average gap between the model's chance of a yes and how simulated guests really behave. Lower is better.",
+    body: lineChart(labels, [{ name: "Prediction error", color: "var(--s1)", values: series("prediction_error_pp") }], { fmt: v => `${Number(v).toFixed(v < 10 ? 1 : 0)} pp`, zero: true }),
+    table: dataTable(["Week", "Offers learned from", "Prediction error"],
+      [...weeks.map(w => [`Week ${w.week}`, num(w.offers_learned_from), pp(w.overall.prediction_error_pp)]),
+       ...(live ? [[`Live v${m.version}`, num(learned), pp(now.prediction_error_pp)]] : [])]) });
+
+  const profitCard = card({ span: 6, title: "Expected profit per emailed booking by week",
+    sub: "This week's bookings at all five hotels, picked by each week's model. Dashed lines don't depend on the model.",
+    body: lineChart(labels, [{ name: "Our picks", color: "var(--brand)", values: series("profit_per_booking") }],
+      { fmt: v => "$" + (+Number(v).toFixed(2)), refs: [
+        { name: `Best possible ${usd(last.best_profit_per_booking)}`, value: last.best_profit_per_booking, color: "var(--ink-3)" },
+        { name: `Usual email ${usd(last.baseline_profit_per_booking)}`, value: last.baseline_profit_per_booking, color: "var(--axis)" }] }),
+    table: dataTable(["Week", "Our picks", "Usual email", "Best possible", "Best-pick share"],
+      [...weeks.map(w => [`Week ${w.week}`, usd(w.overall.profit_per_booking), usd(w.overall.baseline_profit_per_booking), usd(w.overall.best_profit_per_booking), pct(w.overall.best_pick_share)]),
+       ...(live ? [[`Live v${m.version}`, usd(now.profit_per_booking), usd(now.baseline_profit_per_booking), usd(now.best_profit_per_booking), pct(now.best_pick_share)]] : [])]) });
+
+  const keys = d.hotels.map(h => ({ key: h, name: `Hotel ${h}`, color: hotelColor(d.hotels, h) }));
+  const contribCard = card({ span: 7, title: "Offers the network learned from each week, by hotel",
+    sub: "Every hotel's accepted and declined offers train one shared model. Volume grows as the hotels warm up.",
+    body: columnChart(weeks.map(w => ({ x: `Wk ${w.week}`, ...w.contributed_by_hotel })), keys, { labelTotals: false }),
+    table: dataTable(["Week", ...d.hotels.map(h => `Hotel ${h}`), "Total"],
+      weeks.map(w => [`Week ${w.week}`, ...d.hotels.map(h => num(w.contributed_by_hotel[h] || 0)), num(w.offers_this_week)])) });
+
+  const alone = d.network_vs_alone;
+  const aloneCard = card({ span: 5, title: "Each hotel: on its own vs. on the network",
+    sub: "Prediction error when a hotel trains only on its own offers, against the shared model.",
+    body: pairedBars(alone.map(a => ({ label: `Hotel ${a.hotel}`, a: a.alone.prediction_error_pp, b: a.network.prediction_error_pp,
+      note: `${num(a.own_offers)} own offers · ${a.network.profit_per_booking >= a.alone.profit_per_booking ? "+" : "−"}${usd(Math.abs(a.network.profit_per_booking - a.alone.profit_per_booking))} per booking on the network` })),
+      { fmt: pp, aName: "Alone", bName: "Network" }),
+    table: dataTable(["Hotel", "Own offers", "Error alone", "Error on network", "Profit/booking alone", "Profit/booking on network"],
+      alone.map(a => [`Hotel ${a.hotel}`, num(a.own_offers), pp(a.alone.prediction_error_pp), pp(a.network.prediction_error_pp), usd(a.alone.profit_per_booking), usd(a.network.profit_per_booking)])) });
+
+  const byHotel = (live && now.by_hotel) ? now.by_hotel : weeks[weeks.length - 1].by_hotel;
+  const hotelCard = card({ span: 7, title: "This week at each hotel: expected profit per emailed booking",
+    sub: "The hotel's usual one-perk-per-segment email, against the perk our model picks for each guest.",
+    body: pairedBars(d.hotels.map(h => {
+      const b = byHotel[h];
+      const lift = b.baseline_profit_per_booking ? (b.profit_per_booking / b.baseline_profit_per_booking - 1) : 0;
+      return { label: `Hotel ${h}`, a: b.baseline_profit_per_booking, b: b.profit_per_booking,
+        note: `${num(b.bookings)} bookings · ${lift >= 0 ? "+" : "−"}${pct(Math.abs(lift))} vs. usual email · chance of a yes ${pct(b.baseline_accept_rate)} → ${pct(b.accept_rate)}` };
+    }), { fmt: usd, aName: "Usual email", bName: "Our picks" }),
+    table: dataTable(["Hotel", "Bookings", "Usual email", "Our picks", "Best possible", "Chance of a yes (usual → ours)"],
+      d.hotels.map(h => { const b = byHotel[h]; return [`Hotel ${h}`, num(b.bookings), usd(b.baseline_profit_per_booking), usd(b.profit_per_booking), usd(b.best_profit_per_booking), `${pct(b.baseline_accept_rate)} → ${pct(b.accept_rate)}`]; })) });
+
+  const L = d.live;
+  const hist = m.history.slice().reverse();
+  const liveCard = card({ span: 5, title: "Live learning", tag: `Model v${m.version}`,
+    sub: "Every guest answer in the demo becomes an anonymized cell (party type, perk, signal, lead time, rate plan, yes or no). The model retrains at the start of the next weekly run, never during one (R-OPS-07).",
+    body: `<div class="live-learn">
+        <div class="ll-stats">
+          <div><b>${num(L.answers)}</b><span>guest answers</span></div>
+          <div><b>${num(L.yes)}</b><span>said yes</span></div>
+          <div><b>${num(L.not_yet_learned)}</b><span>waiting to be learned</span></div>
+        </div>
+        <div class="ll-hotels">${d.hotels.map(h => `<span><i style="background:${hotelColor(d.hotels, h)}"></i>Hotel ${h} <b>${num((L.by_hotel[h] || {}).answers || 0)}</b></span>`).join("")}</div>
+        <button class="btn-primary" id="retrain-btn" ${L.not_yet_learned ? "" : "disabled"}>${ICONS.bolt} ${L.not_yet_learned ? `Retrain now on ${num(L.not_yet_learned)} new answer${L.not_yet_learned === 1 ? "" : "s"}` : "Up to date: nothing new to learn"}</button>
+        ${L.answers ? "" : `<div class="muted ll-hint">No answers yet. Start a live run in any hotel's Weekly plan, or accept and decline offers by hand.</div>`}
+        ${hist.length ? dataTable(["Version", "Live answers", "Error", "Profit / booking"],
+          hist.map(v => [`v${v.version}`, num(v.live_included), pp(v.prediction_error_pp), usd(v.profit_per_booking)])) : ""}
+      </div>` });
+
+  grid.innerHTML = banner + stats + errorCard + profitCard + contribCard + aloneCard + hotelCard + liveCard;
+  hydrateCharts(grid);
+  const btn = document.getElementById("retrain-btn");
+  if (btn) btn.onclick = async () => {
+    btn.disabled = true;
+    btn.textContent = "Retraining…";
+    renderNetwork(await (await fetch("/api/team/network/retrain", { method: "POST" })).json());
+  };
+}

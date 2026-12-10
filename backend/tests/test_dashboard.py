@@ -22,9 +22,9 @@ def _raw_bookings(hotel_id):
     return json.loads((state.HOTELS_DIR / hotel_id / "bookings.json").read_text())
 
 
-def test_pooled_history_not_exposed_to_hotels():  # R-PRIV-02, spec B2
-    """Pooled acceptance history is used only to train the likelihood model;
-    no endpoint shows it to a hotel (the old Network trends page is gone)."""
+def test_pooled_history_not_exposed_to_hotels():  # R-PRIV-02, R-PRIV-04, spec B2
+    """Pooled acceptance history trains the likelihood model and appears only
+    on the team-only Network page (/api/team/...), never under a hotel."""
     assert client.get("/api/hotels/H1/network").status_code == 404
     body = json.dumps(client.get("/api/hotels/H1/overview").json())
     assert "pooled" not in body
@@ -36,7 +36,7 @@ def test_overview_reads_only_own_hotel(tmp_path, monkeypatch):  # R-PRIV-02
     assert body["hotel"]["hotel_id"] == "H2"
     assert body["kpis"]["arrivals"] == len(_raw_bookings("H2"))
     text = json.dumps(body)
-    for other in ("H1", "H3"):
+    for other in ("H1", "H3", "H4", "H5"):
         cfg = json.loads((state.HOTELS_DIR / other / "config.json").read_text())
         assert cfg["name"] not in text
 

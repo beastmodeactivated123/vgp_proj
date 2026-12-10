@@ -37,7 +37,7 @@ def test_urgency_word_flag_catches_false_scarcity_language():
 
 
 def test_every_hotel_has_a_template_for_every_perk():
-    for hotel_id in ["H1", "H2", "H3"]:
+    for hotel_id in ["H1", "H2", "H3", "H4", "H5"]:
         config = json.loads((DATA_DIR / hotel_id / "config.json").read_text())
         templates = load_templates(hotel_id)
         for perk in config["perks"]:

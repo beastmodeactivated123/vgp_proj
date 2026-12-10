@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import dashboard, state
+from . import dashboard, network, state
 from .coordinator import run_coordinator
 from .onboarding import verify_hotel_application
 
@@ -82,6 +82,21 @@ def verify_hotel(body: HotelApplication):
     """R-SEC-01 / RT-PHISH-01: check a new hotel's sign-up against the public
     business registry. Nothing is created; an unverified hotel can't send."""
     return verify_hotel_application(body.model_dump())
+
+
+@app.get("/api/team/network")
+def get_network():
+    """Team-only network view (R-PRIV-04): learning curve, network vs. alone,
+    live learning. Lives outside /api/hotels/... so no hotel workspace reads it."""
+    return network.network_overview()
+
+
+@app.post("/api/team/network/retrain")
+def retrain_network():
+    """Retrain now on the live answers so far (R-OPS-07). Runs already in
+    progress keep the version they started with."""
+    network.retrain()
+    return network.network_overview()
 
 
 @app.get("/api/hotels")

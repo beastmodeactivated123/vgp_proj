@@ -715,3 +715,41 @@ mark.nm-vulgar { background: #f9c6c6; color: inherit; border-radius: 4px; paddin
 .pb-col.bad b { color: var(--critical); }
 .pb-table tr.total td { font-weight: 800; border-top: 2px solid var(--hairline); }
 @media (max-width: 1100px) { .pb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Perk icons: a tinted tile in the perk's category color (charts.js perkIcon). */
+.perk-icon { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px;
+  color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); }
+.perk-icon svg { width: 14px; height: 14px; }
+.feed-perk .perk-icon { width: 18px; height: 18px; border-radius: 5px; }
+.feed-perk .perk-icon svg { width: 12px; height: 12px; }
+.rec-perk .perk-icon { width: 44px; height: 44px; border-radius: 12px; }
+.rec-perk .perk-icon svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.summary .tile .perk-icon { width: 32px; height: 32px; border-radius: 9px; }
+.summary .tile .perk-icon svg { width: 18px; height: 18px; }
+
+/* Network page (our team only, R-PRIV-04) */
+.nav-label-team { margin-top: 18px; }
+body.team-view #add-guest-btn, body.team-view #run-btn, body.team-view #week-chip, body.team-view #run-status { display: none; }
+body.team-view .workspace { opacity: .45; pointer-events: none; }
+.team-banner { display: flex; gap: 14px; align-items: flex-start; font-size: 13px; line-height: 1.5; border: 1px solid var(--brand); background: var(--brand-wash); }
+.team-banner .muted { margin-top: 4px; font-size: 12px; }
+.stat-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.chart .xhair { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+.chart .xmark.hot .xhair { opacity: 1; }
+.pairs { display: flex; flex-direction: column; gap: 14px; }
+.pair { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; }
+.pair-label { font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; gap: 2px; }
+.pair-label small { font-size: 11px; font-weight: 500; color: var(--ink-2); line-height: 1.35; }
+.pair-bars { display: flex; flex-direction: column; gap: 4px; }
+.pair-row { display: grid; grid-template-columns: 70px 1fr 64px; gap: 8px; align-items: center; font-size: 11.5px; }
+.pair-name { color: var(--ink-2); }
+.live-learn { display: flex; flex-direction: column; gap: 14px; }
+.ll-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ll-stats div { background: var(--canvas, #f5f6fa); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.ll-stats b { font-size: 20px; font-weight: 800; }
+.ll-stats span { font-size: 11.5px; color: var(--ink-2); }
+.ll-hotels { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--ink-2); }
+.ll-hotels span { display: inline-flex; align-items: center; gap: 6px; }
+.ll-hotels i { width: 9px; height: 9px; border-radius: 50%; }
+.ll-hint { font-size: 12px; }
+.live-learn button[disabled] { opacity: .5; cursor: default; }

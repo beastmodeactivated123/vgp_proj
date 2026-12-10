@@ -23,7 +23,7 @@ def load_hotel(hotel_id):
 def test_full_week_runs_under_budget_for_every_hotel():
     """TC-RUN-01 (partial): R-PERF-01 -- the weekly run for one hotel's
     bookings finishes in under 15 minutes."""
-    for hotel_id in ["H1", "H2", "H3"]:
+    for hotel_id in ["H1", "H2", "H3", "H4", "H5"]:
         config, bookings, availability = load_hotel(hotel_id)
         start = time.time()
         results = [process_booking(b, config, availability) for b in bookings]
@@ -37,7 +37,7 @@ def test_every_generated_booking_has_a_valid_email():
     """B2: every guest in the made-up data has a well-formed email. OTA
     guests (formerly "no email") now carry the booking site's relay address."""
     from app.intake import is_valid_email
-    for hotel_id in ["H1", "H2", "H3"]:
+    for hotel_id in ["H1", "H2", "H3", "H4", "H5"]:
         _, bookings, _ = load_hotel(hotel_id)
         assert all(is_valid_email(b["email"]) for b in bookings), hotel_id
     _, h1, _ = load_hotel("H1")

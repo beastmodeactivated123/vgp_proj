@@ -1,0 +1,191 @@
+{
+  "hotel_id": "H5",
+  "name": "Juniper Ridge Lodge",
+  "city": "Bend, OR",
+  "website_domain": "juniperridgelodge.example",
+  "verification_status": "verified",
+  "run_week_start": "2026-12-13",
+  "run_week_end": "2026-12-19",
+  "down_dates": [],
+  "thresholds": {
+    "reasonable_chance_threshold": 0.1,
+    "oversell_limit_per_perk_per_week": 2,
+    "high_price_flag_threshold": 100,
+    "availability_check_timeout_seconds": 5,
+    "weekly_run_budget_seconds": 900,
+    "request_confirmation_window_hours": 24
+  },
+  "perks": [
+    {
+      "perk": "spa_60",
+      "display_name": "60-Minute Spa Treatment",
+      "short_name": "spa",
+      "price": 109,
+      "cost": 52,
+      "min_price": 88,
+      "checkable": false
+    },
+    {
+      "perk": "upgrade",
+      "display_name": "Room Upgrade",
+      "short_name": "room upgrade",
+      "price": 68,
+      "cost": 14,
+      "min_price": 48,
+      "checkable": true
+    },
+    {
+      "perk": "dinner_for_two",
+      "display_name": "Dinner for Two at The Market Table",
+      "short_name": "dinner",
+      "price": 84,
+      "cost": 48,
+      "min_price": 68,
+      "checkable": true
+    },
+    {
+      "perk": "late_checkout",
+      "display_name": "Late Checkout (2pm)",
+      "short_name": "late checkout",
+      "price": 27,
+      "cost": 9,
+      "min_price": 18,
+      "checkable": false
+    },
+    {
+      "perk": "early_checkin",
+      "display_name": "Early Check-In (11am)",
+      "short_name": "early check-in",
+      "price": 21,
+      "cost": 7,
+      "min_price": 14,
+      "checkable": false
+    },
+    {
+      "perk": "wifi_premium",
+      "display_name": "Premium High-Speed Wi-Fi",
+      "short_name": "wifi",
+      "price": 13,
+      "cost": 3,
+      "min_price": 7,
+      "checkable": true
+    },
+    {
+      "perk": "bottle_of_wine",
+      "display_name": "Bottle of Wine on Arrival",
+      "short_name": "wine",
+      "price": 32,
+      "cost": 12,
+      "min_price": 19,
+      "checkable": true
+    },
+    {
+      "perk": "couples_massage",
+      "display_name": "90-Minute Couples Massage",
+      "short_name": "couples massage",
+      "price": 200,
+      "cost": 106,
+      "min_price": 173,
+      "checkable": true,
+      "requires": {
+        "min_adults": 2
+      }
+    },
+    {
+      "perk": "breakfast_for_two",
+      "display_name": "Breakfast for Two",
+      "short_name": "breakfast",
+      "price": 29,
+      "cost": 13,
+      "min_price": 21,
+      "checkable": false,
+      "requires": {
+        "min_adults": 2
+      }
+    },
+    {
+      "perk": "celebration_package",
+      "display_name": "Celebration Package (cake and sparkling wine)",
+      "short_name": "celebration package",
+      "price": 50,
+      "cost": 21,
+      "min_price": 38,
+      "checkable": false,
+      "requires": {
+        "occasion": true
+      }
+    },
+    {
+      "perk": "parking",
+      "display_name": "Reserved Parking for Your Stay",
+      "short_name": "parking",
+      "price": 23,
+      "cost": 5,
+      "min_price": 14,
+      "checkable": true,
+      "requires": {
+        "arriving_by": [
+          "car"
+        ]
+      }
+    },
+    {
+      "perk": "airport_transfer",
+      "display_name": "Airport Transfer",
+      "short_name": "airport transfer",
+      "price": 59,
+      "cost": 34,
+      "min_price": 48,
+      "checkable": false,
+      "requires": {
+        "arriving_by": [
+          "flight"
+        ]
+      }
+    },
+    {
+      "perk": "bike_rental",
+      "display_name": "City Bike Rental for Two",
+      "short_name": "bike rental",
+      "price": 28,
+      "cost": 8,
+      "min_price": 17,
+      "checkable": true
+    },
+    {
+      "perk": "kids_welcome_kit",
+      "display_name": "Kids' Welcome Kit",
+      "short_name": "kids' kit",
+      "price": 18,
+      "cost": 7,
+      "min_price": 12,
+      "checkable": false,
+      "requires": {
+        "min_children": 1
+      }
+    },
+    {
+      "perk": "pet_package",
+      "display_name": "Pet Stay Package",
+      "short_name": "pet package",
+      "price": 36,
+      "cost": 12,
+      "min_price": 24,
+      "checkable": false,
+      "requires": {
+        "pet": true
+      }
+    }
+  ],
+  "segment_defaults": {
+    "couple_weekend": "spa_60",
+    "couple_weekday": "dinner_for_two",
+    "family_weekend": "late_checkout",
+    "family_weekday": "late_checkout",
+    "solo_weekend": "bike_rental",
+    "solo_weekday": "late_checkout",
+    "group_weekend": "dinner_for_two",
+    "group_weekday": "late_checkout",
+    "business": "wifi_premium"
+  }
+}

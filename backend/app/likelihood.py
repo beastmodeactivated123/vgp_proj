@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import json
 import warnings
-from functools import lru_cache
 from pathlib import Path
 
 from scipy.optimize import OptimizeWarning
@@ -49,9 +48,17 @@ def _features(segment: str, perk: str, signal: bool, short_lead: bool, budget: b
     ]
 
 
+def load_pooled_rows() -> list[dict]:
+    return json.loads(POOLED_HISTORY_PATH.read_text())
+
+
 class LikelihoodModel:
-    def __init__(self, pooled_history_path: Path):
-        rows = json.loads(pooled_history_path.read_text())
+    def __init__(self, pooled_history_path: Path | None = None, rows: list[dict] | None = None):
+        """Train on pooled cells: either the pooled history file, or `rows` in
+        the same anonymized cell format (segment, perk, signal, lead, budget,
+        offered, accepted). No hotel or guest field is ever read (R-PRIV-02)."""
+        if rows is None:
+            rows = json.loads((pooled_history_path or POOLED_HISTORY_PATH).read_text())
 
         samples, labels, weights = [], [], []
         for row in rows:
@@ -85,10 +92,26 @@ class LikelihoodModel:
         return {perk_id: round(float(p), 4) for perk_id, p in zip(perk_ids, probabilities)}
 
 
-@lru_cache(maxsize=1)
-def get_model() -> LikelihoodModel:
-    """Trains once per process (R-PERF-01: the weekly run must stay fast)."""
-    return LikelihoodModel(POOLED_HISTORY_PATH)
+_models: dict = {}
+
+
+def get_model(live_included: int | None = None) -> LikelihoodModel:
+    """The model trained on the pooled history plus the first `live_included`
+    live outcomes (R-OPS-07). None means the current retrained version.
+
+    Each version trains once and is cached (R-PERF-01). A run passes the
+    version it started with, so retraining never changes a run midway."""
+    from .network import current_live_included, live_training_cells
+
+    if live_included is None:
+        live_included = current_live_included()
+    cells = live_training_cells(live_included)
+    key = json.dumps(cells, sort_keys=True)  # same answers -> same model, whatever the count
+    if key not in _models:
+        if len(_models) >= 4:
+            _models.pop(next(iter(_models)))
+        _models[key] = LikelihoodModel(rows=load_pooled_rows() + cells)
+    return _models[key]
 
 
 def context_for(profile: dict, perk_ids: list[str]) -> dict:
@@ -99,6 +122,7 @@ def context_for(profile: dict, perk_ids: list[str]) -> dict:
     }
 
 
-def predict_likelihoods_for_booking(profile: dict, eligible: list[dict]) -> dict[str, float]:
+def predict_likelihoods_for_booking(profile: dict, eligible: list[dict],
+                                    model: LikelihoodModel | None = None) -> dict[str, float]:
     perk_ids = [p["perk"] for p in eligible]
-    return get_model().predict(profile["segment"], perk_ids, context_for(profile, perk_ids))
+    return (model or get_model()).predict(profile["segment"], perk_ids, context_for(profile, perk_ids))

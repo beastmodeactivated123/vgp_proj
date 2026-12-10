@@ -26,5 +26,12 @@
     "website_domain": "harborlighthotel.example",
     "phone": "+1 207-555-0163",
     "registration_id": "ME-LLC-2018-030985"
+  },
+  {
+    "name": "Juniper Ridge Lodge",
+    "city": "Bend, OR",
+    "website_domain": "juniperridgelodge.example",
+    "phone": "+1 541-555-0128",
+    "registration_id": "OR-LLC-2020-052776"
   }
 ]

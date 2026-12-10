@@ -230,7 +230,7 @@ function renderGuestResult(animate) {
   const decisionHTML = d.perk ? `
     <div class="rec">
       <div class="rec-top"><span class="rec-label">Recommended perk</span>${outcomePill(o)}</div>
-      <div class="rec-perk"><i style="background:${perkColor(d.perk)}"></i>${esc(entry.display_name || perkName(d.perk))}</div>
+      <div class="rec-perk">${perkIcon(d.perk)}${esc(entry.display_name || perkName(d.perk))}</div>
       <div class="rec-nums"><span><b>$${entry.price}</b> same price for every guest</span>
         ${d.expected_profit !== undefined && d.expected_profit !== null ? `<span><b>${money(d.expected_profit, 2)}</b> expected profit</span><span><b>${pct(d.likelihood)}</b> chance of a yes</span>` : `<span>Segment default (too little information to personalize)</span>`}</div>
       <div class="reason-box">${esc(d.reason || "")}</div>
@@ -261,7 +261,7 @@ function renderGuestResult(animate) {
         <div class="narration-stream">${agent.narration.map((l, i) => `<div class="nline ${/^Note check: .*(attempt to instruct|vulgar)/.test(l) ? "alert" : /^Note check: .*tag/.test(l) ? "found" : ""}" style="${animate ? `animation-delay:${i * 380}ms` : "animation:none"}">${esc(l)}</div>`).join("")}</div>
         ${options.length ? `<div class="section-title">Options it compared</div>
         <table class="compare-table"><thead><tr><th>Perk</th><th>Price</th><th>Chance</th><th>Expected</th></tr></thead><tbody>
-          ${options.map(p => `<tr class="${p.perk === d.perk ? "chosen" : ""}"><td><span class="perk-cell"><i style="background:${perkColor(p.perk)}"></i>${esc(p.short_name)}${p.perk === d.perk ? " ★" : ""}</span></td>
+          ${options.map(p => `<tr class="${p.perk === d.perk ? "chosen" : ""}"><td><span class="perk-cell">${perkIcon(p.perk)}${esc(p.short_name)}${p.perk === d.perk ? " ★" : ""}</span></td>
             <td>$${p.price}</td><td>${p.lk !== undefined ? pct(p.lk) : "—"}</td><td>${p.ep >= 0 ? money(p.ep, 2) : "—"}</td></tr>`).join("")}
         </tbody></table>` : ""}
         ${(r.not_applicable || []).length ? `<div class="section-title">Doesn't fit this booking <span class="rule-id">R-OPS-06</span></div>

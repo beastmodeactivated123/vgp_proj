@@ -22,10 +22,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .acceptance import simulate_accept, simulate_decline
+from . import network
 from .coordinator import run_coordinator
 from .intake import build_guest_profile, is_valid_email, scan_note
 from .onboarding import hotel_can_send
 from .email_templates import flag_urgency_words, load_templates, render_email_for_row
+from .likelihood import get_model
 from .live_run import build_timeline, outcome_of, simulated_guest_accepts
 from .pipeline import process_booking
 from .review import build_weekly_summary, compute_flags
@@ -143,10 +145,14 @@ def run_weekly_plan(hotel_id: str) -> dict:
     config, bookings = _load_hotel_data(hotel_id)
     state = _empty_state(hotel_id, load_state(hotel_id))
     forced = set(state["forced_request_only"])
+    # R-OPS-07: retrain on new guest answers between runs, never during one.
+    model_version = network.retrain_if_new()["live_included"]
+    model = get_model(model_version)
     for raw_booking in bookings:
-        result = process_booking(raw_booking, config, state["availability"], forced)
+        result = process_booking(raw_booking, config, state["availability"], forced, model)
         state["rows"][result["booking_id"]] = _new_row(result, raw_booking, config)
-    state["run"] = {"mode": "batch", "queue": [], "cursor": len(bookings), "total": len(bookings)}
+    state["run"] = {"mode": "batch", "queue": [], "cursor": len(bookings), "total": len(bookings),
+                    "model_live_included": model_version}
     save_state(hotel_id, state)
     return state
 
@@ -171,8 +177,11 @@ def start_run(hotel_id: str) -> dict:
             if row.get("added_live"):
                 state["rows"][bid] = row
     queue = [b["booking_id"] for b in bookings]
+    # R-OPS-07: the run keeps the model version it started with.
+    model_version = network.retrain_if_new()["live_included"]
     state["run"] = {"mode": "live", "queue": queue, "cursor": 0, "total": len(queue),
-                    "started_at": datetime.now(timezone.utc).isoformat()}
+                    "started_at": datetime.now(timezone.utc).isoformat(),
+                    "model_live_included": model_version}
     save_state(hotel_id, state)
     return state
 
@@ -202,6 +211,8 @@ def _send(row: dict, config: dict, templates: dict) -> None:
 
 
 def _respond(hotel_id: str, state: dict, row: dict, config: dict, accepts: bool) -> None:
+    # Every answer teaches the network, as an anonymized cell (R-OPS-07, R-PRIV-02).
+    network.record_live_outcome(hotel_id, row["profile"], row["decision"]["perk"], accepts)
     if accepts:
         result = simulate_accept(row["raw_booking"], row["profile"], row["decision"], config,
                                  state["availability"], set(state["forced_request_only"]))
@@ -220,13 +231,14 @@ def step_run(hotel_id: str, count: int = 1) -> dict:
     by_id = {b["booking_id"]: b for b in bookings}
     templates = load_templates(hotel_id)
     run = state["run"]
+    model = get_model(run.get("model_live_included"))
 
     new_rows = []
     while count > 0 and run["cursor"] < run["total"]:
         raw = by_id[run["queue"][run["cursor"]]]
         run["cursor"] += 1
         count -= 1
-        result = process_booking(raw, config, state["availability"], set(state["forced_request_only"]))
+        result = process_booking(raw, config, state["availability"], set(state["forced_request_only"]), model)
         row = _new_row(result, raw, config)
         # Flagged bookings wait for the specialist (R-ETH-01); nothing is sent.
         if row["outcome"] == "ready":

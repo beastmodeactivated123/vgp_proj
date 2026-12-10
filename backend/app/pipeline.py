@@ -12,8 +12,11 @@ from .profit_choice import choose_perk
 
 
 def process_booking(
-    raw_booking: dict, hotel_config: dict, availability_by_date: dict, forced_request_only: set | None = None
+    raw_booking: dict, hotel_config: dict, availability_by_date: dict, forced_request_only: set | None = None,
+    model=None,
 ) -> dict:
+    """`model` is the likelihood model version the run started with (R-OPS-07);
+    None means the current one."""
     profile = build_guest_profile(raw_booking, hotel_config)
 
     if not profile["email_reachable"]:
@@ -25,7 +28,7 @@ def process_booking(
         }
 
     eligibility = eligible_perks_for_booking(profile, hotel_config, availability_by_date, forced_request_only)
-    likelihoods = predict_likelihoods_for_booking(profile, eligibility["eligible"])
+    likelihoods = predict_likelihoods_for_booking(profile, eligibility["eligible"], model)
     decision = choose_perk(profile, eligibility["eligible"], eligibility["removed"], likelihoods, hotel_config)
 
     return {

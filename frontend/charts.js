@@ -33,6 +33,31 @@ const CATEGORY_ORDER = Object.keys(CATEGORY_META);
 function perkCategory(perk) { return PERK_CATEGORY[perk] || "connectivity"; }
 function perkColor(perk) { return CATEGORY_META[perkCategory(perk)].color; }
 function perkName(perk) { return PERK_NAMES[perk] || titleCase(perk); }
+
+// One line icon per perk (Lucide-style, 24px grid), tinted with the perk's
+// category color. Purely decorative: the perk name is always shown beside it.
+const PERK_ICON_PATHS = {
+  spa_60: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  couples_massage: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  upgrade: '<path d="M2 21v-7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7"/><path d="M2 18h20"/><path d="M12 9V2"/><path d="m9 5 3-3 3 3"/>',
+  late_checkout: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  early_checkin: '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  dinner_for_two: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  breakfast_for_two: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+  bottle_of_wine: '<path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>',
+  celebration_package: '<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>',
+  parking: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+  airport_transfer: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  bike_rental: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+  kids_welcome_kit: '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
+  pet_package: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+  wifi_premium: '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/>',
+};
+const PERK_ICON_FALLBACK = '<path d="M12 3l1.9 5.8L20 10.5l-6.1 1.7L12 18l-1.9-5.8L4 10.5l6.1-1.7z"/>';
+function perkIcon(perk) {
+  return `<span class="perk-icon" style="--pc:${perkColor(perk)}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PERK_ICON_PATHS[perk] || PERK_ICON_FALLBACK}</svg></span>`;
+}
+
 function perkSort(a, b) {
   const ia = PERK_ORDER.indexOf(a), ib = PERK_ORDER.indexOf(b);
   return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -162,6 +187,76 @@ function columnChartSVG(data, keys, { height = 240, width = 640, fmt = num, labe
   const legend = keys.length > 1
     ? `<div class="legend">${keys.map(k => `<span><i style="background:${k.color}"></i>${esc(k.name)}</span>`).join("")}</div>` : "";
   return `<div class="chart hoverable"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">${grid}${cols}</svg></div>${legend}`;
+}
+
+// ---------- Line chart ----------
+// labels: x labels; series: [{name, color, values:[number|null]}];
+// refs: [{name, value, color}] flat reference lines, named at the right end.
+// Hover anywhere in a column: crosshair + tooltip with every series there.
+function lineChart(labels, series, opts = {}) {
+  const id = "c" + (++chartSeq);
+  chartRegistry.set(id, w => lineChartSVG(labels, series, { ...opts, width: w }));
+  return `<div class="chart-slot" data-chart="${id}"></div>`;
+}
+
+function lineChartSVG(labels, series, { height = 230, width = 640, fmt = num, refs = [], zero = false } = {}) {
+  const W = width, H = height, padL = 44, padR = refs.length ? 112 : 56, padT = 18, padB = 30;
+  const vals = [...series.flatMap(s => s.values.filter(v => v !== null && v !== undefined)), ...refs.map(r => r.value)];
+  let lo = zero ? 0 : Math.min(...vals), hi = Math.max(...vals);
+  const { step } = niceMax(Math.max(hi - lo, 1e-6), 4);
+  lo = Math.floor(lo / step) * step;
+  hi = Math.ceil(hi / step) * step;
+  if (hi === lo) hi = lo + step;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const x = i => padL + (labels.length === 1 ? plotW / 2 : (i / (labels.length - 1)) * plotW);
+  const y = v => padT + plotH - ((v - lo) / (hi - lo)) * plotH;
+
+  let grid = "";
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    grid += `<line class="${v === lo ? "baseline" : "grid-line"}" x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}"/>`;
+    grid += `<text class="tick" x="${padL - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  }
+  const every = Math.ceil(labels.length / Math.max(1, Math.floor(plotW / 46)));
+  labels.forEach((l, i) => {
+    const lastI = labels.length - 1;
+    if ((i % every === 0 && lastI - i >= every) || i === lastI)
+      grid += `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>`;
+  });
+
+  let marks = "";
+  refs.forEach(r => {
+    marks += `<line x1="${padL}" x2="${W - padR}" y1="${y(r.value)}" y2="${y(r.value)}" stroke="${r.color}" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text class="label" x="${W - padR + 6}" y="${y(r.value) + 4}">${esc(r.name)}</text>`;
+  });
+  series.forEach(s => {
+    let d = "", pen = false;
+    s.values.forEach((v, i) => {
+      if (v === null || v === undefined) { pen = false; return; }
+      d += `${pen ? "L" : "M"}${x(i)},${y(v)}`;
+      pen = true;
+    });
+    marks += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.values.forEach((v, i) => {
+      if (v === null || v === undefined) return;
+      marks += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}" stroke="var(--surface, #fff)" stroke-width="2"/>`;
+    });
+    const last = s.values.length - 1 - [...s.values].reverse().findIndex(v => v !== null && v !== undefined);
+    if (!refs.length) marks += `<text class="value" x="${x(last) + 9}" y="${y(s.values[last]) + 4}">${fmt(s.values[last])}</text>`;
+  });
+
+  let hits = "";
+  const band = labels.length > 1 ? plotW / (labels.length - 1) : plotW;
+  labels.forEach((l, i) => {
+    const rows = [...series.filter(s => s.values[i] !== null && s.values[i] !== undefined).map(s => [s.color, s.name, fmt(s.values[i])]),
+      ...refs.map(r => [r.color, r.name, fmt(r.value)])];
+    hits += `<g class="xmark" ${tipAttr(tipHTML(l, rows))}>
+      <rect x="${x(i) - band / 2}" y="${padT}" width="${band}" height="${plotH}" fill="transparent"/>
+      <line class="xhair" x1="${x(i)}" x2="${x(i)}" y1="${padT}" y2="${padT + plotH}"/></g>`;
+  });
+
+  const legend = series.length > 1
+    ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "";
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">${grid}${marks}${hits}</svg></div>${legend}`;
 }
 
 // ---------- Horizontal bars (HTML) ----------

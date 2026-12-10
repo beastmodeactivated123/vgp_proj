@@ -1,5 +1,5 @@
-"""Generates made-up but realistic weekly booking data for all three pilot
-hotels (H1, H2, H3).
+"""Generates made-up but realistic weekly booking data for all five pilot
+hotels (H1 to H5).
 
 Follows spec B2 (inputs) and B8 (hard cases): every guest has a valid email
 (OTA guests get the masked relay address the booking site passes on), skipped
@@ -431,6 +431,23 @@ HOTELS = [
         "seed": 7,
         "explicit_fn": build_h3_explicit,
         "random_start": 3100,
+        "fix_spa_full_on": None,
+    },
+    # H4 and H5 (added 2026-12-09): more of the same, made only of random
+    # bookings, which already cover every B8 hard case (occasions, sensitive
+    # and non-English notes, injection attempts, skipped checklists, sellouts).
+    {
+        "hotel_id": "H4",
+        "seed": 404,
+        "explicit_fn": lambda dates: [],
+        "random_start": 4100,
+        "fix_spa_full_on": None,
+    },
+    {
+        "hotel_id": "H5",
+        "seed": 505,
+        "explicit_fn": lambda dates: [],
+        "random_start": 5100,
         "fix_spa_full_on": None,
     },
 ]

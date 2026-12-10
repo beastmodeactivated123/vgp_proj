@@ -1,0 +1,100 @@
+{
+  "2026-12-13": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 2,
+      "upgrade": 4,
+      "dinner_for_two": 6,
+      "wifi_premium": 999,
+      "bottle_of_wine": 12,
+      "couples_massage": 0,
+      "breakfast_for_two": 8,
+      "parking": 0,
+      "bike_rental": 4
+    }
+  },
+  "2026-12-14": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 3,
+      "upgrade": 6,
+      "dinner_for_two": 3,
+      "wifi_premium": 999,
+      "bottle_of_wine": 8,
+      "couples_massage": 2,
+      "breakfast_for_two": 4,
+      "parking": 3,
+      "bike_rental": 4
+    }
+  },
+  "2026-12-15": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 2,
+      "upgrade": 4,
+      "dinner_for_two": 5,
+      "wifi_premium": 999,
+      "bottle_of_wine": 12,
+      "couples_massage": 2,
+      "breakfast_for_two": 10,
+      "parking": 5,
+      "bike_rental": 3
+    }
+  },
+  "2026-12-16": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 5,
+      "upgrade": 6,
+      "dinner_for_two": 6,
+      "wifi_premium": 999,
+      "bottle_of_wine": 5,
+      "couples_massage": 2,
+      "breakfast_for_two": 10,
+      "parking": 5,
+      "bike_rental": 3
+    }
+  },
+  "2026-12-17": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 5,
+      "upgrade": 3,
+      "dinner_for_two": 8,
+      "wifi_premium": 999,
+      "bottle_of_wine": 8,
+      "couples_massage": 1,
+      "breakfast_for_two": 10,
+      "parking": 0,
+      "bike_rental": 4
+    }
+  },
+  "2026-12-18": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 5,
+      "upgrade": 6,
+      "dinner_for_two": 5,
+      "wifi_premium": 999,
+      "bottle_of_wine": 12,
+      "couples_massage": 1,
+      "breakfast_for_two": 6,
+      "parking": 5,
+      "bike_rental": 2
+    }
+  },
+  "2026-12-19": {
+    "status": "normal",
+    "perks": {
+      "spa_60": 0,
+      "upgrade": 6,
+      "dinner_for_two": 6,
+      "wifi_premium": 999,
+      "bottle_of_wine": 5,
+      "couples_massage": 0,
+      "breakfast_for_two": 6,
+      "parking": 5,
+      "bike_rental": 0
+    }
+  }
+}

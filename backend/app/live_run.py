@@ -55,11 +55,12 @@ def outcome_of(row: dict) -> str:
 
 
 def simulated_guest_accepts(hotel_id: str, row: dict) -> bool:
-    """Demo-only: seeded per booking, so a rehearsal matches the live demo."""
+    """Demo-only: seeded per booking, so a rehearsal matches the live demo.
+    The simulated guest answers from the made-up guest behaviour, not from the
+    model's own guess, so the model has something real to learn (R-OPS-07)."""
+    from .guest_sim import true_acceptance
     perk = row["decision"]["perk"]
-    p = row["likelihoods"].get(perk)
-    if p is None:
-        p = 0.1
+    p = true_acceptance(row["profile"], perk)
     return random.Random(f"{hotel_id}:{row['booking_id']}:{perk}").random() < p
 
 

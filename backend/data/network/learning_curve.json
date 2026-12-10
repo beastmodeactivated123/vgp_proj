@@ -1,0 +1,1040 @@
+{
+ "hotels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "pooled_offers": 53880,
+ "weeks": [
+  {
+   "week": 1,
+   "offers_this_week": 677,
+   "accepted_this_week": 209,
+   "offers_learned_from": 677,
+   "contributed_by_hotel": {
+    "A": 154,
+    "B": 136,
+    "C": 140,
+    "D": 124,
+    "E": 123
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3566,
+    "profit_per_booking": 16.02,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 12.77,
+    "best_pick_share": 0.6305
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3564,
+     "profit_per_booking": 15.95,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 12.76,
+     "best_pick_share": 0.6845
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.3695,
+     "profit_per_booking": 16.17,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 12.67,
+     "best_pick_share": 0.6667
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3713,
+     "profit_per_booking": 16.76,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 12.83,
+     "best_pick_share": 0.614
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3381,
+     "profit_per_booking": 16.91,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 12.85,
+     "best_pick_share": 0.5962
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3459,
+     "profit_per_booking": 14.27,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 12.76,
+     "best_pick_share": 0.586
+    }
+   }
+  },
+  {
+   "week": 2,
+   "offers_this_week": 1456,
+   "accepted_this_week": 471,
+   "offers_learned_from": 2133,
+   "contributed_by_hotel": {
+    "A": 313,
+    "B": 290,
+    "C": 301,
+    "D": 266,
+    "E": 286
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3803,
+    "profit_per_booking": 17.0,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 7.27,
+    "best_pick_share": 0.6159
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3819,
+     "profit_per_booking": 16.91,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 7.12,
+     "best_pick_share": 0.6726
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.3894,
+     "profit_per_booking": 16.87,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 7.13,
+     "best_pick_share": 0.5952
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3951,
+     "profit_per_booking": 17.54,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 7.36,
+     "best_pick_share": 0.5848
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3801,
+     "profit_per_booking": 17.97,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 7.38,
+     "best_pick_share": 0.5962
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3536,
+     "profit_per_booking": 15.74,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 7.41,
+     "best_pick_share": 0.6306
+    }
+   }
+  },
+  {
+   "week": 3,
+   "offers_this_week": 2086,
+   "accepted_this_week": 622,
+   "offers_learned_from": 4219,
+   "contributed_by_hotel": {
+    "A": 477,
+    "B": 412,
+    "C": 389,
+    "D": 383,
+    "E": 425
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3853,
+    "profit_per_booking": 18.43,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 5.23,
+    "best_pick_share": 0.7878
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3831,
+     "profit_per_booking": 17.94,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 5.12,
+     "best_pick_share": 0.8452
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.398,
+     "profit_per_booking": 18.5,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 5.28,
+     "best_pick_share": 0.7976
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3864,
+     "profit_per_booking": 19.31,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 5.18,
+     "best_pick_share": 0.7544
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3748,
+     "profit_per_booking": 19.4,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 5.29,
+     "best_pick_share": 0.7628
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.383,
+     "profit_per_booking": 17.04,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 5.31,
+     "best_pick_share": 0.7771
+    }
+   }
+  },
+  {
+   "week": 4,
+   "offers_this_week": 2834,
+   "accepted_this_week": 886,
+   "offers_learned_from": 7053,
+   "contributed_by_hotel": {
+    "A": 618,
+    "B": 590,
+    "C": 527,
+    "D": 531,
+    "E": 568
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3725,
+    "profit_per_booking": 18.08,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 4.74,
+    "best_pick_share": 0.7732
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3736,
+     "profit_per_booking": 17.69,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 4.7,
+     "best_pick_share": 0.8214
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.3846,
+     "profit_per_booking": 18.2,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 4.76,
+     "best_pick_share": 0.7857
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3675,
+     "profit_per_booking": 18.8,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 4.67,
+     "best_pick_share": 0.7719
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3684,
+     "profit_per_booking": 19.33,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 4.76,
+     "best_pick_share": 0.7628
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3673,
+     "profit_per_booking": 16.38,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 4.84,
+     "best_pick_share": 0.7197
+    }
+   }
+  },
+  {
+   "week": 5,
+   "offers_this_week": 3396,
+   "accepted_this_week": 1001,
+   "offers_learned_from": 10449,
+   "contributed_by_hotel": {
+    "A": 727,
+    "B": 725,
+    "C": 698,
+    "D": 605,
+    "E": 641
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3902,
+    "profit_per_booking": 18.59,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 3.99,
+    "best_pick_share": 0.8098
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3836,
+     "profit_per_booking": 17.92,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 4.0,
+     "best_pick_share": 0.8036
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4006,
+     "profit_per_booking": 18.61,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 3.97,
+     "best_pick_share": 0.7976
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3913,
+     "profit_per_booking": 19.62,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 3.94,
+     "best_pick_share": 0.848
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3856,
+     "profit_per_booking": 19.9,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 4.07,
+     "best_pick_share": 0.8397
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3898,
+     "profit_per_booking": 16.99,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 3.96,
+     "best_pick_share": 0.758
+    }
+   }
+  },
+  {
+   "week": 6,
+   "offers_this_week": 4176,
+   "accepted_this_week": 1288,
+   "offers_learned_from": 14625,
+   "contributed_by_hotel": {
+    "A": 931,
+    "B": 857,
+    "C": 833,
+    "D": 780,
+    "E": 775
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3949,
+    "profit_per_booking": 18.89,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 3.25,
+    "best_pick_share": 0.8671
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3894,
+     "profit_per_booking": 18.23,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 3.35,
+     "best_pick_share": 0.881
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4108,
+     "profit_per_booking": 19.15,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 3.19,
+     "best_pick_share": 0.9048
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3948,
+     "profit_per_booking": 19.71,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 3.2,
+     "best_pick_share": 0.8655
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3822,
+     "profit_per_booking": 20.04,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 3.32,
+     "best_pick_share": 0.8526
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3966,
+     "profit_per_booking": 17.36,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 3.22,
+     "best_pick_share": 0.828
+    }
+   }
+  },
+  {
+   "week": 7,
+   "offers_this_week": 4875,
+   "accepted_this_week": 1544,
+   "offers_learned_from": 19500,
+   "contributed_by_hotel": {
+    "A": 1033,
+    "B": 999,
+    "C": 982,
+    "D": 880,
+    "E": 981
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3878,
+    "profit_per_booking": 18.97,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 2.88,
+    "best_pick_share": 0.9122
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3821,
+     "profit_per_booking": 18.26,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 2.89,
+     "best_pick_share": 0.8988
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4056,
+     "profit_per_booking": 19.23,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 2.85,
+     "best_pick_share": 0.9345
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3912,
+     "profit_per_booking": 19.83,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 2.87,
+     "best_pick_share": 0.9123
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3792,
+     "profit_per_booking": 20.1,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 2.97,
+     "best_pick_share": 0.9103
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3802,
+     "profit_per_booking": 17.5,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 2.8,
+     "best_pick_share": 0.9045
+    }
+   }
+  },
+  {
+   "week": 8,
+   "offers_this_week": 5538,
+   "accepted_this_week": 1762,
+   "offers_learned_from": 25038,
+   "contributed_by_hotel": {
+    "A": 1256,
+    "B": 1125,
+    "C": 1142,
+    "D": 1003,
+    "E": 1012
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3881,
+    "profit_per_booking": 19.0,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 2.56,
+    "best_pick_share": 0.9146
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3857,
+     "profit_per_booking": 18.27,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 2.57,
+     "best_pick_share": 0.8929
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4039,
+     "profit_per_booking": 19.25,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 2.55,
+     "best_pick_share": 0.9405
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3935,
+     "profit_per_booking": 19.82,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 2.54,
+     "best_pick_share": 0.9006
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3756,
+     "profit_per_booking": 20.22,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 2.59,
+     "best_pick_share": 0.9359
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3802,
+     "profit_per_booking": 17.5,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 2.55,
+     "best_pick_share": 0.9045
+    }
+   }
+  },
+  {
+   "week": 9,
+   "offers_this_week": 6272,
+   "accepted_this_week": 1923,
+   "offers_learned_from": 31310,
+   "contributed_by_hotel": {
+    "A": 1412,
+    "B": 1267,
+    "C": 1254,
+    "D": 1176,
+    "E": 1163
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3855,
+    "profit_per_booking": 19.08,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 2.36,
+    "best_pick_share": 0.95
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3779,
+     "profit_per_booking": 18.41,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 2.35,
+     "best_pick_share": 0.9583
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4032,
+     "profit_per_booking": 19.3,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 2.37,
+     "best_pick_share": 0.9643
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3911,
+     "profit_per_booking": 19.91,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 2.37,
+     "best_pick_share": 0.9298
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3756,
+     "profit_per_booking": 20.32,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 2.41,
+     "best_pick_share": 0.9744
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3792,
+     "profit_per_booking": 17.54,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 2.32,
+     "best_pick_share": 0.9236
+    }
+   }
+  },
+  {
+   "week": 10,
+   "offers_this_week": 6821,
+   "accepted_this_week": 2095,
+   "offers_learned_from": 38131,
+   "contributed_by_hotel": {
+    "A": 1435,
+    "B": 1412,
+    "C": 1384,
+    "D": 1309,
+    "E": 1281
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3845,
+    "profit_per_booking": 19.09,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 2.2,
+    "best_pick_share": 0.9476
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3783,
+     "profit_per_booking": 18.4,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 2.2,
+     "best_pick_share": 0.9524
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4005,
+     "profit_per_booking": 19.3,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 2.22,
+     "best_pick_share": 0.9583
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3906,
+     "profit_per_booking": 19.9,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 2.22,
+     "best_pick_share": 0.9181
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3745,
+     "profit_per_booking": 20.33,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 2.21,
+     "best_pick_share": 0.9808
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3777,
+     "profit_per_booking": 17.56,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 2.13,
+     "best_pick_share": 0.9299
+    }
+   }
+  },
+  {
+   "week": 11,
+   "offers_this_week": 7585,
+   "accepted_this_week": 2359,
+   "offers_learned_from": 45716,
+   "contributed_by_hotel": {
+    "A": 1661,
+    "B": 1540,
+    "C": 1536,
+    "D": 1376,
+    "E": 1472
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3848,
+    "profit_per_booking": 19.08,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 1.96,
+    "best_pick_share": 0.95
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3771,
+     "profit_per_booking": 18.38,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 1.95,
+     "best_pick_share": 0.9405
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4028,
+     "profit_per_booking": 19.3,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 1.99,
+     "best_pick_share": 0.9583
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3888,
+     "profit_per_booking": 19.9,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 1.95,
+     "best_pick_share": 0.9181
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3762,
+     "profit_per_booking": 20.34,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 1.96,
+     "best_pick_share": 0.9872
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3786,
+     "profit_per_booking": 17.56,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 1.93,
+     "best_pick_share": 0.949
+    }
+   }
+  },
+  {
+   "week": 12,
+   "offers_this_week": 8164,
+   "accepted_this_week": 2481,
+   "offers_learned_from": 53880,
+   "contributed_by_hotel": {
+    "A": 1751,
+    "B": 1697,
+    "C": 1654,
+    "D": 1572,
+    "E": 1490
+   },
+   "overall": {
+    "bookings": 1099,
+    "accept_rate": 0.3848,
+    "profit_per_booking": 19.09,
+    "baseline_accept_rate": 0.4071,
+    "baseline_profit_per_booking": 10.71,
+    "best_profit_per_booking": 19.11,
+    "prediction_error_pp": 1.66,
+    "best_pick_share": 0.9524
+   },
+   "by_hotel": {
+    "A": {
+     "bookings": 240,
+     "accept_rate": 0.3774,
+     "profit_per_booking": 18.39,
+     "baseline_accept_rate": 0.39,
+     "baseline_profit_per_booking": 10.16,
+     "best_profit_per_booking": 18.42,
+     "prediction_error_pp": 1.64,
+     "best_pick_share": 0.9405
+    },
+    "B": {
+     "bookings": 225,
+     "accept_rate": 0.4028,
+     "profit_per_booking": 19.3,
+     "baseline_accept_rate": 0.4167,
+     "baseline_profit_per_booking": 10.87,
+     "best_profit_per_booking": 19.33,
+     "prediction_error_pp": 1.71,
+     "best_pick_share": 0.9583
+    },
+    "C": {
+     "bookings": 220,
+     "accept_rate": 0.3883,
+     "profit_per_booking": 19.91,
+     "baseline_accept_rate": 0.4204,
+     "baseline_profit_per_booking": 11.5,
+     "best_profit_per_booking": 19.96,
+     "prediction_error_pp": 1.66,
+     "best_pick_share": 0.924
+    },
+    "D": {
+     "bookings": 205,
+     "accept_rate": 0.3762,
+     "profit_per_booking": 20.34,
+     "baseline_accept_rate": 0.4012,
+     "baseline_profit_per_booking": 10.69,
+     "best_profit_per_booking": 20.34,
+     "prediction_error_pp": 1.66,
+     "best_pick_share": 0.9872
+    },
+    "E": {
+     "bookings": 209,
+     "accept_rate": 0.3785,
+     "profit_per_booking": 17.56,
+     "baseline_accept_rate": 0.4082,
+     "baseline_profit_per_booking": 10.34,
+     "best_profit_per_booking": 17.58,
+     "prediction_error_pp": 1.65,
+     "best_pick_share": 0.9554
+    }
+   }
+  }
+ ],
+ "network_vs_alone": [
+  {
+   "hotel": "A",
+   "own_offers": 11768,
+   "network_offers": 53880,
+   "alone": {
+    "bookings": 240,
+    "accept_rate": 0.377,
+    "profit_per_booking": 18.31,
+    "baseline_accept_rate": 0.39,
+    "baseline_profit_per_booking": 10.16,
+    "best_profit_per_booking": 18.42,
+    "prediction_error_pp": 4.35,
+    "best_pick_share": 0.9107
+   },
+   "network": {
+    "bookings": 240,
+    "accept_rate": 0.3774,
+    "profit_per_booking": 18.39,
+    "baseline_accept_rate": 0.39,
+    "baseline_profit_per_booking": 10.16,
+    "best_profit_per_booking": 18.42,
+    "prediction_error_pp": 1.64,
+    "best_pick_share": 0.9405
+   }
+  },
+  {
+   "hotel": "B",
+   "own_offers": 11050,
+   "network_offers": 53880,
+   "alone": {
+    "bookings": 225,
+    "accept_rate": 0.3997,
+    "profit_per_booking": 19.15,
+    "baseline_accept_rate": 0.4167,
+    "baseline_profit_per_booking": 10.87,
+    "best_profit_per_booking": 19.33,
+    "prediction_error_pp": 4.04,
+    "best_pick_share": 0.9286
+   },
+   "network": {
+    "bookings": 225,
+    "accept_rate": 0.4028,
+    "profit_per_booking": 19.3,
+    "baseline_accept_rate": 0.4167,
+    "baseline_profit_per_booking": 10.87,
+    "best_profit_per_booking": 19.33,
+    "prediction_error_pp": 1.71,
+    "best_pick_share": 0.9583
+   }
+  },
+  {
+   "hotel": "C",
+   "own_offers": 10840,
+   "network_offers": 53880,
+   "alone": {
+    "bookings": 220,
+    "accept_rate": 0.3899,
+    "profit_per_booking": 19.32,
+    "baseline_accept_rate": 0.4204,
+    "baseline_profit_per_booking": 11.5,
+    "best_profit_per_booking": 19.96,
+    "prediction_error_pp": 4.38,
+    "best_pick_share": 0.8012
+   },
+   "network": {
+    "bookings": 220,
+    "accept_rate": 0.3883,
+    "profit_per_booking": 19.91,
+    "baseline_accept_rate": 0.4204,
+    "baseline_profit_per_booking": 11.5,
+    "best_profit_per_booking": 19.96,
+    "prediction_error_pp": 1.66,
+    "best_pick_share": 0.924
+   }
+  },
+  {
+   "hotel": "D",
+   "own_offers": 10005,
+   "network_offers": 53880,
+   "alone": {
+    "bookings": 205,
+    "accept_rate": 0.3679,
+    "profit_per_booking": 20.21,
+    "baseline_accept_rate": 0.4012,
+    "baseline_profit_per_booking": 10.69,
+    "best_profit_per_booking": 20.34,
+    "prediction_error_pp": 3.92,
+    "best_pick_share": 0.9359
+   },
+   "network": {
+    "bookings": 205,
+    "accept_rate": 0.3762,
+    "profit_per_booking": 20.34,
+    "baseline_accept_rate": 0.4012,
+    "baseline_profit_per_booking": 10.69,
+    "best_profit_per_booking": 20.34,
+    "prediction_error_pp": 1.66,
+    "best_pick_share": 0.9872
+   }
+  },
+  {
+   "hotel": "E",
+   "own_offers": 10217,
+   "network_offers": 53880,
+   "alone": {
+    "bookings": 209,
+    "accept_rate": 0.3882,
+    "profit_per_booking": 17.27,
+    "baseline_accept_rate": 0.4082,
+    "baseline_profit_per_booking": 10.34,
+    "best_profit_per_booking": 17.58,
+    "prediction_error_pp": 4.06,
+    "best_pick_share": 0.8344
+   },
+   "network": {
+    "bookings": 209,
+    "accept_rate": 0.3785,
+    "profit_per_booking": 17.56,
+    "baseline_accept_rate": 0.4082,
+    "baseline_profit_per_booking": 10.34,
+    "best_profit_per_booking": 17.58,
+    "prediction_error_pp": 1.65,
+    "best_pick_share": 0.9554
+   }
+  }
+ ],
+ "scored_against": "simulated guest behaviour (app/guest_sim.py); the model never reads it"
+}

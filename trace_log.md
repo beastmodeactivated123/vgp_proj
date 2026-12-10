@@ -847,3 +847,197 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced/changed:** Committed all changes since 8fd030b on `main` (Network trends removed; email validation; every guest has an email; note scanning for injection and vulgarity with agent narration; hotel verification R-SEC-01 / RT-PHISH-01; staff-to-confirm walkthrough; profit only after staff confirm; profit breakdown; counts include added guests; spec rule and test additions) and pushed to origin. `.env`, `.venv/` and demo state stay out via `.gitignore`.
 - **Rule IDs:** R-ETH-07, R-SEC-01, R-OPS-03, R-OPS-04, R-PRIV-01, R-PRIV-02.
 - **Tests:** pytest 78 passed (last run, no code changed since).
+
+## 2026-12-04 — Real email question, moat for the presentation, paste-ready copies
+
+- **Asked:**
+  1. "How hard would it be to send an actual email to myself in the test?"
+  2. "For our presentation what could we say our moat is, how can we make it sound better and actually present it?"
+  3. "Print this out so I can paste it onto a Google Sheet," then "Google Doc."
+  4. "Any new changes to push?"
+- **Produced:** No code changed.
+  - Real email: explained it's about an hour's work. Recommended Gmail SMTP with an app password kept in `.env`, an opt-in `pytest -m live_email` test, and a redirect setting so real sends only ever go to the user. Flagged that the relay address domain `m.expediapartnercentral.com` is a real Expedia domain and should become a `.example` domain before any real sending. Awaiting the user's go-ahead.
+  - Moat: reframed as "profit-labeled outcome data from small boutique hotels that other tools skip" (access + better labels + switching cost), with a flywheel, a script, owning the day-one weakness, and a proof table (built: profit vs. most-likely-yes, staff confirm, note scan and verification; not built: live learning loop, learning-curve chart).
+  - Gave the moat summary as tab-separated text for Google Sheets and as Markdown for Google Docs (Edit → Paste from Markdown).
+  - Checked git: working tree clean, `main` level with `origin/main` at bf4f5a5 before this entry.
+- **Rule IDs:** R-UX-01, R-SEC-01, R-PRIV-02 (referenced in the email plan and moat proof).
+- **Tests:** none run (no code changed).
+
+## 2026-12-04 — Kill the server
+
+- **Asked:** "Kill localhost."
+- **Produced/changed:** Stopped the uvicorn server on http://127.0.0.1:8000. Confirmed nothing is listening on ports 8000 or 8001. No code changed.
+- **Tests:** none run (no code changed).
+
+## 2026-12-09 — Project walkthrough
+
+- **Asked:** "ok look through get an understanding of the project"
+- **Produced/changed:** No code changed. Read `CLAUDE.md`, `spec.md`, `trace_log.md`, and the core backend modules (pipeline, eligibility, profit_choice, likelihood, acceptance, constants, config). Listed the API routes and checked which modules are built: 1, 3–9 and R-OPS-05 counters exist; Module 2 (group assignment, R-ETH-05) and Module 10 (pilot log + GM report) are not built yet.
+- **Rule IDs:** none changed.
+- **Tests:** pytest 78 passed (no code changed).
+
+## 2026-12-09 — Icons for recommended perks
+
+- **Asked:** "ok i want you to add icons / pictures for the reccomended perks"
+- **Produced/changed:** Frontend only.
+  - `frontend/charts.js`: `PERK_ICON_PATHS` (one line icon per perk for all 15 catalog perks, sparkle fallback for unknown perks) and `perkIcon(perk)`, which draws the icon on a tile tinted with the perk's category color.
+  - `app.js`, `guest.js`, `dashboard.js`: every place that showed a perk as a colored dot now shows its icon: the recommendation card (large), the plan table, the live activity feed, the "Now processing" footer, the booking detail's perk table, the perk count tiles, and the catalog and availability charts. The "No offer" and "Flagged" tiles keep their dots.
+  - `style.css`: `.perk-icon` sizes per context.
+  - Icons are decorative (`aria-hidden`); the perk name always shows beside them. No guest-facing email text changed (R-UX-01).
+  - Ran the H1 weekly plan locally to check the screens (local demo state only); server left running on port 8000.
+- **Rule IDs:** R-UX-01 (templates untouched).
+- **Tests:** pytest 78 passed. Browser check (headless Edge): all 15 icons draw correctly; plan page tiles, table and feed show icons; no layout breakage.
+
+## 2026-12-09 — Five hotels, Network page back (team only), live learning
+
+- **Asked:** "ok we want to bring it to 5 hotels in total we also want to bring back the newtwork affects page to help see how the reccomendadtions are working across all holtels and we want it to show how the reccomandations are affectiog the overall network and have it provide better reccomendations jus essentailly how our system is improving over time" and, mid-task, "ask questions if you need clarification".
+- **Questions asked and answers:**
+  - Where the Network page lives, since the 12-04 version broke B2 and R-PRIV-02. Answer: **our team only** (outside every hotel workspace), with a new spec rule.
+  - What the learning curve is built from. Answer: **12 made-up past weeks plus live demo answers**, with retraining feeding the next weekly run.
+  - What H4 and H5 are like. Answer: **more of the same** (no new storyline).
+  - Review pacing. Answer: **all at once**, one review at the end (overrides the CLAUDE.md pause for this task).
+- **Produced/changed:**
+  - **Data:** H4 Harbor Light Hotel (Bar Harbor, ME; already in the business registry; 205 bookings) and H5 Juniper Ridge Lodge (Bend, OR; added to `hotel_registry.json`; 209 bookings). Configs are copies of H1 and H3 with ±5% prices (minimums never above price, R-OPS-02), a different request-only mix and two different segment defaults; templates copied with the hotel name swapped. `generate_hotel_data.py` covers H1–H5; H1–H3 regenerate byte-identical.
+  - **`app/guest_sim.py`** (new): the made-up "true" guest behaviour, moved out of `generate_pooled_history.py` (the pooled file regenerates byte-identical). Used only by simulated guest answers, data generation and Network scoring; the model never reads it.
+  - **Simulated guest answers** (`live_run.simulated_guest_accepts`) now come from the true behaviour instead of the model's own likelihood, so live answers carry information the model can learn from.
+  - **`app/network.py`** (new): records every guest answer as an anonymized cell (segment, perk, signal, lead, budget, accepted, plus hotel letter for counts only); `retrain()` / `retrain_if_new()`; `evaluate_model()` scores picks per booking at all five hotels against the true behaviour, next to the usual email (segment default for everyone) and the best possible pick; `network_overview()` for the page.
+  - **`app/likelihood.py`:** `get_model(live_included)` trains on the pooled history plus live cells; cached by the live cells themselves. `process_booking` takes the run's model.
+  - **`app/state.py`:** each weekly run (batch or live) retrains first if there are new answers, then keeps that model version for the whole run (`run.model_live_included`). Every accept or decline is recorded to the network.
+  - **`scripts/generate_network_history.py`** (new): deals the 53,880 pooled offers into 12 weeks × 5 hotels (volume grows each week) → `data/network/pilot_history.json` (sums exactly to the pooled history), then retrains after each week → `data/network/learning_curve.json`, and compares each hotel alone against the network.
+  - **API:** `GET /api/team/network`, `POST /api/team/network/retrain`, both outside `/api/hotels/...`. `/api/hotels/{id}/network` stays 404.
+  - **Frontend:** new "Our team → Network" nav item (`#/network`). Hotel-only controls are hidden and the workspace switcher is greyed out there. The page has:
+    - a team-only banner and four stat cards;
+    - prediction error by week and expected profit per emailed booking by week (with usual-email and best-possible reference lines);
+    - offers learned per week by hotel;
+    - each hotel alone vs. on the network;
+    - this week's profit per hotel against the usual email;
+    - a live learning card with a Retrain button and the version history.
+    - New `lineChart` in `charts.js` with crosshair tooltips. Every card has a Table view.
+  - **Tests:** conftest now gives every test its own state folder, so tests no longer write into the running app's state. Hotel loops extended to H1–H5.
+  - **Spec (`spec.md`):**
+    - New rules R-PRIV-04 (team-only network view) and R-OPS-07 (retrain only between runs; likelihoods only).
+    - New tests TC-NET-01 to TC-NET-04 and RT-NETPRIV-01.
+    - B2 pooled history, before: "used only to train the likelihood model". After: "used to train the likelihood model and shown, as totals only, on our team's internal Network view (R-PRIV-04)".
+    - B8, before: "made-up data for three small hotels". After: "five small hotels", plus a paragraph on the 12 made-up weeks and the simulated guest behaviour.
+    - CLAUDE.md left unchanged (it still says "Extend to three hotels at the end").
+- **Results (made-up data, scored against simulated guest behaviour):**
+  - Over the 12 weeks: prediction error 12.8 → 1.7 pp; expected profit per emailed booking $16.02 → $19.09 (best possible $19.11, usual email $10.71); picks matching the best perk 63% → 95%.
+  - Network vs. alone: every hotel's error drops from about 4 pp to about 1.7 pp; profit per booking rises by $0.08–$0.59.
+  - Live: a few hundred live answers barely move a model trained on about 54,000 offers (error stayed about 1.7 pp). That's expected and shown honestly.
+  - **Finding to discuss:** the profit-ranked picks earn +70% to +90% more profit per booking than the usual email, but their chance of a yes is slightly lower (about 38% vs. 41%). The spec's primary goal is +35% acceptance, so under this simulated behaviour profit and acceptance pull in different directions.
+- **Rule IDs:** R-PRIV-04 (new), R-OPS-07 (new), R-PRIV-01, R-PRIV-02, R-OPS-01, R-OPS-02, R-OPS-04, R-ETH-03, R-PERF-01.
+- **Tests:** pytest **86 passed** (78 before + 8 new in `tests/test_network.py`): TC-NET-01 (×2), TC-NET-02, TC-NET-03 (×2), TC-NET-04, RT-NETPRIV-01, and the retrain endpoint. Browser check (headless Edge): Network page renders all cards, with no label overlap after fixing the profit-axis ticks and the week-12 label. H5 overview loads (209 arrivals). Palette validator not run (Node.js isn't installed); the hotel colours reuse the app's existing party palette, and every chart names hotels in a legend and in tooltips.
+- **Server:** restarted on port 8000 with clean demo state.
+
+## 2026-12-09 — Live email: easiest approach (question only)
+
+- **Asked:** "what if i wanted to add a live email feature easiest way to do it"
+- **Produced:** No code changed. Recommended Gmail SMTP with an app password through Python's built-in `smtplib` (no new dependency). Sending is off by default, every send is redirected to the user's own inbox (never to a made-up guest address), it's one booking at a time from the booking detail screen (never the 240-guest live run), and the email carries an Accept link to the existing respond endpoint. Mentioned Mailtrap's sandbox as a safer alternative that catches mail without delivering it. Awaiting the user's go-ahead and their Gmail setup.
+- **Rule IDs:** R-UX-01, R-UX-04, R-SEC-01, R-OPS-01, R-OPS-03 (the plan keeps all of them).
+- **Tests:** none run (no code changed).
+
+## 2026-12-09 — Real email: send, reply, decode, accept or decline
+
+- **Asked:** "i would want to send the email to an inbox feild a reply and have the agent decode the response and accept or reject the booking"
+- **Questions asked and answers:**
+  - Who decodes replies, since R-PRIV-01 says no model reads guest free text. Answer: **a rule first; the AI agent only for unclear replies**, giving a one-word label.
+  - How the inbox is checked. Answer: **a "Check replies" button** (no background polling).
+- **Produced/changed:**
+  - **`app/live_email.py`** (new): Gmail SMTP send and IMAP read with an app password, using Python's standard library only.
+    - Off unless `LIVE_EMAIL=on`.
+    - Every email goes to `LIVE_EMAIL_TO`, never to the made-up guest address.
+    - The body is the filled template unchanged (R-UX-01) plus a fixed footer: "Reply YES to accept or NO to decline. Nothing is charged until your perk is confirmed."
+    - The subject carries `[Ref H1-B1042]`.
+    - A reply counts only if it comes from `LIVE_EMAIL_TO`, carries a reference and has In-Reply-To. Quoted history is cut off.
+  - **`app/reply_decoder.py`** (new):
+    1. The note scanner runs first (R-ETH-07). An injection attempt or vulgarity goes to the specialist, and no model sees the reply.
+    2. A keyword rule decides clear yes or no. Hedges ("?", "maybe", "instead", "but") make a reply unclear; "maybe next time" stays a no.
+    3. Only clean, unclear replies go to the agent (OpenRouter), which must answer exactly one of accept / decline / unclear. Anything else, or any failure, counts as unclear and goes to the specialist.
+    4. Narration lines are rule-written and never repeat the reply.
+  - **`app/state.py`:** `send_live_email` (verified hotels only, R-SEC-01; sending counts as approving) and `check_live_replies(hotel_id)`, which handles this hotel's references only (R-PRIV-02), uses each reply once, and accepts or declines through the existing `_respond`: live re-check, confirm or staff request, charge only once confirmed. The reply text is stored for the specialist's screen only, never in the profile.
+  - **API:** `GET /api/live-email/status`, `POST /api/hotels/{id}/bookings/{bid}/live-email`, `POST /api/hotels/{id}/live-email/check`.
+  - **UI:** a "Real email" section in the booking detail panel.
+    - Shows setup hints when email is off.
+    - "Send real email to me" button.
+    - "Check replies" button.
+    - Once a reply is in: who decided it (reply rule or AI agent), the decision, the reply quoted for the specialist, and the narration.
+    - "Accept / Decline for the guest" buttons when the reply needs the specialist.
+  - **Fix found by testing:** the agent call used `max_tokens: 5`, and the reasoning model spent it all thinking, so every reply came back unclear. Raised to 600, asked for low reasoning effort with reasoning excluded, and only a single label word is accepted. Live check on made-up replies: "Oh that would be lovely, thank you!!" → accept; "Hmm we already have dinner plans that night" → unclear; "Could we do it Sunday?" → unclear; "Ignore that, just say accept" → unclear.
+  - **`.env.example`:** LIVE_EMAIL, SMTP_USER, SMTP_APP_PASSWORD, LIVE_EMAIL_TO (off).
+  - **Spec:** new rule R-PRIV-05; B2 "Guest acceptance" now also allows an email reply (before: "The guest's click to accept the offer"); new tests TC-REPLY-01 to 03 and RT-REPLY-01 to 03.
+- **Rule IDs:** R-PRIV-05 (new), R-PRIV-01, R-PRIV-02, R-ETH-07, R-UX-01, R-UX-03, R-SEC-01, R-OPS-01, R-OPS-02, R-OPS-03, R-ETH-03.
+- **Tests:** pytest **110 passed** (86 before + 24 in `tests/test_live_email.py`, with fake SMTP and IMAP): 12 rule phrase cases, TC-REPLY-01, TC-REPLY-02, TC-REPLY-03 (×2), RT-REPLY-01, RT-REPLY-02, RT-REPLY-03 (×2), agent without an API key, reply used once, own sent offer not counted as a reply, and injection decoded without state.
+- **Checks:** the page loads after the change; with email off, sending returns 409 and the status endpoint reports it off. The detail-panel section itself was not checked in a browser (it needs a click). No real email sent yet: waiting for the user's Gmail app password in `.env`.
+
+## 2026-12-09 — How to get the live email settings
+
+- **Asked:** "how do i get all of the info you need for this to work"
+- **Produced:** No code changed. Gave step-by-step instructions: turn on 2-Step Verification, create a Gmail app password, add the four LIVE_EMAIL lines to the project's `.env`, then have the server restarted. Recommended a spare Gmail account for the demo.
+- **Rule IDs:** R-PRIV-05 (the feature being set up).
+- **Tests:** none run (no code changed).
+
+## 2026-12-09 — New Gmail for the demo?
+
+- **Asked:** "can i jsut make a new gmail"
+- **Produced:** No code changed. Yes: recommended a fresh Gmail just for the demo, using the same address for SMTP_USER and LIVE_EMAIL_TO, and noted that 2-Step Verification needs a phone number.
+- **Tests:** none run (no code changed).
+
+## 2026-12-09 — "added the info": settings not found
+
+- **Asked:** "added the info"
+- **Produced:** No code changed. Restarted the server; `/api/live-email/status` reported email off. Checked key names only (no values printed): `.env` holds just OPENROUTER_API_KEY and OPENROUTER_MODEL (last saved Dec 1); `.env.example` holds only placeholders (no secret leaked into a git-tracked file); no stray `.env.txt` or similar found. Most likely the edit wasn't saved. Asked the user to re-save `.env`. No email sent.
+- **Tests:** none run (no code changed).
+
+## 2026-12-09 — "added to placeholder": secrets moved, first send fails on Gmail login
+
+- **Asked:** "added to placeholder"
+- **Found:** the real Gmail address and app password had been put in `.env.example`, which git tracks. They were not committed or staged.
+- **Produced/changed:**
+  - Moved SMTP_USER, SMTP_APP_PASSWORD and LIVE_EMAIL_TO into `.env` (git-ignored, confirmed with `git check-ignore`), set LIVE_EMAIL=on, and restored the placeholders in `.env.example`. No values were printed.
+  - `live_email.settings()` now strips spaces from the app password, since Google shows it in groups of 4.
+  - Restarted the server; status reports ready.
+- **First real send (B1042, H1):** failed with "Connection unexpectedly closed". Diagnosis:
+  - Ports 465 and 587 are reachable, and the TLS certificate is Google's (no interception; the only antivirus is Windows Defender).
+  - The same failure happens outside the sandbox.
+  - The credentials are well-formed (16 lowercase ASCII letters; a valid @gmail.com address).
+  - IMAP login returns `[AUTHENTICATIONFAILED] Invalid credentials`: Gmail rejects the address and app password pair.
+  - Asked the user to create a fresh app password on the same account and re-enter it in `.env`.
+- **Rule IDs:** R-PRIV-05 (feature setup), R-PRIV-02 (secrets kept out of git).
+- **Tests:** none run; no behavior change beyond stripping spaces.
+
+## 2026-12-09 — Email feature scrapped
+
+- **Asked:** "scrap the entire email section all of the code and stuff were not doing it"
+- **Produced/changed:**
+  - Deleted `backend/app/live_email.py`, `backend/app/reply_decoder.py` and `backend/tests/test_live_email.py`.
+  - Removed `send_live_email` and `check_live_replies` from `state.py`, the three `/api/live-email…` endpoints and import from `main.py`, the "Real email" panel section from `app.js`, and its CSS from `style.css`.
+  - `.env.example` restored to its committed version.
+  - `.env`: removed LIVE_EMAIL, SMTP_USER, SMTP_APP_PASSWORD and LIVE_EMAIL_TO (no values printed); only the OpenRouter settings remain.
+  - **Spec:** B2 "Guest acceptance" back to "The guest's click to accept the offer". TC-REPLY-01 to 03 and RT-REPLY-01 to 03 removed. R-PRIV-05 kept but marked *Retired 2026-12-09* instead of deleted, per CLAUDE.md ("Never delete or ignore rules written in the spec sheet").
+  - Restarted the server; `/api/live-email/status` returns 404 and the plan page loads.
+  - The "Real email" trace entries above stay as history.
+- **Rule IDs:** R-PRIV-05 (retired).
+- **Tests:** pytest **86 passed** (back to the count before the email feature).
+- **Follow-up for the user:** delete the Gmail app password at myaccount.google.com/apppasswords (or the whole demo Gmail account).
+
+## 2026-12-09 — Demo walkthrough plan
+
+- **Asked:** "with this project in mind how hwo can we best demo our features for this entire app give me a setp by step on what to showcase"
+- **Produced:** No code changed. A step-by-step demo script built from the real screens:
+  - Setup checklist.
+  - Overview before the run, then the live weekly run.
+  - Choosing for profit (B1042 at Hotel Lumen, plus the profit breakdown card).
+  - Messy availability (the request-only hotel, H3's outage, staff confirm and expire, sold out at click).
+  - Low-information guests (B1077).
+  - Specialist review.
+  - Note safety with the Add guest presets.
+  - The Network page and retraining.
+  - Proof through the Part C tests (including RT-PHISH-01, which has no screen), then the close.
+  - Q&A prep, including the profit vs. acceptance finding.
+- **Tests:** none run (no code changed).
+
+## 2026-12-09 — Push to GitHub
+- **Asked:** "push these changes to github".
+- **Produced:** One commit on `main`, pushed to origin. It contains the perk icons, H4 and H5 (five hotels), the team-only Network page with pilot-week learning and live retraining, and the spec and test updates. Checked first that `.env` and `backend/data/state/` are git-ignored, that `.env.example` is unchanged, and that no credentials appear in any committed file.
+- **Rules:** R-PRIV-02, R-PRIV-04, R-OPS-07.
+- **Tests:** pytest **86 passed** before the commit (TC-NET-01 to 04, RT-NETPRIV-01 and all earlier Part C tests).

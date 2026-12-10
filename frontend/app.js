@@ -49,6 +49,7 @@ let overviewDirty = true;
 const ROUTES = {
   overview: { title: "Overview", sub: h => `How ${h.name}'s week looks, and what the plan is worth.` },
   plan: { title: "Weekly plan", sub: () => "Watch the agent take each guest through the rules, one at a time." },
+  network: { title: "Network", sub: () => "Our team only: how one shared model learns from every hotel, week by week." },
 };
 
 function currentRoute() {
@@ -64,6 +65,9 @@ function applyRoute() {
   document.querySelectorAll(".nav a").forEach(a => a.classList.toggle("active", a.dataset.route === route));
   document.getElementById("page-title").textContent = ROUTES[route].title;
   document.getElementById("page-sub").textContent = ROUTES[route].sub(currentHotel());
+  // The team view sits outside every hotel workspace (R-PRIV-04).
+  document.body.classList.toggle("team-view", route === "network");
+  if (route === "network") loadNetwork();
   if (route === "overview") loadOverview(hotelSelect.value, overviewDirty);
   if (route === "plan") renderPlanPage(null);
   hydrateCharts();
@@ -352,7 +356,7 @@ function renderNowCard(stagger) {
   el.innerHTML = `<div class="card-head"><div><h3 class="card-title">Now processing <button class="booking-link" data-open="${row.booking_id}">${row.booking_id}</button></h3>
       <div class="tchips">${traitChips(row.profile)}</div></div><div class="spacer"></div>${outcomePill(row.outcome)}</div>
     ${stepperHTML(row.timeline, stagger)}
-    ${d.perk ? `<div class="now-foot"><span class="perk-cell"><i style="background:${perkColor(d.perk)}"></i>${esc(perkName(d.perk))}</span>
+    ${d.perk ? `<div class="now-foot"><span class="perk-cell">${perkIcon(d.perk)}${esc(perkName(d.perk))}</span>
       <span class="muted">${esc(d.reason || "")}</span></div>` : ""}`;
   el.querySelector("[data-open]").onclick = () => openDetail(row.booking_id);
 }
@@ -366,7 +370,7 @@ function renderFeedCard() {
       return `<button class="feed-row ${i === 0 ? "new" : ""}" data-open="${r.booking_id}">
         <span class="feed-id">${r.booking_id}</span>
         <span class="feed-main"><span class="feed-seg">${esc(segmentLabel(r.profile.segment))}${r.added_live ? ' <span class="live-tag">Added live</span>' : ""}</span>
-          <span class="feed-perk">${d.perk ? `<i style="background:${perkColor(d.perk)}"></i>${esc(perkName(d.perk))}` : '<span class="muted">No perk</span>'}</span></span>
+          <span class="feed-perk">${d.perk ? `${perkIcon(d.perk)}${esc(perkName(d.perk))}` : '<span class="muted">No perk</span>'}</span></span>
         ${outcomePill(r.outcome)}
       </button>`;
     }).join("")}</div>` : lockedState("No activity yet", "Guests appear here as they're processed.")}`;
@@ -414,7 +418,7 @@ function renderSummary() {
     const label = TILE_LABELS[k] || perkLabel(k);
     const color = TILE_COLORS[k] || perkColor(k);
     return `<button class="tile ${activeFilter === k ? "active" : ""}" data-filter="${k}">
-      <span class="dot" style="background:${color}"></span>
+      ${TILE_LABELS[k] ? `<span class="dot" style="background:${color}"></span>` : perkIcon(k)}
       <span><div class="n">${v}</div><div class="label">${esc(label)}</div></span>
     </button>`;
   }).join("");
@@ -474,7 +478,7 @@ function renderRow(row) {
       perkCell = `<span class="muted">No offer</span>`;
     } else {
       const perkEntry = (row.eligible || []).find(p => p.perk === decision.perk) || {};
-      perkCell = `<span class="perk-cell"><i style="background:${perkColor(decision.perk)}"></i>${esc(perkLabel(decision.perk))}</span>` +
+      perkCell = `<span class="perk-cell">${perkIcon(decision.perk)}${esc(perkLabel(decision.perk))}</span>` +
         (decision.source === "segment_default" ? ' <span class="muted">(default)</span>' : "");
       priceCell = perkEntry.price ? `$${perkEntry.price}` : "";
       const expected = expectedProfitFor(row);
@@ -527,7 +531,7 @@ function compareTableRows(row, allowSwap) {
     const statusNote = p.status === "request_only" ? "request-only" : (p.open === false ? "full" : "");
     return `
       <tr class="${isChosen ? "chosen" : ""}">
-        <td><span class="perk-cell"><i style="background:${perkColor(p.perk)}"></i>${esc(p.short_name)}${isChosen ? " ★" : ""}</span></td>
+        <td><span class="perk-cell">${perkIcon(p.perk)}${esc(p.short_name)}${isChosen ? " ★" : ""}</span></td>
         <td>$${p.price}</td>
         <td>$${p.cost}</td>
         <td>$${profit}</td>
