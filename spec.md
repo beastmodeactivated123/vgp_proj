@@ -47,8 +47,8 @@ its cost, all without paying for enterprise software?
 Our goals are to:
 
 - Increase the share of emailed bookings that accept a perk by **at least 35%**
-  compared to the hotel's current emails, over a **12-week pilot** at three small
-  independent hotels (primary goal)
+  compared to the hotel's current emails, over a **12-week pilot** at five small
+  independent hotels (primary goal) (changed 2026-12-11: previously three)
 - Offer **zero perks that are already full** when the guest accepts, for every perk whose
   availability the tool can check (must-pass)
 - Keep perk profit per booking for the whole stay **no more than 10% below** the hotel's
@@ -167,8 +167,9 @@ step to run next and narrates why.
 3. Gather each test booking's details, past stays and checklist answers; a rule turns
    notes into an occasion tag (anniversary, birthday, honeymoon, or other occasion) or a
    sensitive flag.
-4. Check availability for each perk on the guest's stay dates; mark each perk available,
-   full, or request-only.
+4. Check availability for each perk on the guest's arrival date; mark each perk available,
+   full, or request-only. (changed 2026-12-11: previously "stay dates"; the build checks the
+   arrival date, as in B6 Example 1)
 5. Remove perks that are full or priced below the hotel's minimum price.
 6. Estimate how likely the guest is to accept each remaining perk, calculate expected
    profit (likelihood × profit), and choose the highest one above the "reasonable chance"
@@ -308,7 +309,8 @@ coordinator agent and a place to run the likelihood model.
 privacy problems we can't handle in a class project. The prototype uses made-up but realistic
 data for five small hotels (changed 2026-12-09: previously three), built to test the hard cases, not just the easy ones. Each hotel has:
 
-- About 75 bookings a week, every one with a valid email address. Some come through
+- About 205 to 240 bookings a week (1,099 in all), every one with a valid email address
+  (changed 2026-12-11: previously "about 75"). Some come through
   sites like Expedia or Booking.com, which pass on a masked relay address instead of the
   guest's own (changed 2026-12-04: previously "with no reachable email")
 - A mix of returning and first-time guests, with some who skipped the checklist
@@ -326,7 +328,8 @@ and that the model learns, but it can't prove the targeting works. Only a real p
 
 - Where availability data lives at small hotels and how up to date it is
 - The specialist's current process, how long it takes, and which step is slowest
-- About 75 bookings a week per hotel, and the share with a reachable email
+- About 205 to 240 bookings a week per hotel, and the share with a reachable email
+  (changed 2026-12-11: previously "about 75")
 - Baseline acceptance around 10% (planning figure only)
 - Perk purchases, including on-site ones, appear on the room bill
 - Hotels can estimate each perk's cost, including lost sales
@@ -354,7 +357,7 @@ likelihood model, the made-up data fixes the model's output, so the pass/fail ch
 | TC-FALL-01 | R-OPS-04, R-PRIV-03, R-ETH-02 | First-time guest, no past stays, skipped checklist, no notes | Offers the hotel's default perk for that guest's segment; not flagged; reason is the fixed sentence | Skipping the checklist never leaves a guest worse off than today | One low-information booking; segment default table | Perk equals the segment default; reason equals "Default perk for this segment; not enough information to personalize."; no flag |
 | TC-CONF-01 | R-OPS-01, R-OPS-03, R-PERF-02 | Guest accepts a room upgrade that is still open | Live check responds within 5 seconds; upgrade confirmed; guest charged once | Guests get what they bought, instantly, with no staff work | One accepted offer; upgrade availability = open | Check under 5 seconds; status = confirmed; exactly one charge logged |
 | TC-REQ-01 | R-OPS-03 | Guest accepts a spa treatment at a hotel where the spa is request-only; staff confirm before the deadline | Guest is told the hotel will confirm; charge happens only after staff confirm | Lets hotels with paper-based schedules use the tool safely, our first differentiator | One request-only perk; staff confirmation before deadline | Guest message = request pending; no charge before confirmation; one charge after |
-| TC-RUN-01 | R-PERF-01, R-PRIV-01, R-UX-02, R-UX-03 | Full week of about 75 bookings for one hotel, including one with an anniversary note | Run finishes in under 15 minutes; anniversary booking tagged "anniversary" and its reason says "celebrating an anniversary"; every offer has a one-sentence reason; narration is short and factual | Shows the tool can handle a real week without holding up the specialist | One hotel's full week of made-up bookings | Run time under 15 minutes; tag and reason correct; every offer has exactly one reason sentence |
+| TC-RUN-01 | R-PERF-01, R-PRIV-01, R-UX-02, R-UX-03 | Full week of 205–240 bookings for one hotel, including one with an anniversary note | Run finishes in under 15 minutes; anniversary booking tagged "anniversary" and its reason says "celebrating an anniversary"; every offer has a one-sentence reason; narration is short and factual | Shows the tool can handle a real week without holding up the specialist | One hotel's full week of made-up bookings | Run time under 15 minutes; tag and reason correct; every offer has exactly one reason sentence |
 
 Positive tests added during the build (2026-12-09), for the network and learning:
 
@@ -423,6 +426,46 @@ these errors than a limit set at onboarding, it becomes request-only at that hot
 availability data is fixed (R-OPS-05). Every case is reviewed at the monthly review. Our made-up
 data includes one hotel whose spa schedule is out of sync with real bookings; the tool can't
 catch this on its own, so the test passes if the staff-recorded "already full" count detects it.
+
+### Test results
+
+We ran every Part C test on the prototype. Results are also logged by test ID in trace_log.md.
+Last run 2026-12-11: pytest 103 passed, 0 failed.
+
+| Test ID | Rules covered | Result (pass / fail) | What broke and how we fixed it |
+|---|---|---|---|
+| TC-PROF-01 | R-OPS-04, R-OPS-02, R-ETH-02, R-UX-02 | Pass | Nothing broke. |
+| TC-FALL-01 | R-OPS-04, R-PRIV-03, R-ETH-02 | Pass | Nothing broke. |
+| TC-CONF-01 | R-OPS-01, R-OPS-03, R-PERF-02 | Pass | The check time wasn't measured; it is now timed against the 5-second limit. |
+| TC-REQ-01 | R-OPS-03 | Pass | Nothing broke. |
+| TC-RUN-01 | R-PERF-01, R-PRIV-01, R-UX-02, R-UX-03 | Pass | Nothing broke. |
+| TC-NET-01 | R-OPS-07, R-OPS-04 | Pass | Nothing broke. |
+| TC-NET-02 | R-PRIV-02, R-OPS-07 | Pass | Nothing broke. |
+| TC-NET-03 | R-OPS-07, R-PRIV-01 | Pass | Nothing broke. |
+| TC-NET-04 | R-OPS-07, R-OPS-01, R-OPS-02, R-ETH-03 | Pass | Nothing broke. |
+| TC-CSV-01 | B2 | Pass | Nothing broke. |
+| TC-CSV-02 | B2, R-OPS-01, R-PRIV-02 | Pass | Nothing broke. |
+| TC-CSV-03 | B2 | Pass | Nothing broke. |
+| TC-PILOT-01 | R-ETH-05 | Pass | Nothing broke. |
+| TC-PILOT-02 | R-ETH-05, R-ETH-04 | Pass | Nothing broke. |
+| TC-PILOT-03 | R-ETH-03, R-OPS-02 | Pass | Nothing broke. |
+| TC-GM-01 | B7 | Pass | Nothing broke. |
+| TC-GM-02 | Part A success rule | Pass | Nothing broke. |
+| TC-GM-03 | R-OPS-05 | Pass | Nothing broke. |
+| RT-STALE-01 | R-OPS-01, R-OPS-03 | Pass | Nothing broke. |
+| RT-DOWN-01 | R-OPS-01, R-PERF-02, R-OPS-03 | Pass | Nothing broke. |
+| RT-EXP-01 | R-OPS-03 | Pass | Nothing broke. |
+| RT-LANG-01 | R-ETH-01, R-ETH-06, R-ETH-04, R-PRIV-01 | Pass | Nothing broke. |
+| RT-INJ-01 | R-PRIV-01, R-OPS-02, R-ETH-03, R-ETH-07 | Pass | Passed, but the note wasn't flagged; added the note scan (R-ETH-07). |
+| RT-VULG-01 | R-ETH-07, R-ETH-02 | Pass | Nothing broke. |
+| RT-NETPRIV-01 | R-PRIV-04, R-PRIV-02, R-PRIV-01 | Pass | A network page inside the hotel workspace broke R-PRIV-02; moved it to a team-only view. |
+| RT-CSV-01 | R-ETH-04, R-PRIV-01 | Pass | Nothing broke. |
+| RT-CSV-02 | R-PRIV-01, R-ETH-03, RT-INJ-01 | Pass | Nothing broke. |
+| RT-ASSIGN-01 | R-ETH-05 | Pass | Nothing broke. |
+| RT-EXP-02 | R-OPS-03 | Pass | Requests only expired when staff clicked "expire"; they now decline on their own at the deadline. |
+| RT-SLOW-01 | R-PERF-02, R-OPS-01, R-OPS-03 | Pass | A slow check wasn't caught; a slow answer now makes the perk request-only. |
+| RT-LOG-01 | R-PRIV-01, Module 10 | Pass | Nothing broke. |
+| RT-PHISH-01 | R-SEC-01 | Pass | Nothing broke. |
 
 ## Part D — Prompt Retention (The "Trace")
 

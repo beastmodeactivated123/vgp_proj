@@ -1176,3 +1176,34 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced/changed:** Removed `Demo_Guide.pdf` (presentation walkthrough) and `mktg 4604_VG.pdf` (course assignment brief) from the repo. Committed them with the pending Overview live-refresh and profit card 3 fixes (`frontend/app.js`, `frontend/dashboard.js`) and pushed to origin/main. Left the remote branches `brand-tailorstay` and `spec-check` as they are.
 - **Rule IDs:** none.
 - **Tests:** not run (no code logic changed).
+
+## 2026-12-11 — Fill in the test results table
+- **Asked:** "can you fill in the test results table" / "if you cant do it how can we fill in the test result table".
+- **Produced/changed:** The results table isn't in `spec.md` or this file (it's likely in the team's spec doc), so ran the full suite and gave a paste-ready results table by Test ID. No code changed.
+- **Rule IDs:** all Part C rows (see spec.md Part C).
+- **Tests:** pytest **103 passed, 0 failed** (54 s, `.venv`). Every Part C ID passes: TC-PROF-01, TC-FALL-01, TC-CONF-01, TC-REQ-01, TC-RUN-01, TC-NET-01 to 04, TC-CSV-01 to 03, TC-PILOT-01 to 03, TC-GM-01 to 03, RT-STALE-01, RT-DOWN-01, RT-EXP-01, RT-LANG-01, RT-INJ-01, RT-VULG-01, RT-NETPRIV-01, RT-CSV-01, RT-CSV-02, RT-ASSIGN-01, RT-EXP-02, RT-SLOW-01, RT-LOG-01, RT-PHISH-01 (32/32).
+
+## 2026-12-11 — Spec PDF updated to match the final build
+- **Asked:** "can i give you our pdf spec sheet and can you the tests into the pdf" / "read through it and first tell me what tests need to be filled out if any need to be added or if anything in general needs to be added or changed to fit this final build" / "write into a new pdf keep the exact same format change only what needs to be changed and add only what needs to be added".
+- **Produced/changed:** New file `mktg 4604_VG - final build.pdf` (30 pages; the original `mktg 4604_VG.pdf` is untouched). Original pages are reused as exact vector copies; new tables use the same Arial 11, 1 pt borders and gray header row, and the pages from B5 on are re-flowed around them.
+  - Changed in place: B2 pooled history "used only to train" → "used to train" (R-PRIV-04); B4a step 4 "stay dates" → "arrival date" (matches the code); B8 "three" → "five" hotels and the bookings bullet (205 to 240 a week, every guest has a valid email, OTA guests have a masked relay address); TC-RUN-01 "about 75" → "205–240"; RT-INJ-01 rules + R-ETH-07.
+  - Added: "Rules added during the build" table (R-ETH-07, R-SEC-01, R-PRIV-04, R-OPS-07); 13 positive tests (TC-NET-01 to 04, TC-CSV-01 to 03, TC-PILOT-01 to 03, TC-GM-01 to 03) and 9 red-team tests (RT-VULG-01, RT-NETPRIV-01, RT-CSV-01, RT-CSV-02, RT-ASSIGN-01, RT-EXP-02, RT-SLOW-01, RT-LOG-01, RT-PHISH-01), text from spec.md; Test results table filled in for all 32 tests.
+  - Not changed: Part A pilot plan (three hotels, real pilot), the 75-bookings assumption (about real hotels), Part E (the prompt as used). R-PRIV-05 (retired) not added.
+- **Rule IDs:** R-PRIV-04, R-ETH-07, R-SEC-01, R-OPS-07, R-OPS-01.
+- **Tests:** results from today's run: pytest 103 passed, 0 failed; all 32 Part C IDs pass. Checked the PDF: every page rendered and viewed, no hidden or duplicated text, all original text present except the intended edits.
+
+## 2026-12-11 — Spec PDF: five hotels and booking counts everywhere
+- **Asked:** "can you change it to 5 hotels and how many bookings we have".
+- **Produced/changed:** `mktg 4604_VG - final build.pdf` rebuilt. Part A goal: "12-week pilot at three small independent hotels" → "five". B8 prototype bullet now gives the total: "About 205 to 240 bookings a week (1,099 in all)" (H1 240, H2 225, H3 220, H4 205, H5 209). B8 assumption "About 75 bookings a week per hotel" → "About 205 to 240". Part E ("Extend to three hotels at the end") left as the prompt that was used.
+- **Rule IDs:** none.
+- **Tests:** not re-run (document only). Checked the edited lines visually and by text extraction.
+
+## 2026-12-11 — Final check against the instructions
+- **Asked:** "so the spec sheet matches our current build and the trace is fully up to date is there anything we are missing or need to add according to the instructions".
+- **Checked:** CLAUDE.md steps 5–7 and spec Part D. Every B5 rule has code and at least one test, except R-PRIV-05 (retired). All 32 Part C tests name their Rule IDs.
+- **Gaps found and fixed:**
+  - `spec.md` (the copy Claude Code reads) didn't match the updated PDF. Synced it: Part A five hotels, B4a step 4 arrival date, B8 205 to 240 bookings (1,099 in all) in both places, TC-RUN-01 205–240. Each change is marked "(changed 2026-12-11: previously …)" so the before and after are on record (Part D). Added the filled-in "Test results" table for all 32 tests.
+  - 7 unit tests outside Part C had no Rule ID or module reference. Each now names its module and spec section (and R-UX-01 or R-PRIV-02 where a rule applies). No test logic changed.
+- **Not done (team's call):** Part D layer 2, the Trace document in the team's own words (Steering and Verification). Committing and pushing `trace_log.md`, `spec.md`, the test comments and the two PDFs.
+- **Rule IDs:** R-UX-01, R-PRIV-02, R-PRIV-05 (retired).
+- **Tests:** pytest **103 passed, 0 failed**. All Part C IDs pass (see the Test results table in spec.md).

@@ -19,7 +19,7 @@ def test_fill_template_matches_spec_b3_example_exactly():
     assert body == "Hi Jordan, make your Saturday arrival special with a room upgrade for $75."
 
 
-def test_fill_template_never_crashes_on_a_missing_field():
+def test_fill_template_never_crashes_on_a_missing_field():  # Module 8, R-UX-01: a rule fills blanks, never the model
     profile = {"arrival": "2026-12-12", "first_name": None}
     config = json.loads((DATA_DIR / "H1" / "config.json").read_text())
     perk_entry = next(p for p in config["perks"] if p["perk"] == "upgrade")
@@ -36,7 +36,7 @@ def test_urgency_word_flag_catches_false_scarcity_language():
     assert flag_urgency_words(templates["upgrade"]) == []
 
 
-def test_every_hotel_has_a_template_for_every_perk():
+def test_every_hotel_has_a_template_for_every_perk():  # Module 8, B2 email templates: one per perk
     for hotel_id in ["H1", "H2", "H3", "H4", "H5"]:
         config = json.loads((DATA_DIR / hotel_id / "config.json").read_text())
         templates = load_templates(hotel_id)

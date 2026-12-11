@@ -55,7 +55,7 @@ def test_overview_never_exposes_notes_names_or_emails(tmp_path, monkeypatch):  #
     assert body["plan"]["offers"] > 0
 
 
-def test_overview_has_no_plan_until_run(tmp_path, monkeypatch):  # "start with nothing offered"
+def test_overview_has_no_plan_until_run(tmp_path, monkeypatch):  # Module 7, B3 weekly summary: "start with nothing offered"
     monkeypatch.setattr(state, "STATE_DIR", tmp_path)
     assert client.get("/api/hotels/H1/plan").json() is None
     assert client.get("/api/hotels/H1/overview").json()["plan"] is None
@@ -71,7 +71,7 @@ def test_profit_choice_beats_easiest_yes(tmp_path, monkeypatch):  # R-OPS-04
         assert plan["total_expected_profit"] >= plan["easiest_yes_expected_profit"]
 
 
-def test_unknown_hotel_404():
+def test_unknown_hotel_404():  # Module 7; R-PRIV-02: only a known hotel's own workspace is served
     assert client.get("/api/hotels/ZZ/overview").status_code == 404
 
 

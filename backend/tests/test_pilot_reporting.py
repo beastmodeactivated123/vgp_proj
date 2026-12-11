@@ -223,7 +223,7 @@ def test_rt_log_01_pilot_log_has_every_event_and_no_guest_text():
                 assert secret not in text
 
 
-def test_time_entry_validation():
+def test_time_entry_validation():  # Module 10, B7 goal 4 (time per booking)
     with pytest.raises(ValueError):
         state.add_time_entry("H1", {"group": "both", "minutes": 5, "bookings": 1})
     with pytest.raises(ValueError):

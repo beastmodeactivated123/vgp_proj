@@ -100,7 +100,7 @@ def test_live_run_processes_every_guest_and_never_sends_flagged(temp_state):
     assert confirmed > 0 and declined > confirmed  # both happen; declines still the larger share
 
 
-def test_step_requires_a_started_run(temp_state):
+def test_step_requires_a_started_run(temp_state):  # Module 6, B4a: steps 3-7 run only inside a weekly run
     with pytest.raises(ValueError):
         state.step_run("H2", 1)
 

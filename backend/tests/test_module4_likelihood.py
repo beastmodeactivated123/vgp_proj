@@ -12,7 +12,7 @@ from app.likelihood import get_model
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
-def test_model_learns_segment_perk_affinity_not_just_global_average():
+def test_model_learns_segment_perk_affinity_not_just_global_average():  # Module 4, B2 pooled history
     model = get_model()
 
     couple_spa = model.predict("couple_weekend", ["spa_60"])["spa_60"]
@@ -24,7 +24,7 @@ def test_model_learns_segment_perk_affinity_not_just_global_average():
     assert business_wifi > business_spa * 5  # business travelers favor wifi, not spa
 
 
-def test_predictions_track_empirical_rates_within_a_fixed_hotel_catalog():
+def test_predictions_track_empirical_rates_within_a_fixed_hotel_catalog():  # Module 4, B2 pooled history
     """The neutral-context prediction (no signal, booked well ahead, flexible
     rate) tracks that pooled cell's empirical rate."""
     rows = json.loads((DATA_DIR / "pooled_acceptance_history.json").read_text())
