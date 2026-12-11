@@ -1072,3 +1072,24 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Asked:** "push the changes".
 - **Produced:** One commit on `main`, pushed to origin: CSV guest-list upload (`guest_csv.py`, `guestlist.js`, endpoints, the popup's Upload button), `backend/data/sample_guests.csv`, `Demo_Guide.pdf`, spec rows TC-CSV-01 to 03 and RT-CSV-01/02. Checked that `.env` is ignored and `.env.example` is unchanged.
 - **Tests:** pytest **91 passed** before the commit.
+
+## 2026-12-04 — Clone and run the server (Mac)
+
+- **Asked:** "Clone the github repo" then "run the server".
+- **Produced/changed:** Cloned the repo on a Mac. Created `.venv` with Python 3.13 and installed `requirements.txt`. Started uvicorn (`.venv/bin/python -m uvicorn app.main:app --app-dir backend --port 8000`). The site answers HTTP 200 at http://127.0.0.1:8000. No `.env` on this machine, so the coordinator uses its fallback narrator (no OpenRouter key). No code changed.
+- **Rule IDs:** none.
+- **Tests:** not run.
+
+## 2026-12-09 — Pull from GitHub, page failed to load, add API key
+
+- **Asked:** "pull the changes on github", "how to run the server", then why the page failed to load and whether it was the API key.
+- **Produced/changed:** Pulled 1097b2a (fast-forward) and kept both sides of the trace_log.md conflict. The page failed to load because no server was listening on port 8000, not because of the API key (the coordinator has a fallback narrator). Created a git-ignored `.env` with the OpenRouter key and model, then restarted uvicorn. The site answers HTTP 200 at http://127.0.0.1:8000. No code changed.
+- **Rule IDs:** R-PRIV-04 (secret kept out of git).
+- **Tests:** not run.
+
+## 2026-12-10 — Pull from main and run the server
+
+- **Asked:** "pull from main", then "run the server".
+- **Produced/changed:** Pulled 58ccf93 (fast-forward: CSV guest-list upload, sample CSV, demo guide PDF) and kept both sides of the trace_log.md conflict. Started uvicorn on port 8000 with the `.env` key; the site answers HTTP 200 at http://127.0.0.1:8000. No code changed.
+- **Rule IDs:** none.
+- **Tests:** not run.
