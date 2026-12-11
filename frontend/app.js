@@ -115,6 +115,7 @@ async function loadPlan(hotelId) {
 function markChanged() {
   overviewDirty = true;
   updateNavCount();
+  refreshOverviewSoon();
 }
 
 function updateNavCount() {

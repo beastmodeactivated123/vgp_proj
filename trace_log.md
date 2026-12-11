@@ -1118,3 +1118,61 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced/changed:** `frontend/index.html`: title and sidebar renamed from "Perk Studio" to TailorStay, tagline "Tailored perks for every stay", luggage-tag logo with stitched "T" as an inline SVG (sidebar and favicon), fonts switched to Cormorant Garamond (headings) and Rubik (body). `frontend/style.css`: brand palette tokens added (Evergreen Slate #1F2A2E, Tailor Teal #2F6F6A, Sea Glass #9CCFC0, Deep Pine #24564F, Linen #F7F3EC, Sand #EDE5D8); surfaces, ink, brand, hero gradient, banner, shadows and lavender/cool-gray tints mapped to them; page and card titles use the heading font. `frontend/dashboard.js`: request-only stripe swatch matched to the new warm stripe. Chart series and sequential palettes and status colors left unchanged. Checked with a headless Chrome screenshot.
 - **Rule IDs:** none (visual only; no guest-facing email text changed, R-UX-01).
 - **Tests:** pytest 103 passed.
+
+## 2026-12-11 — Pull from main
+- **Asked:** "git pull".
+- **Produced/changed:** Fast-forwarded main 58ccf93 → 38989f3 (pilot group assignment and GM report, modules 2 and 10; TailorStay branding). New remote branches: `brand-tailorstay`, `spec-check`. No code changed locally.
+- **Rule IDs:** none.
+- **Tests:** not run.
+
+## 2026-12-11 — Updated demo guide PDF
+- **Asked:** "give me the full pdf walkthrough of how to demo every feature".
+- **Produced/changed:** Rewrote `Demo_Guide.pdf` (5 pages, 13 parts, about 20–25 min) in TailorStay branding. New parts: pilot mode (test/comparison split, comparison rows locked against swaps, staff refund) and the GM report (four goals, logging time for G4, "Jump 25 h" request expiry, pilot log CSV). Also added: all 5 hotels by name, every Add guest preset, a Q&A box and a feature-to-module map. Test count updated to 103. Checked every button label against the frontend code, and ran a pilot week for H1 through the API on a throwaway state folder: G1 Fail (+30.0% vs +35% target), G2 Pass, G3 Pass, G4 Not enough data until time is logged, then Pass; verdict Fail. The guide tells presenters how to explain the Fail.
+- **Rule IDs:** R-ETH-05, R-OPS-01, R-OPS-03, R-OPS-05, R-PERF-02, R-PRIV-01–04, R-ETH-02–04, R-UX-01–02 (referenced in the guide; no code changed).
+- **Tests:** pytest 103 passed.
+
+## 2026-12-11 — Start the site
+- **Asked:** "start the site up".
+- **Produced/changed:** Started uvicorn on port 8000 from `backend`; the site answers HTTP 200 at http://127.0.0.1:8000. No code changed.
+- **Rule IDs:** none.
+- **Tests:** not run.
+
+## 2026-12-11 — Reset the site
+- **Asked:** "reset the wesbite".
+- **Produced/changed:** Stopped and restarted uvicorn on port 8000. Startup runs `state.clear_all_state()`, which deletes every saved plan and uploaded guest list in `backend/data/state/`, so all hotels start empty with the sample bookings. No code changed.
+- **Rule IDs:** none.
+- **Tests:** not run.
+
+## 2026-12-11 — Overview numbers update live during a run
+- **Asked:** "for the cards on all of the overview page make sure the 4 medium numbers (total expected profit, if we offered the most likely, the difference, and the profit from accepted offers) are all updating in real time like the small text underneath".
+- **Found:** with the live run going, the Overview page was drawn once when opened and never refreshed: all four numbers and their small text stayed frozen until you left the page and came back (reproduced in headless Edge: values identical over 9 s while the run advanced).
+- **Produced/changed:** `frontend/app.js` `markChanged()` now calls `refreshOverviewSoon()`. `frontend/dashboard.js`: `refreshOverviewSoon()` re-fetches the overview at most about once per 0.8 s while the Overview is on screen; `loadOverview` skips the redraw when nothing changed and keeps the scroll position and any card switched to Table view. This covers every plan change (live run steps, guest answers, staff confirms, refunds, expiries), and every card on the page (hero, stat cards, profit breakdown, offer mix, choice mix, review queue). No backend or rule logic changed.
+- **Checked:** headless Edge against an isolated test server (port 8001, scratch data folder, so the running site's data was untouched): over 9 s the four numbers went $61.07/$41.80/+$19.27/$60.00 → $168.64/$137.08/+$31.56/$120.00, matching the text underneath and the hero's "6 of 240 guests"; the Offer mix card stayed in Table view, scroll stayed at 400 px, no page errors.
+- **Rule IDs:** R-OPS-04 (the difference card), R-OPS-03 (confirmed vs awaiting staff); display only.
+- **Tests:** not re-run (frontend-only change; backend suite last passed 103/103 today).
+
+## 2026-12-11 — Restart the site (live Overview not visible)
+- **Asked:** "restart the website i dont see it updating".
+- **Produced/changed:** Restarted uvicorn on port 8000 (all hotels reset to empty). Confirmed the server now serves the new `app.js` and `dashboard.js` (both contain `refreshOverviewSoon`, version tag 1796991841). No code changed.
+- **Rule IDs:** none.
+- **Tests:** not run.
+
+## 2026-12-11 — Fallback perk question; profit card 3 matched to its text
+- **Asked:** "what is the basic perk we offer if there is no fallback also double check the cards for profit from expected offers still doesnt match small text".
+- **Answered (fallback):** there is no single hotel-wide basic perk. Per R-OPS-04 / `profit_choice.choose_perk`: a low-information guest (no checklist, no occasion tag from notes) gets the hotel's **segment default** (Hotel Lumen: couple weekend spa_60, couple weekday dinner_for_two, family weekend early_checkin, family weekday late_checkout, solo weekend dinner_for_two, solo weekday late_checkout, group weekend dinner_for_two, group weekday late_checkout, business wifi_premium). If that default isn't eligible, or no perk clears the reasonable-chance threshold, the guest gets **no offer**. In pilot mode only, the comparison group gets the hotel's `usual_offer` (Lumen: upgrade).
+- **Found (cards):** the four numbers already matched their arithmetic on the live site (H1: $3,721.63 / $2,857.61 / +$864.02 / $2,479.00 = $1,923 confirmed + $556 awaiting). But card 3's big number included the $556 awaiting staff while its own text said "Only confirmed profit counts as earned", and the hero showed confirmed profit as $1,923.
+- **Produced/changed:** `frontend/dashboard.js` `profitBreakdownCard`: card 3's big number is now confirmed profit only; the small text reads "Earned from N confirmed perks. Another $X from M accepted requests is added once staff confirm (R-OPS-03)." Removed the unused `acceptedTotal`. Checked on the live site in headless Edge: card 3 shows $1,923.00, matching the hero's Confirmed profit; no page errors.
+- **Rule IDs:** R-OPS-04, R-OPS-03, R-ETH-05 (pilot usual offer).
+- **Tests:** not re-run (frontend-only change).
+
+## 2026-12-11 — Restart the site
+- **Asked:** "restart the site".
+- **Produced/changed:** Restarted uvicorn on port 8000; all hotels reset to empty. Confirmed it serves the updated `dashboard.js` (card 3 "Earned from…" text). No code changed.
+- **Rule IDs:** none.
+- **Tests:** not run.
+
+## 2026-12-11 — Clean up for final submission and push
+- **Asked:** "can you get rid of the presentation walkthrough pdf anything else that doesnt need to be in the final submission confirm with me before you delete and then push" / "get rid of what you said we should and push it".
+- **Produced/changed:** Removed `Demo_Guide.pdf` (presentation walkthrough) and `mktg 4604_VG.pdf` (course assignment brief) from the repo. Committed them with the pending Overview live-refresh and profit card 3 fixes (`frontend/app.js`, `frontend/dashboard.js`) and pushed to origin/main. Left the remote branches `brand-tailorstay` and `spec-check` as they are.
+- **Rule IDs:** none.
+- **Tests:** not run (no code logic changed).

@@ -52,9 +52,34 @@ async function loadOverview(hotelId, force) {
   if (!dashboardCache.overview) grid.innerHTML = `<div class="card span-12"><div class="spinner">Loading overview…</div></div>`;
   const data = await (await fetch(`/api/hotels/${hotelId}/overview`)).json();
   if (hotelId !== hotelSelect.value) return; // user switched hotels mid-load
+  const prev = dashboardCache.overview;
   dashboardCache.overview = data;
   overviewDirty = false;
+  if (prev && prev.hotel.hotel_id === hotelId && JSON.stringify(prev) === JSON.stringify(data)) return;
+  // Redraw in place: keep the scroll position and any cards switched to Table view.
+  const tableTitles = [...grid.querySelectorAll(".card")]
+    .filter(c => c.querySelector(".card-table") && !c.querySelector(".card-table").hidden)
+    .map(c => c.querySelector(".card-title").textContent);
+  const scrollY = window.scrollY;
   renderOverview(data);
+  grid.querySelectorAll(".card").forEach(c => {
+    if (tableTitles.includes(c.querySelector(".card-title")?.textContent)) c.querySelector("[data-table-toggle]")?.click();
+  });
+  window.scrollTo(0, scrollY);
+}
+
+// Keep the Overview live: whenever the plan changes (live run, staff confirm,
+// guest answer), re-fetch it at most about once a second while it's on screen.
+let overviewRefreshTimer = null;
+function refreshOverviewSoon() {
+  if (currentRoute() !== "overview" || overviewRefreshTimer) return;
+  overviewRefreshTimer = setTimeout(async () => {
+    try {
+      if (currentRoute() === "overview") await loadOverview(hotelSelect.value, true);
+    } finally {
+      overviewRefreshTimer = null;
+    }
+  }, 800);
 }
 
 function renderOverview(d) {
@@ -193,7 +218,6 @@ function profitBreakdownCard(plan) {
   const accepted = Object.entries(plan.accepted_by_perk || {})
     .map(([perk, a]) => ({ perk, ...a, total: a.confirmed_profit + a.pending_profit }))
     .sort((a, b) => b.total - a.total);
-  const acceptedTotal = plan.confirmed_profit + plan.pending_profit;
   const o = plan.outcomes || {};
   const answered = (o.confirmed || 0) + (o.pending || 0) + (o.declined || 0) + (o.sold_out || 0) + (o.expired || 0);
   const col = (k, v, s, cls = "") => `<div class="pb-col ${cls}"><span class="k">${k}</span><b>${v}</b><span class="s">${s}</span></div>`;
@@ -205,8 +229,8 @@ function profitBreakdownCard(plan) {
         `Same guests, same eligible perks, same threshold; only the pick changes. Profit-ranking picked a different perk for ${num(plan.changed_by_profit)} of ${num(plan.model_ranked_offers)} model-ranked offers.`)}
       ${col("Difference (1 − 2)", `${uplift >= 0 ? "+" : "−"}${money(Math.abs(uplift), 2)}`,
         "Expected profit gained by ranking on profit instead of on the easiest yes (R-OPS-04).", uplift >= 0 ? "good" : "bad")}
-      ${col("3 · Profit from accepted offers", money(acceptedTotal, 2),
-        `${money(plan.confirmed_profit, 2)} confirmed (${num(o.confirmed || 0)}) + ${money(plan.pending_profit, 2)} awaiting staff (${num(plan.pending_count)}). Only confirmed profit counts as earned.`)}
+      ${col("3 · Profit from accepted offers", money(plan.confirmed_profit, 2),
+        `Earned from ${num(o.confirmed || 0)} confirmed perk${o.confirmed === 1 ? "" : "s"}. Another ${money(plan.pending_profit, 2)} from ${num(plan.pending_count)} accepted request${plan.pending_count === 1 ? "" : "s"} is added once staff confirm (R-OPS-03).`)}
     </div>
     <div class="section-title">Accepted offers by perk</div>
     ${accepted.length ? `<table class="compare-table pb-table">
