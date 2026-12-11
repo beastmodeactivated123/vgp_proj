@@ -1093,3 +1093,21 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Produced/changed:** Pulled 58ccf93 (fast-forward: CSV guest-list upload, sample CSV, demo guide PDF) and kept both sides of the trace_log.md conflict. Started uvicorn on port 8000 with the `.env` key; the site answers HTTP 200 at http://127.0.0.1:8000. No code changed.
 - **Rule IDs:** none.
 - **Tests:** not run.
+## 2026-12-10 — Spec check: every input, output, module, rule and test
+- **Asked:** "make sure our system has all the functionality we wrote in the spec sheet" (spec PDF `mktg_4604_VG_6.pdf` attached).
+- **Checked against the spec:** B2 inputs, B3 outputs, B4a steps 0–11, B4b modules 1–10, every B5 rule, and every Part C test. Already built and passing: modules 1 and 3–9, R-OPS-01/02/04/05, R-PRIV-01/02/03, R-ETH-01/02/03/04/06, R-UX-01–04, R-PERF-01, and TC-PROF-01, TC-FALL-01, TC-CONF-01, TC-REQ-01, TC-RUN-01, RT-STALE-01, RT-DOWN-01, RT-EXP-01, RT-LANG-01, RT-INJ-01.
+- **Gaps found and fixed:**
+  - **Module 2 / R-ETH-05 (missing):** new `app/groups.py`. Pilot mode splits bookings at random within the hotel (seeded by pilot seed + hotel + booking ID only). The comparison group gets the hotel's usual single perk (`usual_offer` added to each hotel's config: H1 upgrade, H2 early check-in, H3 late checkout, H4 upgrade, H5 late checkout) at the catalog price. A failed assignment gets the usual email, is left out of both groups, and is logged with its channel. `pipeline.process_booking` takes the group; `run_weekly_plan` / `start_run` take `pilot`.
+  - **Module 10 (missing):** new `app/reporting.py`. Pilot and trace log (one CSV row per event: offer, availability removal, email, accept/decline, live check with seconds, confirm, staff request, expiry, refund with reason, time entry; booking IDs only). GM report compares test vs comparison on the four goals with the pre-set success rule (all four must pass), counts no-offer bookings in the acceptance denominator, excludes warm-up weeks from time, and lists monitoring metrics and assignment failures by channel.
+  - **Staff refund notes (Part C detection):** `acceptance.record_refund`; an "already full" refund counts against the zero goal and toward R-OPS-05.
+  - **Specialist time entries (goal 4):** `state.add_time_entry`.
+  - **R-OPS-03 automatic expiry:** requests past the deadline now decline on their own (`state.expire_overdue`, run when the plan, overview, report or log is read, and before each live step). Before, they only expired if someone clicked "Let request expire".
+  - **R-PERF-02 real timeout:** `acceptance.live_availability_lookup` times the live check against `availability_check_timeout_seconds` (5 s; the setting existed but wasn't used). A slow answer makes the perk request-only. The check time is stored on the result.
+  - **API:** `?pilot=true` on run/start and run; `POST /bookings/{id}/refund`; `POST /time-entries`; `POST /requests/expire-overdue?as_of=`; `GET /gm-report`; `GET /pilot-log.csv`.
+  - **Frontend:** "Pilot mode" checkbox on the run panel; new **GM report** page (`report.js`); "Staff refund" with a reason on confirmed bookings; pilot-group badge and timeline step; "Refunded by staff" outcome.
+  - **spec.md:** added TC-PILOT-01 to 03, TC-GM-01 to 03, RT-ASSIGN-01, RT-EXP-02, RT-SLOW-01, RT-LOG-01.
+- **Rules:** R-ETH-05, R-OPS-03, R-OPS-05, R-PERF-02, R-PRIV-01, R-PRIV-02, R-ETH-03, R-OPS-02.
+- **Tests:** pytest **103 passed** (91 + 12 new in `tests/test_pilot_reporting.py`): TC-PILOT-01, TC-PILOT-02, TC-PILOT-03, TC-GM-01, TC-GM-02, TC-GM-03, RT-ASSIGN-01, RT-EXP-02, RT-SLOW-01, TC-CONF-01 (timing), RT-LOG-01, plus time-entry validation.
+- **Checks:** ran a pilot week for H1 in headless Chromium: plan page, refund, GM report, time entry and "jump 25 h" all worked with no script errors.
+- **Not verified:** LLM narration through OpenRouter (the build sandbox can't reach openrouter.ai); the rule-based narrator fallback ran fine.
+- **Open item for the team:** B4a step 4 says to check availability "on the guest's stay dates"; the code checks the arrival date only. Left as is because B6 Example 1 is written around the arrival day; decide whether multi-night stays should check every night.

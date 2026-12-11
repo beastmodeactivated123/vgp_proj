@@ -461,7 +461,7 @@ button { font-family: inherit; }
 .pill.status-unreachable, .pill.status-no_offer { background: #eef0f5; color: var(--ink-2); }
 .pill.status-offered { background: var(--brand-wash); color: var(--brand-ink); }
 
-button.small {
+button.small, select.small {
   font-size: 12.5px; padding: 7px 12px; border-radius: 10px;
   border: 1px solid var(--hairline); background: var(--surface); cursor: pointer; margin: 2px;
   color: var(--ink); font-weight: 600;
@@ -768,3 +768,12 @@ body.team-view .workspace { opacity: .45; pointer-events: none; }
 .upload-msg.err { color: #b42318; }
 .upload-msg.err ul { margin: 6px 0 0; padding-left: 18px; }
 body.team-view #upload-guests-btn { display: none; }
+
+/* GM report (Module 10) and pilot mode (Module 2) */
+.pilot-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-right: 6px; cursor: pointer; }
+.time-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; margin-top: 16px; }
+.time-form .section-title { width: 100%; margin: 0; }
+.time-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.time-form input, .time-form select { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--hairline); border-radius: 8px; width: 140px; background: var(--surface); }
+.time-form .btn-primary { padding: 8px 16px; }
+#view-report a.btn-ghost { text-decoration: none; color: inherit; }

@@ -45,5 +45,11 @@
     "group_weekend": "dinner_for_two",
     "group_weekday": "late_checkout",
     "business": "wifi_premium"
+  },
+  "usual_offer": "late_checkout",
+  "pilot": {
+    "test_share": 0.5,
+    "seed": "pilot-2026",
+    "warmup_weeks": 2
   }
 }

@@ -21,7 +21,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .acceptance import simulate_accept, simulate_decline
+from .acceptance import record_refund, resolve_staff_confirmation, simulate_accept, simulate_decline
+from . import reporting
+from .groups import GROUP_UNASSIGNED, assign_group
 from . import network
 from .coordinator import run_coordinator
 from .intake import build_guest_profile, is_valid_email, scan_note
@@ -156,6 +158,7 @@ def _new_row(result: dict, raw_booking: dict, config: dict, added_live: bool = F
         "acceptance": None,
         "email": None,
         "added_live": added_live,
+        "group": result.get("group"),  # pilot group (Module 2); None outside a pilot
         # What the note rule found, for the specialist's screen only. Never
         # part of the profile, never sent to a model (R-PRIV-01, R-ETH-07).
         "note_scan": scan_note(raw_booking.get("note_text")),
@@ -174,21 +177,72 @@ def _empty_state(hotel_id: str, previous: dict | None) -> dict:
         "forced_request_only": previous["forced_request_only"] if previous else [],
         "run": {"mode": "batch", "queue": [], "cursor": 0, "total": 0},
         "added_seq": previous.get("added_seq", 0) if previous else 0,
+        # Module 10: the pilot log and time entries carry over between runs.
+        "log": previous.get("log", []) if previous else [],
+        "time_entries": previous.get("time_entries", []) if previous else [],
+        "pilot": {"enabled": False},
     }
 
 
+def _pilot_settings(config: dict, enabled: bool) -> dict:
+    cfg = config.get("pilot") or {}
+    return {"enabled": bool(enabled), "seed": cfg.get("seed", "pilot"), "test_share": cfg.get("test_share", 0.5)}
+
+
+def _group_for(state: dict, hotel_id: str, raw_booking: dict) -> str | None:
+    """Module 2 (pilot only): random test/comparison split within the hotel.
+    A failure gets the usual email, is left out of results, and is logged
+    with its channel (R-ETH-05)."""
+    pilot = state.get("pilot") or {}
+    if not pilot.get("enabled"):
+        return None
+    result = assign_group(hotel_id, raw_booking, pilot)
+    if result["group"] == GROUP_UNASSIGNED:
+        reporting.log_event(state, "assignment_failed", booking_id=raw_booking.get("booking_id", ""),
+                            group=GROUP_UNASSIGNED, channel=result["channel"], rule="R-ETH-05",
+                            detail=result["error"])
+    return result["group"]
+
+
+def _log_planned(state: dict, row: dict) -> None:
+    if row["status"] == "unreachable":
+        reporting.log_event(state, "unreachable", row, rule="B2", detail="no reachable email; skipped")
+        return
+    for r in row.get("removed", []):
+        reporting.log_event(state, "checked_full", row, perk=r["perk"], rule=r["rule"], detail=r["why"])
+    d = row["decision"] or {}
+    reporting.log_event(state, "offer_planned" if d.get("perk") else "no_offer", row, perk=d.get("perk") or "",
+                        status=d.get("status", ""), rule="R-OPS-04", detail=d.get("source", ""))
+    if row.get("flags"):
+        reporting.log_event(state, "flagged", row, perk=d.get("perk") or "", rule="R-ETH-01",
+                            detail=";".join(row["flags"]))
+
+
+def _log_sent(state: dict, row: dict) -> None:
+    email = row.get("email") or {}
+    if email.get("error"):
+        reporting.log_event(state, "email_blocked", row, perk=row["decision"].get("perk"), detail=email["error"][:120])
+    elif email:
+        reporting.log_event(state, "email_sent", row, perk=row["decision"].get("perk"), rule="R-UX-01")
+
+
 @_locked
-def run_weekly_plan(hotel_id: str) -> dict:
-    """Module 3/4/5 for every booking, Module 7's flags, all at once (no sends)."""
+def run_weekly_plan(hotel_id: str, pilot: bool = False) -> dict:
+    """Module 3/4/5 for every booking, Module 7's flags, all at once (no sends).
+    `pilot` turns on Module 2's test/comparison split."""
     config, bookings = _load_hotel_data(hotel_id)
     state = _empty_state(hotel_id, load_state(hotel_id))
+    state["pilot"] = _pilot_settings(config, pilot)
     forced = set(state["forced_request_only"])
     # R-OPS-07: retrain on new guest answers between runs, never during one.
     model_version = network.retrain_if_new()["live_included"]
     model = get_model(model_version)
     for raw_booking in bookings:
-        result = process_booking(raw_booking, config, state["availability"], forced, model)
-        state["rows"][result["booking_id"]] = _new_row(result, raw_booking, config)
+        group = _group_for(state, hotel_id, raw_booking)
+        result = process_booking(raw_booking, config, state["availability"], forced, model, group)
+        row = _new_row(result, raw_booking, config)
+        _log_planned(state, row)
+        state["rows"][result["booking_id"]] = row
     state["run"] = {"mode": "batch", "queue": [], "cursor": len(bookings), "total": len(bookings),
                     "model_live_included": model_version}
     save_state(hotel_id, state)
@@ -205,11 +259,13 @@ def get_or_run_plan(hotel_id: str) -> dict:
 # ---------------------------------------------------------------------------
 
 @_locked
-def start_run(hotel_id: str) -> dict:
-    """Reset to an empty plan and queue every booking. Guests added live are kept."""
-    _, bookings = _load_hotel_data(hotel_id)
+def start_run(hotel_id: str, pilot: bool = False) -> dict:
+    """Reset to an empty plan and queue every booking. Guests added live are kept.
+    `pilot` turns on Module 2's test/comparison split."""
+    config, bookings = _load_hotel_data(hotel_id)
     previous = load_state(hotel_id)
     state = _empty_state(hotel_id, previous)
+    state["pilot"] = _pilot_settings(config, pilot)
     if previous:
         for bid, row in previous["rows"].items():
             if row.get("added_live"):
@@ -229,12 +285,20 @@ def _record_acceptance(state: dict, row: dict, config: dict, result: dict) -> No
     one perk this week makes that perk request-only at this hotel."""
     row["acceptance"] = result
     if result.get("stale"):
-        perk_id = result["perk"]
-        counts = state["oversell_counts"]
-        counts[perk_id] = counts.get(perk_id, 0) + 1
-        if counts[perk_id] > config["thresholds"]["oversell_limit_per_perk_per_week"]:
-            state["forced_request_only"] = sorted(set(state["forced_request_only"]) | {perk_id})
-            result["forced_request_only_now"] = True
+        _count_already_full(state, config, result["perk"], result)
+
+
+def _count_already_full(state: dict, config: dict, perk_id: str, result: dict) -> None:
+    """R-OPS-05: more "already full" errors than the onboarding limit makes
+    the perk request-only at this hotel until its data is fixed."""
+    counts = state["oversell_counts"]
+    counts[perk_id] = counts.get(perk_id, 0) + 1
+    if counts[perk_id] > config["thresholds"]["oversell_limit_per_perk_per_week"]:
+        if perk_id not in state["forced_request_only"]:
+            reporting.log_event(state, "perk_forced_request_only", booking_id="", perk=perk_id, rule="R-OPS-05",
+                                detail=f"{counts[perk_id]} already-full errors this week")
+        state["forced_request_only"] = sorted(set(state["forced_request_only"]) | {perk_id})
+        result["forced_request_only_now"] = True
 
 
 def _send(row: dict, config: dict, templates: dict) -> None:
@@ -251,12 +315,22 @@ def _send(row: dict, config: dict, templates: dict) -> None:
 def _respond(hotel_id: str, state: dict, row: dict, config: dict, accepts: bool) -> None:
     # Every answer teaches the network, as an anonymized cell (R-OPS-07, R-PRIV-02).
     network.record_live_outcome(hotel_id, row["profile"], row["decision"]["perk"], accepts)
+    perk = row["decision"]["perk"]
     if accepts:
+        reporting.log_event(state, "guest_accepted", row, perk=perk)
         result = simulate_accept(row["raw_booking"], row["profile"], row["decision"], config,
                                  state["availability"], set(state["forced_request_only"]))
         _record_acceptance(state, row, config, result)
+        event = {"confirmed": "confirmed_charged", "unavailable": "no_longer_available",
+                 "request_pending": "request_sent_to_staff"}.get(result["status"], result["status"])
+        rule = result.get("rule") or {"confirmed_charged": "R-OPS-03", "no_longer_available": "R-OPS-01",
+                                      "request_sent_to_staff": "R-OPS-03"}.get(event, "")
+        reporting.log_event(state, event, row, perk=perk, status=result["status"], rule=rule,
+                            seconds=result.get("check_seconds", ""),
+                            detail="live check timed out" if result.get("check_timed_out") else "")
     else:
         row["acceptance"] = simulate_decline(row["decision"])
+        reporting.log_event(state, "guest_declined", row, perk=perk, rule="R-OPS-03")
 
 
 @_locked
@@ -265,6 +339,7 @@ def step_run(hotel_id: str, count: int = 1) -> dict:
     state = load_state(hotel_id)
     if state is None or state["run"].get("mode") != "live":
         raise ValueError("no live run in progress; start one first")
+    _expire_overdue(state, None)
     config, bookings = _load_hotel_data(hotel_id)
     by_id = {b["booking_id"]: b for b in bookings}
     templates = load_templates(hotel_id)
@@ -276,11 +351,14 @@ def step_run(hotel_id: str, count: int = 1) -> dict:
         raw = by_id[run["queue"][run["cursor"]]]
         run["cursor"] += 1
         count -= 1
-        result = process_booking(raw, config, state["availability"], set(state["forced_request_only"]), model)
+        group = _group_for(state, hotel_id, raw)
+        result = process_booking(raw, config, state["availability"], set(state["forced_request_only"]), model, group)
         row = _new_row(result, raw, config)
+        _log_planned(state, row)
         # Flagged bookings wait for the specialist (R-ETH-01); nothing is sent.
         if row["outcome"] == "ready":
             _send(row, config, templates)
+            _log_sent(state, row)
             if row["email"] and not row["email"].get("error"):
                 _respond(hotel_id, state, row, config, simulated_guest_accepts(hotel_id, row))
         _finish_row(row, config)
@@ -396,6 +474,8 @@ def set_review(hotel_id: str, booking_id: str, approved: bool, override_perk: st
             "expected_profit": round(likelihood * profit, 4) if likelihood is not None else None,
             "reason": "Perk changed by the specialist during review.",
         }
+    reporting.log_event(state, "specialist_review", row, perk=row["decision"].get("perk") or "",
+                        rule="R-ETH-01", detail=f"approved={approved}" + (f";override={override_perk}" if override_perk else ""))
     _finish_row(row, config)
     save_state(hotel_id, state)
     return row
@@ -422,6 +502,7 @@ def send_email(hotel_id: str, booking_id: str) -> dict:
     if row["flags"] and not row["review"].get("approved"):
         row["review"] = {**row["review"], "approved": True}
     _send(row, config, load_templates(hotel_id))
+    _log_sent(state, row)
     _finish_row(row, config)
     save_state(hotel_id, state)
     return row
@@ -440,6 +521,7 @@ def respond(hotel_id: str, booking_id: str, action: str) -> dict:
         if row["flags"] and not row["review"].get("approved"):
             row["review"] = {**row["review"], "approved": True}
         _send(row, config, load_templates(hotel_id))
+        _log_sent(state, row)
         if row["email"].get("error"):
             # No email went out, so there's nothing the guest could answer.
             _finish_row(row, config)
@@ -463,12 +545,109 @@ def accept_booking(hotel_id: str, booking_id: str) -> dict:
 
 @_locked
 def resolve_staff_task(hotel_id: str, booking_id: str, confirmed_by_staff: bool) -> dict:
-    from .acceptance import resolve_staff_confirmation
-
     state, row, config = _get(hotel_id, booking_id)
-    if not row.get("acceptance") or not row["acceptance"].get("staff_task"):
+    if not row.get("acceptance") or not row["acceptance"].get("staff_task") \
+            or row["acceptance"].get("status") != "request_pending":
         raise ValueError("no pending staff task for this booking")
     row["acceptance"] = resolve_staff_confirmation(row["acceptance"], confirmed_by_staff)
+    status = row["acceptance"]["status"]
+    reporting.log_event(state, "staff_confirmed" if status == "confirmed" else "request_declined", row,
+                        perk=row["acceptance"].get("perk"), status=status, rule="R-OPS-03")
     _finish_row(row, config)
     save_state(hotel_id, state)
     return row
+
+
+# ---------------------------------------------------------------------------
+# R-OPS-03 deadline sweep, refunds, time entries, pilot log and GM report
+# (Module 10)
+# ---------------------------------------------------------------------------
+
+def _expire_overdue(state: dict, now: datetime | None) -> int:
+    """Requests nobody confirmed by the deadline are declined automatically,
+    and the guest isn't charged (R-OPS-03, RT-EXP-01)."""
+    now = now or datetime.now(timezone.utc)
+    expired = 0
+    for row in state["rows"].values():
+        acc = row.get("acceptance") or {}
+        task = acc.get("staff_task")
+        if acc.get("status") != "request_pending" or not task:
+            continue
+        if datetime.fromisoformat(task["confirm_by"]) < now:
+            row["acceptance"] = resolve_staff_confirmation(acc, confirmed_by_staff=False, now=now)
+            reporting.log_event(state, "request_expired", row, perk=acc.get("perk"), status="declined_expired",
+                                rule="R-OPS-03", detail="no staff answer by the deadline; not charged")
+            row["outcome"] = None  # recomputed below
+            expired += 1
+    return expired
+
+
+@_locked
+def expire_overdue(hotel_id: str, now: datetime | None = None) -> int:
+    state = load_state(hotel_id)
+    if state is None:
+        return 0
+    expired = _expire_overdue(state, now)
+    if expired:
+        config, _ = _load_hotel_data(hotel_id)
+        for row in state["rows"].values():
+            if row.get("outcome") is None:
+                _finish_row(row, config)
+        save_state(hotel_id, state)
+    return expired
+
+
+@_locked
+def refund_booking(hotel_id: str, booking_id: str, reason: str, note: str | None = None) -> dict:
+    """Staff refund or swap of a confirmed perk, with the reason. An "already
+    full" refund counts toward R-OPS-05 and against the zero goal."""
+    state, row, config = _get(hotel_id, booking_id)
+    row["acceptance"] = record_refund(row.get("acceptance"), reason, note)
+    if reason == "already_full":
+        _count_already_full(state, config, row["acceptance"]["perk"], row["acceptance"])
+    reporting.log_event(state, "refund", row, perk=row["acceptance"]["perk"], status="refunded",
+                        rule="R-OPS-05" if reason == "already_full" else "", detail=reason)
+    _finish_row(row, config)
+    save_state(hotel_id, state)
+    return row
+
+
+TIME_KINDS = ("send", "staff_confirm")
+
+
+@_locked
+def add_time_entry(hotel_id: str, entry: dict) -> dict:
+    """The specialist's weekly timing of each process (goal 4). `bookings`
+    is how many bookings the timed work covered."""
+    state = load_state(hotel_id)
+    if state is None:
+        state = _empty_state(hotel_id, None)
+        state["run"] = {"mode": "idle", "queue": [], "cursor": 0, "total": 0}
+    group = entry.get("group")
+    if group not in ("test", "comparison"):
+        raise ValueError("group must be test or comparison")
+    if entry.get("kind", "send") not in TIME_KINDS:
+        raise ValueError("kind must be send or staff_confirm")
+    minutes, bookings, week = float(entry.get("minutes", -1)), int(entry.get("bookings", 0)), int(entry.get("pilot_week", 1))
+    if minutes < 0 or bookings < 0 or not 1 <= week <= 12:
+        raise ValueError("minutes and bookings must be 0 or more, and pilot_week 1 to 12")
+    if entry.get("kind", "send") == "send" and bookings == 0:
+        raise ValueError("a send entry needs the number of bookings it covered")
+    clean = {"group": group, "kind": entry.get("kind", "send"), "minutes": minutes, "bookings": bookings,
+             "pilot_week": week, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    state["time_entries"].append(clean)
+    reporting.log_event(state, "time_entry", booking_id="", group=group, minutes=minutes,
+                        detail=f"{clean['kind']}; week {week}; {bookings} bookings")
+    save_state(hotel_id, state)
+    return clean
+
+
+def gm_report(hotel_id: str) -> dict:
+    expire_overdue(hotel_id)
+    config, _ = _load_hotel_data(hotel_id)
+    return reporting.gm_report(load_state(hotel_id), config)
+
+
+def pilot_log_csv(hotel_id: str) -> str:
+    expire_overdue(hotel_id)
+    return reporting.log_csv(load_state(hotel_id) or {"log": []})

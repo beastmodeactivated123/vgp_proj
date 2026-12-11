@@ -49,6 +49,7 @@ let overviewDirty = true;
 const ROUTES = {
   overview: { title: "Overview", sub: h => `How ${h.name}'s week looks, and what the plan is worth.` },
   plan: { title: "Weekly plan", sub: () => "Watch the agent take each guest through the rules, one at a time." },
+  report: { title: "GM report", sub: h => `Pilot results for ${h.name}: the tool's picks vs. the hotel's usual perk.` },
   network: { title: "Network", sub: () => "Our team only: how one shared model learns from every hotel, week by week." },
 };
 
@@ -70,6 +71,7 @@ function applyRoute() {
   if (route === "network") loadNetwork();
   if (route === "overview") loadOverview(hotelSelect.value, overviewDirty);
   if (route === "plan") renderPlanPage(null);
+  if (route === "report") loadReport();
   hydrateCharts();
 }
 window.addEventListener("hashchange", () => { closeDetail(); applyRoute(); });
@@ -162,7 +164,7 @@ const SPEEDS = {
   "10": { label: "10×", delay: 150, batch: 1, stagger: 0 },
   "max": { label: "Max", delay: 0, batch: 15, stagger: 0 },
 };
-const live = { running: false, paused: false, speed: "1", timer: null, busy: false };
+const live = { running: false, paused: false, speed: "1", timer: null, busy: false, pilot: false };
 let lastLiveRow = null;
 
 function runInfo() {
@@ -183,7 +185,7 @@ async function startLiveRun() {
   runBtn.disabled = true;
   runStatus.textContent = "Starting…";
   const hotelId = hotelSelect.value;
-  await fetch(`/api/hotels/${hotelId}/run/start`, { method: "POST" });
+  await fetch(`/api/hotels/${hotelId}/run/start?pilot=${live.pilot ? "true" : "false"}`, { method: "POST" });
   await loadPlan(hotelId);
   lastLiveRow = null;
   activeFilter = null;
@@ -273,7 +275,7 @@ function renderRunPanel() {
     panel.innerHTML = `<div class="run-head">
       <div><div class="run-title">Live weekly run</div>
         <div class="card-sub">Take each of this week's ${arrivals ? num(arrivals) + " " : ""}guests through the whole flow, one at a time: rules, model, choice, review, email, the guest's answer, and confirmation.</div></div>
-      <div class="run-controls"><button class="btn-primary" data-live="start">${ICON_PLAY} Start live run</button></div>
+      <div class="run-controls">${pilotToggleHTML()}<button class="btn-primary" data-live="start">${ICON_PLAY} Start live run</button></div>
     </div>`;
     bindRunControls(panel);
     return;
@@ -286,7 +288,7 @@ function renderRunPanel() {
   const state = info.done ? "Run complete" : live.paused ? "Paused" : live.running ? "Running" : "Stopped";
   const failures = OUTCOME_ORDER.filter(o => OUTCOME_META[o].fail).reduce((s, o) => s + (counts[o] || 0), 0);
   const controls = info.done
-    ? `<button class="btn-primary" data-live="start">${ICON_PLAY} Run again</button>`
+    ? `${pilotToggleHTML()}<button class="btn-primary" data-live="start">${ICON_PLAY} Run again</button>`
     : `${live.running && !live.paused
           ? `<button class="btn-ghost" data-live="pause">${ICON_PAUSE} Pause</button>`
           : `<button class="btn-primary" data-live="resume">${ICON_PLAY} ${processed ? "Resume" : "Play"}</button>`}
@@ -307,7 +309,15 @@ function renderRunPanel() {
   bindRunControls(panel);
 }
 
+// Pilot mode (Module 2): split guests at random into a test group (tool picks)
+// and a comparison group (hotel's usual perk), for the GM report.
+function pilotToggleHTML() {
+  return `<label class="pilot-toggle" title="Pilot only: random test/comparison split within this hotel (R-ETH-05)">
+    <input type="checkbox" data-pilot ${live.pilot ? "checked" : ""}> Pilot mode</label>`;
+}
+
 function bindRunControls(panel) {
+  panel.querySelectorAll("[data-pilot]").forEach(b => b.onchange = () => { live.pilot = b.checked; });
   panel.querySelectorAll("[data-live]").forEach(b => b.onclick = () => ({
     start: startLiveRun, pause: pauseLive, resume: resumeLive, step: stepLive, finish: finishLive,
   })[b.dataset.live]());
@@ -479,7 +489,9 @@ function renderRow(row) {
     } else {
       const perkEntry = (row.eligible || []).find(p => p.perk === decision.perk) || {};
       perkCell = `<span class="perk-cell">${perkIcon(decision.perk)}${esc(perkLabel(decision.perk))}</span>` +
-        (decision.source === "segment_default" ? ' <span class="muted">(default)</span>' : "");
+        (decision.source === "segment_default" ? ' <span class="muted">(default)</span>' : "") +
+        (row.group === "comparison" ? ' <span class="muted">(usual · comparison)</span>' : "") +
+        (row.group === "unassigned" ? ' <span class="muted">(usual · not assigned)</span>' : "");
       priceCell = perkEntry.price ? `$${perkEntry.price}` : "";
       const expected = expectedProfitFor(row);
       profitCell = expected !== null ? `<b>${money(expected, 2)}</b>` : "";
@@ -558,6 +570,7 @@ function renderDetail(bookingId) {
 
   const badges = [];
   if (row.added_live) badges.push(`<span class="badge live">Added live</span>`);
+  if (row.group) badges.push(`<span class="badge">${{ test: "Pilot: test group", comparison: "Pilot: comparison group", unassigned: "Pilot: assignment failed" }[row.group]}</span>`);
   if (profile.occasion_tag) badges.push(`<span class="badge occasion">${OCCASION_LABELS[profile.occasion_tag]}</span>`);
   if (profile.vip) badges.push(`<span class="badge vip">VIP</span>`);
   if (profile.returning) badges.push(`<span class="badge returning">Returning guest</span>`);
@@ -567,7 +580,7 @@ function renderDetail(bookingId) {
     ? [...(row.removed || []), ...(row.not_applicable || [])].map(r => `<div class="item"><span class="rule-id">${esc(r.rule)}</span> ${esc(perkLabel(r.perk))}: ${esc(r.why)}</div>`).join("")
     : `<div class="item">Nothing removed. Every catalog perk was eligible.</div>`;
 
-  const canSwap = !row.email && !row.acceptance;
+  const canSwap = !row.email && !row.acceptance && (!row.group || row.group === "test");
   let bodyHtml = `
     <div class="detail-header">
       <div>
@@ -664,6 +677,12 @@ function renderActions(row) {
   } else if (activeFilter === "o:pending") {
     b.push(`<span class="walk-pos done">All requests handled ✓</span>`);
   }
+  if (o === "confirmed") {
+    b.push(`<select class="small" id="refund-reason" aria-label="Refund reason">
+      <option value="already_full">Already full</option><option value="guest_changed_plans">Guest changed plans</option>
+      <option value="service_problem">Service problem</option><option value="other">Other</option></select>
+      <button class="small danger" data-act="refund">Staff refund</button>`);
+  }
   if (row.acceptance && row.acceptance.guest_message) b.push(`<span class="muted">Guest sees: “${esc(row.acceptance.guest_message)}”</span>`);
   if (!row.agent) b.push(`<button class="small" data-act="narrate">Narrate (agent walkthrough)</button>`);
   actionsEl.innerHTML = b.join(" ");
@@ -682,6 +701,8 @@ function renderActions(row) {
       openDetail(q[(i + 1) % q.length].booking_id);
     },
     narrate: () => narrate(hotelSelect.value, row.booking_id),
+    refund: async () => applyRowUpdate(await postJSON(`/bookings/${row.booking_id}/refund`,
+      { reason: document.getElementById("refund-reason").value })),
   };
   actionsEl.querySelectorAll("[data-act]").forEach(btn => btn.onclick = async () => {
     actionsEl.querySelectorAll("button").forEach(x => x.disabled = true);

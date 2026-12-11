@@ -44,6 +44,19 @@ class StaffConfirmRequest(BaseModel):
     confirmed: bool
 
 
+class RefundRequest(BaseModel):
+    reason: str  # already_full | guest_changed_plans | service_problem | other
+    note: str | None = None
+
+
+class TimeEntryRequest(BaseModel):
+    group: str          # test | comparison
+    kind: str = "send"  # send | staff_confirm
+    minutes: float
+    bookings: int = 0
+    pilot_week: int = 1
+
+
 class RespondRequest(BaseModel):
     action: str  # accept | decline | simulate
 
@@ -110,6 +123,7 @@ def get_plan(hotel_id: str):
     if hotel_id not in {h["hotel_id"] for h in state.list_hotels()}:
         raise HTTPException(status_code=404, detail=f"Unknown hotel: {hotel_id}")
     try:
+        state.expire_overdue(hotel_id)  # R-OPS-03: unanswered requests decline at the deadline
         return state.load_state(hotel_id)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail=f"Unknown hotel: {hotel_id}")
@@ -124,13 +138,14 @@ def _require_hotel(hotel_id: str) -> None:
 def get_overview(hotel_id: str):
     """This hotel's own dashboard numbers only (R-PRIV-02)."""
     _require_hotel(hotel_id)
+    state.expire_overdue(hotel_id)
     return dashboard.hotel_overview(hotel_id, state.load_state(hotel_id))
 
 
 @app.post("/api/hotels/{hotel_id}/run")
-def run_plan(hotel_id: str):
+def run_plan(hotel_id: str, pilot: bool = False):
     try:
-        return state.run_weekly_plan(hotel_id)
+        return state.run_weekly_plan(hotel_id, pilot)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail=f"Unknown hotel: {hotel_id}")
 
@@ -160,10 +175,11 @@ def respond_booking(hotel_id: str, booking_id: str, body: RespondRequest):
 
 
 @app.post("/api/hotels/{hotel_id}/run/start")
-def run_start(hotel_id: str):
-    """Live demo: reset the plan and queue every guest (nothing processed yet)."""
+def run_start(hotel_id: str, pilot: bool = False):
+    """Live demo: reset the plan and queue every guest (nothing processed yet).
+    `pilot=true` splits guests into test and comparison groups (Module 2)."""
     _require_hotel(hotel_id)
-    st = state.start_run(hotel_id)
+    st = state.start_run(hotel_id, pilot)
     return {"total": st["run"]["total"], "cursor": 0, "summary": st["summary"], "rows": list(st["rows"].values())}
 
 
@@ -237,6 +253,57 @@ def staff_confirm(hotel_id: str, booking_id: str, body: StaffConfirmRequest):
         raise HTTPException(status_code=404, detail=f"Unknown booking: {booking_id}")
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/hotels/{hotel_id}/bookings/{booking_id}/refund")
+def refund(hotel_id: str, booking_id: str, body: RefundRequest):
+    """Staff refund or swap of a confirmed perk, with a reason (Part C detection)."""
+    try:
+        return state.refund_booking(hotel_id, booking_id, body.reason, body.note)
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"Unknown booking: {booking_id}")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/hotels/{hotel_id}/requests/expire-overdue")
+def expire_overdue(hotel_id: str, as_of: str | None = None):
+    """Decline every staff request past its deadline (R-OPS-03). `as_of`
+    (ISO time) lets the demo jump ahead instead of waiting 24 hours."""
+    _require_hotel(hotel_id)
+    from datetime import datetime, timezone
+    try:
+        now = datetime.fromisoformat(as_of) if as_of else None
+    except ValueError:
+        raise HTTPException(status_code=400, detail="as_of must be an ISO date-time")
+    if now is not None and now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return {"expired": state.expire_overdue(hotel_id, now)}
+
+
+@app.post("/api/hotels/{hotel_id}/time-entries")
+def add_time_entry(hotel_id: str, body: TimeEntryRequest):
+    """The specialist's weekly timing of both processes (goal 4)."""
+    _require_hotel(hotel_id)
+    try:
+        return state.add_time_entry(hotel_id, body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/hotels/{hotel_id}/gm-report")
+def gm_report(hotel_id: str):
+    """Module 10: test vs comparison on the four goals. This hotel only (R-PRIV-02)."""
+    _require_hotel(hotel_id)
+    return state.gm_report(hotel_id)
+
+
+@app.get("/api/hotels/{hotel_id}/pilot-log.csv")
+def pilot_log(hotel_id: str):
+    """Module 10: every offer, check, acceptance, refund reason and time entry."""
+    _require_hotel(hotel_id)
+    return Response(state.pilot_log_csv(hotel_id), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="{hotel_id}_pilot_log.csv"'})
 
 
 @app.get("/api/hotels/{hotel_id}/templates")

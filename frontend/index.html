@@ -47,6 +47,10 @@
         Weekly plan
         <span class="count" id="nav-flag-count" hidden></span>
       </a>
+      <a href="#/report" data-route="report">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        GM report
+      </a>
       <div class="nav-label nav-label-team">Our team</div>
       <a href="#/network" data-route="network">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg>
@@ -93,6 +97,9 @@
 
     <!-- Overview -->
     <section id="view-overview" class="view"><div class="grid" id="overview-grid"></div></section>
+
+    <!-- GM report: test vs comparison (Module 10) -->
+    <section id="view-report" class="view" hidden><div class="grid" id="report-grid"></div></section>
 
     <!-- Network: our team only (R-PRIV-04) -->
     <section id="view-network" class="view" hidden><div class="grid" id="network-grid"></div></section>
@@ -160,5 +167,6 @@
 <script src="/dashboard.js?v={{v}}"></script>
 <script src="/guest.js?v={{v}}"></script>
 <script src="/guestlist.js?v={{v}}"></script>
+<script src="/report.js?v={{v}}"></script>
 </body>
 </html>
