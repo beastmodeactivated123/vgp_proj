@@ -1111,3 +1111,10 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Checks:** ran a pilot week for H1 in headless Chromium: plan page, refund, GM report, time entry and "jump 25 h" all worked with no script errors.
 - **Not verified:** LLM narration through OpenRouter (the build sandbox can't reach openrouter.ai); the rule-based narrator fallback ran fine.
 - **Open item for the team:** B4a step 4 says to check availability "on the guest's stay dates"; the code checks the arrival date only. Left as is because B6 Example 1 is written around the arrival day; decide whether multi-night stays should check every night.
+
+## 2026-12-10 — Apply TailorStay brand (logo, name, colors, fonts)
+
+- **Asked:** "I want to match the logo, name, and color" (from the TailorStay brand sheet PDF).
+- **Produced/changed:** `frontend/index.html`: title and sidebar renamed from "Perk Studio" to TailorStay, tagline "Tailored perks for every stay", luggage-tag logo with stitched "T" as an inline SVG (sidebar and favicon), fonts switched to Cormorant Garamond (headings) and Rubik (body). `frontend/style.css`: brand palette tokens added (Evergreen Slate #1F2A2E, Tailor Teal #2F6F6A, Sea Glass #9CCFC0, Deep Pine #24564F, Linen #F7F3EC, Sand #EDE5D8); surfaces, ink, brand, hero gradient, banner, shadows and lavender/cool-gray tints mapped to them; page and card titles use the heading font. `frontend/dashboard.js`: request-only stripe swatch matched to the new warm stripe. Chart series and sequential palettes and status colors left unchanged. Checked with a headless Chrome screenshot.
+- **Rule IDs:** none (visual only; no guest-facing email text changed, R-UX-01).
+- **Tests:** pytest 103 passed.

@@ -259,7 +259,7 @@ function availabilityCard(d) {
   });
   const key = `<div class="heat-key"><span class="k">Fewer open <span class="ramp">${[1, 2, 3, 4, 5, 6].map(i => `<i style="background:var(--seq-${i})"></i>`).join("")}</span> More open</span>
     <span class="k"><i style="background:var(--critical-wash);box-shadow:inset 0 0 0 1px var(--critical)"></i>Full, never offered</span>
-    <span class="k"><i style="background:repeating-linear-gradient(135deg,#f1f2f7 0 3px,#d9dce6 3px 4px)"></i>Can't check, so request-only</span></div>`;
+    <span class="k"><i style="background:repeating-linear-gradient(135deg,#F2ECE2 0 3px,#E2D9CA 3px 4px)"></i>Can't check, so request-only</span></div>`;
   const table = dataTable(["Perk", ...a.dates.map(dt => fmtDate(dt))],
     a.checkable_perks.map(p => [perkName(p), ...a.dates.map(dt => a.cells[dt].status === "down" ? "request-only" : (a.cells[dt].perks[p] >= 900 ? "unlimited" : a.cells[dt].perks[p]))]));
   return card({
