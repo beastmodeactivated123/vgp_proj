@@ -235,13 +235,14 @@ Rules added during test planning (Part C):
 | R-OPS-05 | If a perk has more "already full" errors at a hotel than the limit set at onboarding, it becomes request-only at that hotel until its availability data is fixed. | Operations |
 | R-ETH-06 | Any note that doesn't match a keyword list and isn't in English is flagged for the specialist's review. | Ethics |
 
-Rules added during the build (2026-12-04 and 2026-12-09):
+Rules added during the build (2026-12-02, 2026-12-04 and 2026-12-09):
 
 | Rule ID | Rule description | Category |
 |---|---|---|
 | R-ETH-07 | A rule scans every note for text that tries to instruct the system or change an offer or price (prompt injection) and for vulgar language. Either one flags the booking for the specialist's review, and the agent's narration says what was found. The note text is still never passed to any model and can't change the perk or the price. | Ethics |
 | R-SEC-01 | A new hotel account can't upload guest data or send any guest email until it is verified: listed in a public business registry, matching registration ID, contact email on the hotel's own website domain (no free webmail, no lookalike domain), and a callback to the registry's phone number (never the number on the sign-up form). | Security |
 | R-PRIV-04 | Pooled data and results across hotels appear only on our team's internal Network view, never inside a hotel workspace. Hotels are shown by letter, every number is a total across guests, and no guest name, email, note or booking ID appears there. | Privacy |
+| R-OPS-06 | The tool only offers a perk the guest can use, judged from the party makeup on the booking and the guest's checklist answers: for example, parking only for a guest arriving by car, an airport transfer only for one arriving by flight, and a kids' kit only when children are on the booking. It never uses name, nationality, language, gender, age or accessibility information; a note about a service animal only flags the booking and never unlocks a pet package. | Operations |
 | R-OPS-07 | The likelihood model retrains on pooled, anonymized outcomes (accepted or declined) only between weekly runs, never during one; a run keeps the model version it started with. Retraining changes only likelihoods: availability, minimum prices and profit stay fixed rules. | Operations |
 | R-PRIV-05 | *Retired 2026-12-09: the email-reply feature it governed was removed.* A guest's email reply was read first by a keyword rule; only clean, unclear replies went to the AI agent, which could only label them accept, decline or unclear. | Privacy |
 
