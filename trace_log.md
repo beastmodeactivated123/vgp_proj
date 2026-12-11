@@ -1207,3 +1207,9 @@ then open `http://127.0.0.1:8000` in a browser.
 - **Not done (team's call):** Part D layer 2, the Trace document in the team's own words (Steering and Verification). Committing and pushing `trace_log.md`, `spec.md`, the test comments and the two PDFs.
 - **Rule IDs:** R-UX-01, R-PRIV-02, R-PRIV-05 (retired).
 - **Tests:** pytest **103 passed, 0 failed**. All Part C IDs pass (see the Test results table in spec.md).
+
+## 2026-12-11 — Commit, then delete the old spec PDF
+- **Asked:** "commit everything but the old spec sheet" / "delete it" / "commit and push".
+- **Produced/changed:** Commit 1917961 on main (spec.md, trace_log.md, test comments, `mktg 4604_VG - final build.pdf`), then this entry in a second commit; both pushed to origin/main. Deleted the untracked original `mktg 4604_VG.pdf` from the project folder.
+- **Rule IDs:** none.
+- **Tests:** not run (no code changed).
